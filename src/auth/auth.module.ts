@@ -22,8 +22,8 @@ import { ConfigController } from './config/config.controller';
 import { ConfigService } from './config/config.service';
 import { ConfigModulosController } from './config/modulos/config-modulos.controller';
 import { ConfigModulosService } from './config/modulos/config-modulos.service';
-import { ConfigPoliticasController } from './config/politicas/config-politicas.controller';
-import { ConfigPoliticasService } from './config/politicas/config-politicas.service';
+import { FuncionalidadesController } from './config/funcionalidades/funcionalidades.controller';
+import { FuncionalidadesService } from './config/funcionalidades/funcionalidades.service';
 import { SucursalController } from './sucursal/sucursal.controller';
 import { SucursalService } from './sucursal/sucursal.service';
 import { PermisosController } from './permisos/permisos.controller';
@@ -56,7 +56,7 @@ import { TiposUsuarioService } from './tipos-usuario/tipos-usuario.service';
     AccesosController,
     ConfigController,
     ConfigModulosController,
-    ConfigPoliticasController,
+    FuncionalidadesController,
     SucursalController,
     PermisosController,
     BitacoraController,
@@ -73,7 +73,7 @@ import { TiposUsuarioService } from './tipos-usuario/tipos-usuario.service';
     AccesosService,
     ConfigService,
     ConfigModulosService,
-    ConfigPoliticasService,
+    FuncionalidadesService,
     SucursalService,
     PermisoService,
     PermisoRolService,
