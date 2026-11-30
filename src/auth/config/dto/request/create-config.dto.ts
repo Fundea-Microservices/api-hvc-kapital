@@ -16,12 +16,14 @@ export type TipoConfig = (typeof TIPOS)[number];
 export class CreateConfigDto {
   @ApiProperty({
     description:
-      'UUID de la política a la que pertenece el parámetro. Debe existir y estar activa.',
+      'UUID de la funcionalidad a la que pertenece el parámetro. Debe existir y estar activa.',
     example: 'b7e2f8a1-4c3d-4e9b-8a12-9f0c1d2e3f4a',
   })
-  @IsUUID(undefined, { message: 'Campo politicaId debe ser un UUID válido.' })
-  @IsNotEmpty({ message: 'Campo politicaId es obligatorio.' })
-  politicaId!: string;
+  @IsUUID(undefined, {
+    message: 'Campo funcionalidadId debe ser un UUID válido.',
+  })
+  @IsNotEmpty({ message: 'Campo funcionalidadId es obligatorio.' })
+  funcionalidadId!: string;
 
   @ApiProperty({
     description: 'Identificador único del parámetro de configuración.',

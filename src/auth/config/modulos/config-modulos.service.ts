@@ -6,8 +6,8 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Brackets, Not, Repository } from 'typeorm';
-import { ConfigModulo } from 'database/entities/config-modulo.entity';
-import { ConfigPolitica } from 'database/entities/config-politica.entity';
+import { Modulo } from 'database/entities/modulo.entity';
+import { Funcionalidad } from 'database/entities/funcionalidad.entity';
 import { BaseService } from 'src/common';
 import { PaginationActiveDto } from 'src/common/dto/pagination-active.dto';
 import {
@@ -17,16 +17,16 @@ import {
 } from '../dto';
 import { AuthorizationExecutorService } from '../../usuarios/authorization-executor.service';
 
-const PATH = 'config/modulos';
+const PATH = 'modulos';
 
 @Injectable()
 export class ConfigModulosService extends BaseService {
   constructor(
-    @Inject('CONFIG_MODULO_REPOSITORY')
-    private readonly moduloRepository: Repository<ConfigModulo>,
+    @Inject('MODULO_REPOSITORY')
+    private readonly moduloRepository: Repository<Modulo>,
 
-    @Inject('CONFIG_POLITICA_REPOSITORY')
-    private readonly politicaRepository: Repository<ConfigPolitica>,
+    @Inject('FUNCIONALIDAD_REPOSITORY')
+    private readonly funcionalidadRepository: Repository<Funcionalidad>,
 
     private readonly executor: AuthorizationExecutorService,
   ) {
@@ -172,17 +172,17 @@ export class ConfigModulosService extends BaseService {
     try {
       const modulo = await this.moduloRepository
         .createQueryBuilder('m')
-        // Solo se incluyen las políticas vigentes: las inactivas se consultan
-        // aparte con GET /config/politicas?moduloId=...
+        // Solo se incluyen las funcionalidades vigentes: las inactivas se
+        // consultan aparte con GET /config/funcionalidades?moduloId=...
         .leftJoinAndSelect(
-          'm.politicas',
-          'politica',
-          'politica.activo = :activo AND politica.deleted_at IS NULL',
+          'm.funcionalidades',
+          'funcionalidad',
+          'funcionalidad.activo = :activo AND funcionalidad.deleted_at IS NULL',
           { activo: true },
         )
         .where('m.id = :id', { id })
-        .orderBy('politica.orden', 'ASC')
-        .addOrderBy('politica.nombre', 'ASC')
+        .orderBy('funcionalidad.orden', 'ASC')
+        .addOrderBy('funcionalidad.nombre', 'ASC')
         .getOne();
 
       if (!modulo) {
@@ -213,6 +213,71 @@ export class ConfigModulosService extends BaseService {
         error,
         'AUT-114',
         'Error obteniendo módulo de configuración',
+      );
+    }
+  }
+
+  /** Funcionalidades activas de un módulo (filtro en cascada de la UI). */
+  // AUT-114-A
+  async findFuncionalidades(moduloId: string, paginationDto: PaginationActiveDto) {
+    try {
+      await this.obtenerModulo(moduloId);
+
+      const { page = 1, limit = 10, busqueda = '', activo, todos } = paginationDto;
+
+      const qb = this.funcionalidadRepository
+        .createQueryBuilder('f')
+        .where('f.moduloId = :moduloId', { moduloId });
+
+      if (busqueda) {
+        qb.andWhere(
+          new Brackets((sub) => {
+            sub
+              .where('f.codigo LIKE :busqueda')
+              .orWhere('f.nombre LIKE :busqueda')
+              .orWhere('f.descripcion LIKE :busqueda');
+          }),
+          { busqueda: `%${busqueda}%` },
+        );
+      }
+
+      if (activo !== undefined) {
+        qb.andWhere('f.activo = :activo', { activo });
+      }
+
+      qb.orderBy('f.orden', 'ASC').addOrderBy('f.nombre', 'ASC');
+
+      if (!todos) {
+        qb.skip((page - 1) * limit).take(limit);
+      }
+
+      const [data, total] = await qb.getManyAndCount();
+
+      const metadata = todos
+        ? { total, page: 1, limit: total }
+        : { total, page, limit };
+
+      return this.customSuccessResponse(
+        data,
+        metadata,
+        HttpStatus.OK,
+        'Funcionalidades del módulo listadas correctamente',
+        PATH,
+      );
+    } catch (error) {
+      if (error instanceof HttpException) throw error;
+      if (
+        error &&
+        typeof error === 'object' &&
+        error.statusCode &&
+        error.success === false
+      ) {
+        throw error;
+      }
+      this.customThrowError(
+        error,
+        'AUT-114-A',
+        'Error listando las funcionalidades del módulo',
       );
     }
   }
@@ -303,7 +368,7 @@ export class ConfigModulosService extends BaseService {
 
       const actualizado = await this.moduloRepository.manager.transaction(
         async (manager) => {
-          const repo = manager.getRepository(ConfigModulo);
+          const repo = manager.getRepository(Modulo);
           const moduloLocked = await repo.findOne({
             where: { id },
             lock: { mode: 'pessimistic_write' },
@@ -333,7 +398,7 @@ export class ConfigModulosService extends BaseService {
 
           const shiftQb = repo
             .createQueryBuilder()
-            .update(ConfigModulo)
+            .update(Modulo)
             .where('id != :id', { id })
             .andWhere('deleted_at IS NULL');
 
@@ -387,6 +452,19 @@ export class ConfigModulosService extends BaseService {
     }
   }
 
+  /** Obtiene un módulo vivo o lanza el error de negocio correspondiente. */
+  private async obtenerModulo(id: string): Promise<Modulo> {
+    const modulo = await this.moduloRepository.findOne({ where: { id } });
+    if (!modulo) {
+      return this.customThrowError(
+        '',
+        'AUT-114-01',
+        `Módulo de configuración con ID ${id} no encontrado`,
+      );
+    }
+    return modulo;
+  }
+
   /** Siguiente posición libre al final del listado global de módulos. */
   private async obtenerSiguienteOrden(): Promise<number> {
     const rawMax = await this.moduloRepository
@@ -409,14 +487,14 @@ export class ConfigModulosService extends BaseService {
         );
       }
 
-      const politicasActivas = await this.politicaRepository.count({
+      const funcionalidadesActivas = await this.funcionalidadRepository.count({
         where: { moduloId: id, activo: true },
       });
-      if (politicasActivas > 0) {
+      if (funcionalidadesActivas > 0) {
         return this.customThrowError(
           '',
           'AUT-116-02',
-          `No se puede eliminar el módulo ${modulo.codigo}: tiene ${politicasActivas} política(s) activa(s) asociada(s). Desactívelas o reasígnelas primero.`,
+          `No se puede eliminar el módulo ${modulo.codigo}: tiene ${funcionalidadesActivas} funcionalidad(es) activa(s) asociada(s). Desactívelas o reasígnelas primero.`,
         );
       }
 
@@ -427,7 +505,7 @@ export class ConfigModulosService extends BaseService {
       // proyecto). El borrado y la compactación de órdenes se hacen en una
       // sola transacción para que no quede un hueco si algo falla.
       await this.moduloRepository.manager.transaction(async (manager) => {
-        const repo = manager.getRepository(ConfigModulo);
+        const repo = manager.getRepository(Modulo);
         const moduloLocked = await repo.findOne({
           where: { id },
           lock: { mode: 'pessimistic_write' },
@@ -448,7 +526,7 @@ export class ConfigModulosService extends BaseService {
         // Los módulos posteriores bajan una posición para llenar el hueco.
         await repo
           .createQueryBuilder()
-          .update(ConfigModulo)
+          .update(Modulo)
           .set({ orden: () => 'orden - 1' })
           .where('orden > :orden', { orden: ordenEliminado })
           .andWhere('deleted_at IS NULL')
