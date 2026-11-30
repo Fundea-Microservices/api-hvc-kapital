@@ -21,7 +21,7 @@ import { hashAuthCode } from 'src/common/crypto/hash-auth-code';
 import {
   Rol, Menu, Acceso, Sucursal, Puesto, Usuario,
   Permiso, PermisoRol, PermisoUsuario, Config, Keys, TipoUsuario,
-  Dominio, DominioValor, ConfigModulo, ConfigPolitica,
+  Modulo, Funcionalidad, Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion,
 } from '../entities';
 
@@ -126,9 +126,9 @@ const IDS = {
   permisoTipoUsuarioEditar: 'D84AB967-61FE-4879-94DC-D3B773872298',
   permisoTipoUsuarioEliminar: '18C26839-B311-426C-BB61-42FFA14ACE5D',
   // Permisos de dominios maestros
-  permisoDominioCrear: '7D2290C7-223B-4BEA-B81A-3616108012ED',
-  permisoDominioEditar: 'EEB44328-76D0-4EB8-A80E-E16768FB54E9',
-  permisoDominioEliminar: 'E8423A82-1DDE-4DB6-9BAB-85010BC25C4F',
+  permisoCatalogoCrear: '7D2290C7-223B-4BEA-B81A-3616108012ED',
+  permisoCatalogoEditar: 'EEB44328-76D0-4EB8-A80E-E16768FB54E9',
+  permisoCatalogoEliminar: 'E8423A82-1DDE-4DB6-9BAB-85010BC25C4F',
   // Configuración General y su bitácora
   configGeneral: 'E6A621FF-7CBD-47A5-8D4D-3538219C6756',
   bitacoraConfigGeneralSeed: '0273877E-16CC-4A56-AD10-416D9E1553A0',
@@ -140,33 +140,33 @@ const IDS = {
   tipoUsuarioInversor: '541DE9AC-3B27-4A12-81CF-B2FD83AA6EC7',
   tipoUsuarioEmpleado: '8D05BA77-F377-418D-A475-07B0B9603454',
   // Dominios maestros
-  dominioCasaCentral: '338AF03F-86F6-4534-93E7-4F954D647C34',
-  dominioPais: '141E2DF2-F4C4-42CC-B46F-56677E1E4423',
-  dominioMoneda: 'A3E8F75D-06EA-4799-AE44-22B6DFF390CE',
-  dominioDepartamento: 'F47E32F2-27CA-4D38-92F4-ABEC48F42E9B',
-  dominioMunicipio: 'D6DE5B10-8F3C-45BA-883D-67EFE6F8AA5F',
-  dominioTipoDocumento: '304F7F08-CAFE-49DE-905E-46AEC0F4E53B',
+  catalogoCasaCentral: '338AF03F-86F6-4534-93E7-4F954D647C34',
+  catalogoPais: '141E2DF2-F4C4-42CC-B46F-56677E1E4423',
+  catalogoMoneda: 'A3E8F75D-06EA-4799-AE44-22B6DFF390CE',
+  catalogoDepartamento: 'F47E32F2-27CA-4D38-92F4-ABEC48F42E9B',
+  catalogoMunicipio: 'D6DE5B10-8F3C-45BA-883D-67EFE6F8AA5F',
+  catalogoTipoDocumento: '304F7F08-CAFE-49DE-905E-46AEC0F4E53B',
   // Dominios maestros (valores) — Casa Central
-  dominioValorCasaCentral001: '6D86227B-027D-4CA0-A8E5-F1826FE4A66C',
-  dominioValorCasaCentral002: '24EB4B06-EEF3-4B85-91FF-6E30CEC61F4A',
-  dominioValorCasaCentral003: '7A50356B-863E-4C5A-B05C-0C1D62283FB9',
-  dominioValorCasaCentral004: '8C22F46A-160C-4488-834C-B45FD111566E',
-  dominioValorCasaCentral005: '731B5523-8E5F-4DFA-97C0-30C19F7B1076',
+  opcionCasaCentral001: '6D86227B-027D-4CA0-A8E5-F1826FE4A66C',
+  opcionCasaCentral002: '24EB4B06-EEF3-4B85-91FF-6E30CEC61F4A',
+  opcionCasaCentral003: '7A50356B-863E-4C5A-B05C-0C1D62283FB9',
+  opcionCasaCentral004: '8C22F46A-160C-4488-834C-B45FD111566E',
+  opcionCasaCentral005: '731B5523-8E5F-4DFA-97C0-30C19F7B1076',
   // Dominios maestros (valores) — País
-  dominioValorPaisGT: '5D6C59C0-1F45-4688-9A74-21DF77686628',
-  dominioValorPaisSV: '0AAD7B4C-5495-4EE0-8699-3B4FE9DB94C4',
-  dominioValorPaisHN: '5DF4365B-FD3F-4339-AB54-DB9E10FCB665',
-  dominioValorPaisCR: '4115365E-8622-4CA2-9C84-ED734EEF4F37',
-  dominioValorPaisPA: '90BED78D-43BF-41FF-B972-2078BC2F31B9',
-  dominioValorPaisUS: '9C146148-B3B2-434C-B3EC-10ED7FC27A18',
+  opcionPaisGT: '5D6C59C0-1F45-4688-9A74-21DF77686628',
+  opcionPaisSV: '0AAD7B4C-5495-4EE0-8699-3B4FE9DB94C4',
+  opcionPaisHN: '5DF4365B-FD3F-4339-AB54-DB9E10FCB665',
+  opcionPaisCR: '4115365E-8622-4CA2-9C84-ED734EEF4F37',
+  opcionPaisPA: '90BED78D-43BF-41FF-B972-2078BC2F31B9',
+  opcionPaisUS: '9C146148-B3B2-434C-B3EC-10ED7FC27A18',
   // Dominios maestros (valores) — Moneda
-  dominioValorMonedaGTQ: 'F8128526-21B7-46F2-898F-80680B6B6F96',
-  dominioValorMonedaUSD: 'E75ADF97-6A40-4793-BF12-A3533C346B71',
-  dominioValorMonedaEUR: 'FC901614-3ACC-464E-BEB6-3EF60D573838',
+  opcionMonedaGTQ: 'F8128526-21B7-46F2-898F-80680B6B6F96',
+  opcionMonedaUSD: 'E75ADF97-6A40-4793-BF12-A3533C346B71',
+  opcionMonedaEUR: 'FC901614-3ACC-464E-BEB6-3EF60D573838',
   // Dominios maestros (valores) — Tipo de documento
-  dominioValorTipoDocumentoDPI: '8E690881-9552-4279-8BB3-725B8C37572A',
-  dominioValorTipoDocumentoPasaporte: 'E6090A4A-25A8-4E7D-9B08-973EE3C30285',
-  dominioValorTipoDocumentoNit: 'F33B548E-48C8-4E45-8F2E-2C46FF71FDA7',
+  opcionTipoDocumentoDPI: '8E690881-9552-4279-8BB3-725B8C37572A',
+  opcionTipoDocumentoPasaporte: 'E6090A4A-25A8-4E7D-9B08-973EE3C30285',
+  opcionTipoDocumentoNit: 'F33B548E-48C8-4E45-8F2E-2C46FF71FDA7',
   // Config AGREGAR METODO AUTENTICACION POR DEFAULT.
   configDiasClave: 'ED737CE7-A1CD-4E83-8A77-F177DAFA0300',
   configMetodoAuthDefault: 'A1B2C3D4-E5F6-7A8B-9C0D-1E2F3A4B5C6D',
@@ -270,101 +270,112 @@ const PERMISOS = [
   { id: IDS.permisoTipoUsuarioCrear, codigo: 'TIPO_USUARIO_CREAR', modulo: 'TiposUsuario', accion: 'CREAR', descripcion: 'Permite crear tipos de usuario', requires_auth: false },
   { id: IDS.permisoTipoUsuarioEditar, codigo: 'TIPO_USUARIO_EDITAR', modulo: 'TiposUsuario', accion: 'EDITAR', descripcion: 'Permite editar tipos de usuario', requires_auth: false },
   { id: IDS.permisoTipoUsuarioEliminar, codigo: 'TIPO_USUARIO_ELIMINAR', modulo: 'TiposUsuario', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) tipos de usuario', requires_auth: false },
-  // ─── Permisos de Dominios Maestros ───
-  { id: IDS.permisoDominioCrear, codigo: 'DOMINIO_CREAR', modulo: 'Dominios', accion: 'CREAR', descripcion: 'Permite crear dominios, valores y relaciones de dominios maestros', requires_auth: false },
-  { id: IDS.permisoDominioEditar, codigo: 'DOMINIO_EDITAR', modulo: 'Dominios', accion: 'EDITAR', descripcion: 'Permite actualizar dominios, valores y relaciones de dominios maestros', requires_auth: false },
-  { id: IDS.permisoDominioEliminar, codigo: 'DOMINIO_ELIMINAR', modulo: 'Dominios', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) dominios, valores y relaciones de dominios maestros', requires_auth: false },
+  // ─── Permisos de Catálogos Maestros ───
+  { id: IDS.permisoCatalogoCrear, codigo: 'CATALOGO_CREAR', modulo: 'Catalogos', accion: 'CREAR', descripcion: 'Permite crear catálogos maestros y sus opciones', requires_auth: false },
+  { id: IDS.permisoCatalogoEditar, codigo: 'CATALOGO_EDITAR', modulo: 'Catalogos', accion: 'EDITAR', descripcion: 'Permite actualizar catálogos maestros y sus opciones', requires_auth: false },
+  { id: IDS.permisoCatalogoEliminar, codigo: 'CATALOGO_ELIMINAR', modulo: 'Catalogos', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) catálogos maestros y sus opciones', requires_auth: false },
   // ─── Permisos de Configuración General ───
   { id: IDS.permisoConfigGeneralLeer, codigo: 'CONFIG_GENERAL_LEER', modulo: 'ConfigGeneral', accion: 'LEER', descripcion: 'Permite consultar la configuración general institucional', requires_auth: false },
   { id: IDS.permisoConfigGeneralEditar, codigo: 'CONFIG_GENERAL_EDITAR', modulo: 'ConfigGeneral', accion: 'EDITAR', descripcion: 'Permite actualizar la configuración general institucional (con justificación y auth_code si se modifican fechas contables)', requires_auth: false },
   { id: IDS.permisoBitacoraConfigGeneralLeer, codigo: 'BITACORA_CONFIG_LEER', modulo: 'ConfigGeneral', accion: 'LEER', descripcion: 'Permite consultar la bitácora inmutable de configuración general', requires_auth: false },
 ];
 
-// ─── Dominios maestros ──────────────────────────────────────────────────────
-const DOMINIOS = [
+// ─── Catálogos maestros ─────────────────────────────────────────────────────
+type CatalogoSeed = {
+  id: string;
+  codigo: string;
+  nombre: string;
+  descripcion: string;
+  funcionalidadCodigo: string;
+  catalogoPadreCodigo?: string;
+  activo: boolean;
+};
+
+const CATALOGOS: CatalogoSeed[] = [
   {
-    id: IDS.dominioCasaCentral,
+    id: IDS.catalogoCasaCentral,
     codigo: 'CASA_CENTRAL',
     nombre: 'Casa Central',
     descripcion: 'Sucursales y agencias habilitadas para operar como casa central',
-    permiteJerarquia: false,
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
     activo: true,
   },
   {
-    id: IDS.dominioPais,
+    id: IDS.catalogoPais,
     codigo: 'PAIS',
     nombre: 'Países del Sistema',
     descripcion: 'Países disponibles para la operación',
-    permiteJerarquia: false,
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
     activo: true,
   },
   {
-    id: IDS.dominioMoneda,
+    id: IDS.catalogoMoneda,
     codigo: 'MONEDA',
     nombre: 'Monedas del Sistema',
     descripcion: 'Monedas utilizadas en el sistema, con su nomenclatura y símbolo',
-    permiteJerarquia: false,
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
     activo: true,
   },
   {
-    id: IDS.dominioDepartamento,
+    id: IDS.catalogoDepartamento,
     codigo: 'DEPARTAMENTO',
     nombre: 'Departamentos',
-    descripcion: 'Departamentos del país, dependientes del dominio PAIS',
-    permiteJerarquia: true,
+    descripcion: 'Departamentos del país, dependientes del catálogo PAIS',
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
+    catalogoPadreCodigo: 'PAIS',
     activo: true,
   },
   {
-    id: IDS.dominioMunicipio,
+    id: IDS.catalogoMunicipio,
     codigo: 'MUNICIPIO',
     nombre: 'Municipios',
-    descripcion: 'Municipios del país, dependientes del dominio DEPARTAMENTO',
-    permiteJerarquia: true,
+    descripcion: 'Municipios del país, dependientes del catálogo DEPARTAMENTO',
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
+    catalogoPadreCodigo: 'DEPARTAMENTO',
     activo: true,
   },
   {
-    id: IDS.dominioTipoDocumento,
+    id: IDS.catalogoTipoDocumento,
     codigo: 'TIPO_DOCUMENTO',
     nombre: 'Tipos de Documento',
     descripcion: 'Documentos de identificación admitidos por el sistema',
-    permiteJerarquia: false,
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
     activo: true,
   },
 ];
 
-// ─── Dominios maestros (valores) ────────────────────────────────────────────
-type DominioValorSeed = {
+// ─── Catálogos maestros (opciones) ──────────────────────────────────────────
+type CatalogoOpcionSeed = {
   id: string;
-  dominioCodigo: string;
+  catalogoCodigo: string;
   codigo: string;
   nombre: string;
-  valor: string;
-  ordenMenu: number;
-  atributos?: Record<string, unknown>;
+  orden: number;
+  porDefecto?: boolean;
 };
 
-const DOMINIOS_VALORES: DominioValorSeed[] = [
+const CATALOGO_OPCIONES: CatalogoOpcionSeed[] = [
   // Casa Central
-  { id: IDS.dominioValorCasaCentral001, dominioCodigo: 'CASA_CENTRAL', codigo: 'AGE-001', nombre: 'Casa Central Zona Pradera', valor: 'AGE-001', ordenMenu: 1 },
-  { id: IDS.dominioValorCasaCentral002, dominioCodigo: 'CASA_CENTRAL', codigo: 'AGE-002', nombre: 'Sucursal Financiera Reforma', valor: 'AGE-002', ordenMenu: 2 },
-  { id: IDS.dominioValorCasaCentral003, dominioCodigo: 'CASA_CENTRAL', codigo: 'AGE-003', nombre: 'Agencia Las Majadas', valor: 'AGE-003', ordenMenu: 3 },
-  { id: IDS.dominioValorCasaCentral004, dominioCodigo: 'CASA_CENTRAL', codigo: 'AGE-004', nombre: 'Centro Financiero Los Próceres', valor: 'AGE-004', ordenMenu: 4 },
-  { id: IDS.dominioValorCasaCentral005, dominioCodigo: 'CASA_CENTRAL', codigo: 'AGE-005', nombre: 'Agencia Quetzaltenango', valor: 'AGE-005', ordenMenu: 5 },
+  { id: IDS.opcionCasaCentral001, catalogoCodigo: 'CASA_CENTRAL', codigo: 'AGE-001', nombre: 'Casa Central Zona Pradera', orden: 1, porDefecto: true },
+  { id: IDS.opcionCasaCentral002, catalogoCodigo: 'CASA_CENTRAL', codigo: 'AGE-002', nombre: 'Sucursal Financiera Reforma', orden: 2 },
+  { id: IDS.opcionCasaCentral003, catalogoCodigo: 'CASA_CENTRAL', codigo: 'AGE-003', nombre: 'Agencia Las Majadas', orden: 3 },
+  { id: IDS.opcionCasaCentral004, catalogoCodigo: 'CASA_CENTRAL', codigo: 'AGE-004', nombre: 'Centro Financiero Los Próceres', orden: 4 },
+  { id: IDS.opcionCasaCentral005, catalogoCodigo: 'CASA_CENTRAL', codigo: 'AGE-005', nombre: 'Agencia Quetzaltenango', orden: 5 },
   // País
-  { id: IDS.dominioValorPaisGT, dominioCodigo: 'PAIS', codigo: 'GT', nombre: 'Guatemala', valor: '502', ordenMenu: 1 },
-  { id: IDS.dominioValorPaisSV, dominioCodigo: 'PAIS', codigo: 'SV', nombre: 'El Salvador', valor: '503', ordenMenu: 2 },
-  { id: IDS.dominioValorPaisHN, dominioCodigo: 'PAIS', codigo: 'HN', nombre: 'Honduras', valor: '504', ordenMenu: 3 },
-  { id: IDS.dominioValorPaisCR, dominioCodigo: 'PAIS', codigo: 'CR', nombre: 'Costa Rica', valor: '506', ordenMenu: 4 },
-  { id: IDS.dominioValorPaisPA, dominioCodigo: 'PAIS', codigo: 'PA', nombre: 'Panamá', valor: '507', ordenMenu: 5 },
-  { id: IDS.dominioValorPaisUS, dominioCodigo: 'PAIS', codigo: 'US', nombre: 'Estados Unidos', valor: '1', ordenMenu: 6 },
+  { id: IDS.opcionPaisGT, catalogoCodigo: 'PAIS', codigo: 'GT', nombre: 'Guatemala', orden: 1, porDefecto: true },
+  { id: IDS.opcionPaisSV, catalogoCodigo: 'PAIS', codigo: 'SV', nombre: 'El Salvador', orden: 2 },
+  { id: IDS.opcionPaisHN, catalogoCodigo: 'PAIS', codigo: 'HN', nombre: 'Honduras', orden: 3 },
+  { id: IDS.opcionPaisCR, catalogoCodigo: 'PAIS', codigo: 'CR', nombre: 'Costa Rica', orden: 4 },
+  { id: IDS.opcionPaisPA, catalogoCodigo: 'PAIS', codigo: 'PA', nombre: 'Panamá', orden: 5 },
+  { id: IDS.opcionPaisUS, catalogoCodigo: 'PAIS', codigo: 'US', nombre: 'Estados Unidos', orden: 6 },
   // Moneda
-  { id: IDS.dominioValorMonedaGTQ, dominioCodigo: 'MONEDA', codigo: 'GTQ', nombre: 'Quetzales - GTQ', valor: 'GTQ', ordenMenu: 1, atributos: { simbolo: 'Q', decimales: 2 } },
-  { id: IDS.dominioValorMonedaUSD, dominioCodigo: 'MONEDA', codigo: 'USD', nombre: 'Dólares Estadounidenses - USD', valor: 'USD', ordenMenu: 2, atributos: { simbolo: '$', decimales: 2 } },
-  { id: IDS.dominioValorMonedaEUR, dominioCodigo: 'MONEDA', codigo: 'EUR', nombre: 'Euros - EUR', valor: 'EUR', ordenMenu: 3, atributos: { simbolo: '€', decimales: 2 } },
+  { id: IDS.opcionMonedaGTQ, catalogoCodigo: 'MONEDA', codigo: 'GTQ', nombre: 'Quetzales - GTQ', orden: 1, porDefecto: true },
+  { id: IDS.opcionMonedaUSD, catalogoCodigo: 'MONEDA', codigo: 'USD', nombre: 'Dólares Estadounidenses - USD', orden: 2 },
+  { id: IDS.opcionMonedaEUR, catalogoCodigo: 'MONEDA', codigo: 'EUR', nombre: 'Euros - EUR', orden: 3 },
   // Tipo de documento
-  { id: IDS.dominioValorTipoDocumentoDPI, dominioCodigo: 'TIPO_DOCUMENTO', codigo: 'DPI', nombre: 'Documento Personal de Identificación', valor: 'DPI', ordenMenu: 1 },
-  { id: IDS.dominioValorTipoDocumentoPasaporte, dominioCodigo: 'TIPO_DOCUMENTO', codigo: 'PASAPORTE', nombre: 'Pasaporte', valor: 'PASAPORTE', ordenMenu: 2 },
-  { id: IDS.dominioValorTipoDocumentoNit, dominioCodigo: 'TIPO_DOCUMENTO', codigo: 'NIT', nombre: 'Número de Identificación Tributaria', valor: 'NIT', ordenMenu: 3 },
+  { id: IDS.opcionTipoDocumentoDPI, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'DPI', nombre: 'Documento Personal de Identificación', orden: 1, porDefecto: true },
+  { id: IDS.opcionTipoDocumentoPasaporte, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'PASAPORTE', nombre: 'Pasaporte', orden: 2 },
+  { id: IDS.opcionTipoDocumentoNit, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'NIT', nombre: 'Número de Identificación Tributaria', orden: 3 },
 ];
 
 // ─── Configuración General (singleton) ──────────────────────────────────────
@@ -373,9 +384,9 @@ const DOMINIOS_VALORES: DominioValorSeed[] = [
 const CONFIG_GENERAL = {
   codigoInterno: 'HVC-CORP-001',
   nombreComercial: 'HVC Kapital Sociedad Anónima',
-  codigoCasaCentral: IDS.dominioValorCasaCentral001,
-  pais: IDS.dominioValorPaisGT,
-  monedaPrincipal: IDS.dominioValorMonedaGTQ,
+  codigoCasaCentral: IDS.opcionCasaCentral001,
+  pais: IDS.opcionPaisGT,
+  monedaPrincipal: IDS.opcionMonedaGTQ,
   fechaCierre: '2026-11-23',
   fechaApertura: '2026-11-24',
   cierreMensual: '2026-10-31',
@@ -390,7 +401,7 @@ const CONFIG_GENERAL = {
   activo: true,
 };
 
-// ─── Jerarquía Módulo → Política de parámetros generales ───────────────────
+// ─── Jerarquía Módulo → Funcionalidad ──────────────────────────────────────
 interface ConfigModuloSeed {
   codigo: string;
   nombre: string;
@@ -398,7 +409,7 @@ interface ConfigModuloSeed {
   orden: number;
 }
 
-interface ConfigPoliticaSeed {
+interface FuncionalidadSeed {
   moduloCodigo: string;
   codigo: string;
   nombre: string;
@@ -412,19 +423,29 @@ const CONFIG_MODULOS: ConfigModuloSeed[] = [
   { codigo: 'MOD_SEGURIDAD', nombre: 'Seguridad', descripcion: 'Control de acceso, sesiones y tokens.', orden: 3 },
   { codigo: 'MOD_FACTURACION', nombre: 'Facturación', descripcion: 'Timbrado CFDI, impuestos y retenciones.', orden: 4 },
   { codigo: 'MOD_NOTIFICACIONES', nombre: 'Notificaciones', descripcion: 'Alertas por SMS y correo electrónico.', orden: 5 },
-  { codigo: 'MOD_SISTEMA', nombre: 'Sistema', descripcion: 'Parámetros generales que no dependen de un módulo de negocio.', orden: 6 },
+  { codigo: 'MOD_SISTEMA', nombre: 'Sistema', descripcion: 'Parámetros generales y catálogos transversales del sistema.', orden: 6 },
+  { codigo: 'MOD_EMISOR', nombre: 'Emisor', descripcion: 'Productos, impuestos y datos del emisor.', orden: 7 },
+  { codigo: 'MOD_INVERSIONISTAS', nombre: 'Inversionistas', descripcion: 'Datos generales y perfilamiento de inversionistas.', orden: 8 },
+  { codigo: 'MOD_OPERACIONES', nombre: 'Operaciones', descripcion: 'Operaciones y movimientos del negocio.', orden: 9 },
 ];
 
-const CONFIG_POLITICAS: ConfigPoliticaSeed[] = [
-  { moduloCodigo: 'MOD_CREDITOS', codigo: 'POL_TASAS_COMISIONES', nombre: 'Tasas y Comisiones', descripcion: 'Tasas de interés, comisiones y cargos aplicables.', orden: 1 },
-  { moduloCodigo: 'MOD_CREDITOS', codigo: 'POL_ORIGINACION_LIMITES', nombre: 'Originación y Límites', descripcion: 'Montos máximos, plazos y reglas de originación.', orden: 2 },
+const FUNCIONALIDADES: FuncionalidadSeed[] = [
+  { moduloCodigo: 'MOD_SISTEMA', codigo: 'FUNC_CONFIG_GENERAL', nombre: 'Configuración General', descripcion: 'Catálogos maestros de la configuración institucional.', orden: 1 },
+  { moduloCodigo: 'MOD_SISTEMA', codigo: 'FUNC_DATOS_GENERALES', nombre: 'Datos Generales', descripcion: 'Catálogos transversales de datos generales.', orden: 2 },
+  { moduloCodigo: 'MOD_EMISOR', codigo: 'FUNC_PRODUCTOS', nombre: 'Productos', descripcion: 'Catálogos de productos financieros.', orden: 1 },
+  { moduloCodigo: 'MOD_EMISOR', codigo: 'FUNC_IMPUESTOS', nombre: 'Impuestos', descripcion: 'Catálogos de impuestos y retenciones.', orden: 2 },
+  { moduloCodigo: 'MOD_INVERSIONISTAS', codigo: 'FUNC_PERFILAMIENTO_KYC', nombre: 'Perfilamiento KYC', descripcion: 'Catálogos de perfilamiento y conocimiento del cliente.', orden: 1 },
+  { moduloCodigo: 'MOD_OPERACIONES', codigo: 'FUNC_OPERACIONES', nombre: 'Operaciones', descripcion: 'Catálogos de operaciones y movimientos.', orden: 1 },
+  // Funcionalidades de configuración que antes eran políticas.
+  { moduloCodigo: 'MOD_CREDITOS', codigo: 'POL_TASAS_COMISIONES', nombre: 'Tasas y Comisiones', descripcion: 'Tasas de interés, comisiones y cargos aplicables.', orden: 3 },
+  { moduloCodigo: 'MOD_CREDITOS', codigo: 'POL_ORIGINACION_LIMITES', nombre: 'Originación y Límites', descripcion: 'Montos máximos, plazos y reglas de originación.', orden: 4 },
   { moduloCodigo: 'MOD_COBRANZA', codigo: 'POL_MORA_CASTIGOS', nombre: 'Mora y Castigos', descripcion: 'Días de gracia, penalizaciones y castigo de cartera.', orden: 1 },
   { moduloCodigo: 'MOD_SEGURIDAD', codigo: 'POL_CONTROL_ACCESO', nombre: 'Control de Acceso', descripcion: 'Intentos fallidos, bloqueo y políticas de acceso.', orden: 1 },
   { moduloCodigo: 'MOD_SEGURIDAD', codigo: 'POL_SESIONES_TOKENS', nombre: 'Sesiones y Tokens', descripcion: 'Expiración de sesiones y vigencia de tokens.', orden: 2 },
   { moduloCodigo: 'MOD_FACTURACION', codigo: 'POL_TIMBRADO_CFDI', nombre: 'Timbrado CFDI', descripcion: 'Proveedor de timbrado y datos fiscales.', orden: 1 },
   { moduloCodigo: 'MOD_FACTURACION', codigo: 'POL_IMPUESTOS_RETENCIONES', nombre: 'Impuestos y Retenciones', descripcion: 'Tasas de IVA, ISR y retenciones.', orden: 2 },
   { moduloCodigo: 'MOD_NOTIFICACIONES', codigo: 'POL_ALERTAS_SMS_EMAIL', nombre: 'Alertas SMS y Email', descripcion: 'Remitentes y plantillas de notificación.', orden: 1 },
-  { moduloCodigo: 'MOD_SISTEMA', codigo: 'POL_REGLAS_GENERALES', nombre: 'Reglas Generales', descripcion: 'Parámetros generales del sistema.', orden: 1 },
+  { moduloCodigo: 'MOD_SISTEMA', codigo: 'POL_REGLAS_GENERALES', nombre: 'Reglas Generales', descripcion: 'Parámetros generales del sistema.', orden: 3 },
 ];
 
 // ─── DataSource bootstrap ────────────────────────────────────────────────────
@@ -436,7 +457,7 @@ async function bootstrap(): Promise<DataSource> {
     username: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    entities: [Rol, Menu, Acceso, Sucursal, Puesto, Usuario, Permiso, PermisoRol, PermisoUsuario, Config, ConfigModulo, ConfigPolitica, Keys, TipoUsuario, Dominio, DominioValor, ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion], // ← sync with database/entities/index.ts if you add entities
+    entities: [Rol, Menu, Acceso, Sucursal, Puesto, Usuario, Permiso, PermisoRol, PermisoUsuario, Config, Modulo, Funcionalidad, Keys, TipoUsuario, Catalogo, CatalogoOpciones, ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion], // ← sync with database/entities/index.ts if you add entities
     synchronize: false,
     options: {
       useUTC: true,
@@ -451,17 +472,6 @@ async function bootstrap(): Promise<DataSource> {
 async function exists<T>(repo: any, where: Record<string, any>): Promise<boolean> {
   const count = await repo.count({ where });
   return count > 0;
-}
-
-/**
- * Serializa los atributos dinámicos de un ítem como JSON (nvarchar(MAX)).
- * Local al seed para no depender de módulos de catálogos que pueden no
- * estar presentes en todas las ramas.
- */
-function serializarJson(
-  valor?: Record<string, unknown> | null,
-): string | null {
-  return valor === undefined || valor === null ? null : JSON.stringify(valor);
 }
 
 // ─── Seed functions ──────────────────────────────────────────────────────────
@@ -712,7 +722,7 @@ async function seedPermisosRol(ds: DataSource): Promise<void> {
 }
 
 async function seedConfigModulos(ds: DataSource): Promise<void> {
-  const repo = ds.getRepository(ConfigModulo);
+  const repo = ds.getRepository(Modulo);
 
   for (const modulo of CONFIG_MODULOS) {
     const existente = await repo.findOne({ where: { codigo: modulo.codigo } });
@@ -730,73 +740,79 @@ async function seedConfigModulos(ds: DataSource): Promise<void> {
   }
 }
 
-async function seedConfigPoliticas(ds: DataSource): Promise<void> {
-  const repo = ds.getRepository(ConfigPolitica);
-  const moduloRepo = ds.getRepository(ConfigModulo);
+async function seedFuncionalidades(ds: DataSource): Promise<void> {
+  const repo = ds.getRepository(Funcionalidad);
+  const moduloRepo = ds.getRepository(Modulo);
 
-  for (const politica of CONFIG_POLITICAS) {
+  for (const funcionalidad of FUNCIONALIDADES) {
     const modulo = await moduloRepo.findOne({
-      where: { codigo: politica.moduloCodigo },
+      where: { codigo: funcionalidad.moduloCodigo },
     });
 
-    // La política se referencia por UUID (`moduloId`); el código del módulo
-    // solo es un atajo del seed, igual que en catálogos.
+    // La funcionalidad se referencia por UUID (`moduloId`); el código del
+    // módulo solo es un atajo del seed.
     if (!modulo) {
       console.warn(
-        `  ⚠️  Módulo "${politica.moduloCodigo}" no existe — política "${politica.codigo}" omitida.`,
+        `  ⚠️  Módulo "${funcionalidad.moduloCodigo}" no existe — funcionalidad "${funcionalidad.codigo}" omitida.`,
       );
       continue;
     }
 
     const existente = await repo.findOne({
-      where: { codigo: politica.codigo },
+      where: { codigo: funcionalidad.codigo },
     });
     if (existente) {
       await repo.update(
         { id: existente.id },
-        { nombre: politica.nombre, orden: politica.orden },
+        {
+          nombre: funcionalidad.nombre,
+          orden: funcionalidad.orden,
+          moduloId: modulo.id,
+        },
       );
       console.log(
-        `  ⏭️  Política "${politica.codigo}" ya existe — actualizada.`,
+        `  ⏭️  Funcionalidad "${funcionalidad.codigo}" ya existe — actualizada.`,
       );
     } else {
       await repo.save(
         repo.create({
           moduloId: modulo.id,
-          codigo: politica.codigo,
-          nombre: politica.nombre,
-          descripcion: politica.descripcion,
-          orden: politica.orden,
+          codigo: funcionalidad.codigo,
+          nombre: funcionalidad.nombre,
+          descripcion: funcionalidad.descripcion,
+          orden: funcionalidad.orden,
         }),
       );
-      console.log(`  ✅ Política "${politica.codigo}" creada.`);
+      console.log(`  ✅ Funcionalidad "${funcionalidad.codigo}" creada.`);
     }
   }
 }
 
 async function seedConfig(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(Config);
-  const politicaRepo = ds.getRepository(ConfigPolitica);
+  const funcionalidadRepo = ds.getRepository(Funcionalidad);
 
   const configs = [
-    { id: IDS.configDiasClave, politicaCodigo: 'POL_SESIONES_TOKENS', llave: 'DIAS_VENCIMIENTO_CLAVE', valor: '90', tipo: 'number', descripcion: 'Días que transcurren antes de exigir cambio de contraseña.', activo: true },
-    { id: IDS.configMetodoAuthDefault, politicaCodigo: 'POL_CONTROL_ACCESO', llave: 'METODO_AUTENTICACION_DEFAULT', valor: 'Local', tipo: 'string', descripcion: 'Método de autenticación por defecto para usuarios (Local o Active Directory)', activo: true },
-    { id: IDS.configRolDefault, politicaCodigo: 'POL_REGLAS_GENERALES', llave: 'ROL_DEFAULT_ID', valor: IDS.rolInvitado, tipo: 'string', descripcion: 'UUID del rol asignado por defecto al crear o editar un usuario si se selecciona la opción Por Defecto.', activo: true },
+    { id: IDS.configDiasClave, funcionalidadCodigo: 'POL_SESIONES_TOKENS', llave: 'DIAS_VENCIMIENTO_CLAVE', valor: '90', tipo: 'number', descripcion: 'Días que transcurren antes de exigir cambio de contraseña.', activo: true },
+    { id: IDS.configMetodoAuthDefault, funcionalidadCodigo: 'POL_CONTROL_ACCESO', llave: 'METODO_AUTENTICACION_DEFAULT', valor: 'Local', tipo: 'string', descripcion: 'Método de autenticación por defecto para usuarios (Local o Active Directory)', activo: true },
+    { id: IDS.configRolDefault, funcionalidadCodigo: 'POL_REGLAS_GENERALES', llave: 'ROL_DEFAULT_ID', valor: IDS.rolInvitado, tipo: 'string', descripcion: 'UUID del rol asignado por defecto al crear o editar un usuario si se selecciona la opción Por Defecto.', activo: true },
   ];
 
-  for (const { politicaCodigo, ...config } of configs) {
-    const politica = await politicaRepo.findOne({
-      where: { codigo: politicaCodigo },
+  for (const { funcionalidadCodigo, ...config } of configs) {
+    const funcionalidad = await funcionalidadRepo.findOne({
+      where: { codigo: funcionalidadCodigo },
     });
-    if (!politica) {
+    if (!funcionalidad) {
       console.warn(
-        `  ⚠️  Política "${politicaCodigo}" no existe — Config "${config.llave}" omitido.`,
+        `  ⚠️  Funcionalidad "${funcionalidadCodigo}" no existe — Config "${config.llave}" omitido.`,
       );
       continue;
     }
 
     if (!(await exists(repo, { id: config.id }))) {
-      await repo.save(repo.create({ ...config, politicaId: politica.id }));
+      await repo.save(
+        repo.create({ ...config, funcionalidadId: funcionalidad.id }),
+      );
       console.log(`  ✅ Config "${config.llave}" creado.`);
     } else {
       console.log(`  ⏭️  Config "${config.llave}" ya existe — omitido.`);
@@ -834,61 +850,108 @@ async function seedKeys(ds: DataSource): Promise<void> {
   }
 }
 
-async function seedDominios(ds: DataSource): Promise<void> {
-  const repo = ds.getRepository(Dominio);
+async function seedCatalogos(ds: DataSource): Promise<void> {
+  const repo = ds.getRepository(Catalogo);
+  const funcionalidadRepo = ds.getRepository(Funcionalidad);
 
-  for (const dominio of DOMINIOS) {
-    if (!(await exists(repo, { codigo: dominio.codigo }))) {
-      await repo.save(repo.create(dominio));
-      console.log(`  ✅ Dominio "${dominio.codigo}" creado.`);
+  for (const catalogo of CATALOGOS) {
+    const funcionalidad = await funcionalidadRepo.findOne({
+      where: { codigo: catalogo.funcionalidadCodigo },
+    });
+
+    if (!funcionalidad) {
+      console.warn(
+        `  ⚠️  Funcionalidad "${catalogo.funcionalidadCodigo}" no existe — catálogo "${catalogo.codigo}" omitido.`,
+      );
+      continue;
+    }
+
+    // El catálogo padre se resuelve por código; se persiste su UUID.
+    let catalogoPadreId: string | null = null;
+    if (catalogo.catalogoPadreCodigo) {
+      const padre = await repo.findOne({
+        where: { codigo: catalogo.catalogoPadreCodigo },
+      });
+      if (!padre) {
+        console.warn(
+          `  ⚠️  Catálogo padre "${catalogo.catalogoPadreCodigo}" no existe — catálogo "${catalogo.codigo}" omitido.`,
+        );
+        continue;
+      }
+      catalogoPadreId = padre.id;
+    }
+
+    const existente = await repo.findOne({
+      where: { codigo: catalogo.codigo },
+    });
+    if (existente) {
+      // No se toca `catalogoPadreId`: el trigger bloquea cambiarlo cuando ya
+      // existen opciones registradas.
+      await repo.update(
+        { id: existente.id },
+        {
+          nombre: catalogo.nombre,
+          descripcion: catalogo.descripcion,
+          funcionalidadId: funcionalidad.id,
+        },
+      );
+      console.log(`  ⏭️  Catálogo "${catalogo.codigo}" ya existe — actualizado.`);
     } else {
-      console.log(`  ⏭️  Dominio "${dominio.codigo}" ya existe — omitido.`);
+      await repo.save(
+        repo.create({
+          id: catalogo.id,
+          funcionalidadId: funcionalidad.id,
+          catalogoPadreId,
+          codigo: catalogo.codigo,
+          nombre: catalogo.nombre,
+          descripcion: catalogo.descripcion,
+          activo: catalogo.activo,
+        }),
+      );
+      console.log(`  ✅ Catálogo "${catalogo.codigo}" creado.`);
     }
   }
 }
 
-async function seedDominiosValores(ds: DataSource): Promise<void> {
-  const repo = ds.getRepository(DominioValor);
-  const dominioRepo = ds.getRepository(Dominio);
+async function seedCatalogoOpciones(ds: DataSource): Promise<void> {
+  const repo = ds.getRepository(CatalogoOpciones);
+  const catalogoRepo = ds.getRepository(Catalogo);
 
-  for (const { dominioCodigo, atributos, ...valor } of DOMINIOS_VALORES) {
-    const dominio = await dominioRepo.findOne({
-      where: { codigo: dominioCodigo },
+  for (const { catalogoCodigo, ...opcion } of CATALOGO_OPCIONES) {
+    const catalogo = await catalogoRepo.findOne({
+      where: { codigo: catalogoCodigo },
     });
 
-    // El dominio se busca por código solo como atajo del seed; la referencia
-    // que se persiste es el UUID (`dominioId`), igual que en la API.
-    if (!dominio) {
+    if (!catalogo) {
       console.warn(
-        `  ⚠️  Dominio "${dominioCodigo}" no existe — valor "${valor.codigo}" omitido.`,
+        `  ⚠️  Catálogo "${catalogoCodigo}" no existe — opción "${opcion.codigo}" omitida.`,
       );
       continue;
     }
 
-    // Mismo criterio que DominioValoresService.create (DOM-07-02): un dominio
-    // inactivo no admite valores nuevos.
-    if (!dominio.activo) {
+    if (!catalogo.activo) {
       console.warn(
-        `  ⚠️  Dominio "${dominioCodigo}" está inactivo — valores omitidos.`,
+        `  ⚠️  Catálogo "${catalogoCodigo}" está inactivo — opciones omitidas.`,
       );
       continue;
     }
 
-    if (!(await exists(repo, { dominioId: dominio.id, codigo: valor.codigo }))) {
+    if (!(await exists(repo, { catalogoId: catalogo.id, codigo: opcion.codigo }))) {
       await repo.save(
         repo.create({
-          ...valor,
-          dominioId: dominio.id,
-          // Misma serialización que los servicios de dominios (nvarchar(MAX)).
-          atributos: serializarJson(atributos),
+          ...opcion,
+          catalogoId: catalogo.id,
+          // El seed actual solo siembra catálogos raíz.
+          opcionPadreId: null,
+          porDefecto: opcion.porDefecto ?? false,
         }),
       );
       console.log(
-        `  ✅ Valor "${valor.codigo}" del dominio "${dominioCodigo}" creado.`,
+        `  ✅ Opción "${opcion.codigo}" del catálogo "${catalogoCodigo}" creada.`,
       );
     } else {
       console.log(
-        `  ⏭️  Valor "${valor.codigo}" del dominio "${dominioCodigo}" ya existe — omitido.`,
+        `  ⏭️  Opción "${opcion.codigo}" del catálogo "${catalogoCodigo}" ya existe — omitida.`,
       );
     }
   }
@@ -902,21 +965,23 @@ async function seedConfigGeneral(ds: DataSource): Promise<void> {
     return;
   }
 
-  // Los tres UUID deben existir y estar activos: sus FKs son NO ACTION.
-  const valorRepo = ds.getRepository(DominioValor);
+  // Los tres UUID deben existir, estar activos y pertenecer al catálogo
+  // esperado: sus FKs son NO ACTION.
+  const opcionRepo = ds.getRepository(CatalogoOpciones);
   const referencias = [
-    { campo: 'codigoCasaCentral', id: CONFIG_GENERAL.codigoCasaCentral },
-    { campo: 'pais', id: CONFIG_GENERAL.pais },
-    { campo: 'monedaPrincipal', id: CONFIG_GENERAL.monedaPrincipal },
+    { campo: 'codigoCasaCentral', id: CONFIG_GENERAL.codigoCasaCentral, catalogo: 'CASA_CENTRAL' },
+    { campo: 'pais', id: CONFIG_GENERAL.pais, catalogo: 'PAIS' },
+    { campo: 'monedaPrincipal', id: CONFIG_GENERAL.monedaPrincipal, catalogo: 'MONEDA' },
   ];
 
   for (const referencia of referencias) {
-    const valor = await valorRepo.findOne({
+    const opcion = await opcionRepo.findOne({
       where: { id: referencia.id, activo: true },
+      relations: { catalogo: true },
     });
-    if (!valor) {
+    if (!opcion || !opcion.catalogo || opcion.catalogo.codigo !== referencia.catalogo) {
       console.warn(
-        `  ⚠️  Valor de dominio para "${referencia.campo}" no existe o está inactivo — Configuración General omitida.`,
+        `  ⚠️  La opción de catálogo para "${referencia.campo}" no existe, está inactiva o no pertenece al catálogo ${referencia.catalogo} — Configuración General omitida.`,
       );
       return;
     }
@@ -972,11 +1037,17 @@ async function main(): Promise<void> {
     console.log('\n── Tipos de usuario ──');
     await seedTiposUsuario(ds);
 
-    console.log('\n── Dominios maestros ──');
-    await seedDominios(ds);
+    console.log('\n── Config (módulos) ──');
+    await seedConfigModulos(ds);
 
-    console.log('\n── Dominios maestros (valores) ──');
-    await seedDominiosValores(ds);
+    console.log('\n── Config (funcionalidades) ──');
+    await seedFuncionalidades(ds);
+
+    console.log('\n── Catálogos maestros ──');
+    await seedCatalogos(ds);
+
+    console.log('\n── Catálogos maestros (opciones) ──');
+    await seedCatalogoOpciones(ds);
 
     console.log('\n── Configuración General ──');
     await seedConfigGeneral(ds);
@@ -995,12 +1066,6 @@ async function main(): Promise<void> {
 
     console.log('\n── Permisos-Rol (Admin) ──');
     await seedPermisosRol(ds);
-
-    console.log('\n── Config (módulos) ──');
-    await seedConfigModulos(ds);
-
-    console.log('\n── Config (políticas) ──');
-    await seedConfigPoliticas(ds);
 
     console.log('\n── Config (parámetros) ──');
     await seedConfig(ds);
