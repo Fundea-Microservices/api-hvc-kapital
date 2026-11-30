@@ -9,7 +9,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { DominioValor } from '../dominios/dominio-valor.entity';
+import { CatalogoOpciones } from '../catalogos/catalogo-opciones.entity';
 
 /**
  * Configuración General Institucional — patrón Singleton.
@@ -18,8 +18,8 @@ import { DominioValor } from '../dominios/dominio-valor.entity';
  * el registro inicial lo crea el seed y las modificaciones pasan por el
  * servicio transaccional que audita en `BitacoraConfigGeneral`.
  *
- * Las tres llaves hacia `DominioValor` usan `NO ACTION` para evitar rutas de
- * cascada múltiple en SQL Server (igual que DominioValor.padreId).
+ * Las tres llaves hacia `CatalogoOpciones` usan `NO ACTION` para evitar rutas
+ * de cascada múltiple en SQL Server.
  */
 @Entity({ schema: 'config', name: 'ConfigGeneral' })
 @Index('UQ_ConfigGeneral_codigoInterno', ['codigoInterno'], {
@@ -40,35 +40,47 @@ export class ConfigGeneral {
   @Column({ type: 'nvarchar', length: 150 })
   nombreComercial!: string;
 
+  /** FK a `CatalogoOpciones.id` del catálogo `CASA_CENTRAL`. */
   @Column({ type: 'uuid' })
   codigoCasaCentral!: string;
 
-  @ManyToOne(() => DominioValor, {
+  @ManyToOne(() => CatalogoOpciones, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION',
   })
-  @JoinColumn({ name: 'codigoCasaCentral' })
-  casaCentralValor?: DominioValor;
+  @JoinColumn({
+    name: 'codigoCasaCentral',
+    foreignKeyConstraintName: 'FK_ConfigGeneral_CasaCentral',
+  })
+  casaCentralValor?: CatalogoOpciones;
 
+  /** FK a `CatalogoOpciones.id` del catálogo `PAIS`. */
   @Column({ type: 'uuid' })
   pais!: string;
 
-  @ManyToOne(() => DominioValor, {
+  @ManyToOne(() => CatalogoOpciones, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION',
   })
-  @JoinColumn({ name: 'pais' })
-  paisValor?: DominioValor;
+  @JoinColumn({
+    name: 'pais',
+    foreignKeyConstraintName: 'FK_ConfigGeneral_Pais',
+  })
+  paisValor?: CatalogoOpciones;
 
+  /** FK a `CatalogoOpciones.id` del catálogo `MONEDA`. */
   @Column({ type: 'uuid' })
   monedaPrincipal!: string;
 
-  @ManyToOne(() => DominioValor, {
+  @ManyToOne(() => CatalogoOpciones, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION',
   })
-  @JoinColumn({ name: 'monedaPrincipal' })
-  monedaValor?: DominioValor;
+  @JoinColumn({
+    name: 'monedaPrincipal',
+    foreignKeyConstraintName: 'FK_ConfigGeneral_Moneda',
+  })
+  monedaValor?: CatalogoOpciones;
 
   // Tipo `date` puro: evita desfases de zona horaria en fechas contables.
   @Column({ type: 'date' })
@@ -115,4 +127,4 @@ export class ConfigGeneral {
 
   @DeleteDateColumn({ type: 'datetime2', nullable: true })
   deleted_at?: Date;
-}
+}
