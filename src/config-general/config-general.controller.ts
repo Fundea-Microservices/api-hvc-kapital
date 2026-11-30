@@ -63,7 +63,7 @@ export class ConfigGeneralController {
   @ApiOperation({
     summary: 'Consultar la configuración general institucional',
     description:
-      'Devuelve el único registro de ConfigGeneral con `codigoCasaCentral`, `pais` y `monedaPrincipal` expandidos desde DominioValor.',
+      'Devuelve el único registro de ConfigGeneral con `codigoCasaCentral`, `pais` y `monedaPrincipal` expandidos desde CatalogoOpciones (catálogos CASA_CENTRAL, PAIS y MONEDA).',
   })
   @ApiOkResponse({
     description: 'Configuración general encontrada.',
@@ -176,7 +176,7 @@ export class ConfigGeneralController {
   @ApiResponse({
     status: 400,
     description:
-      'CFG-10: no existe el registro. CFG-12: UUID de dominio inválido. CFG-13: falta auth_code para fechas. CFG-14: permiso no encontrado. AUTH-VAL-*: auth_code inválido.',
+      'CFG-10: no existe el registro. CFG-12: opción de catálogo inválida. CFG-13: falta auth_code para fechas. CFG-14: permiso no encontrado. AUTH-VAL-*: auth_code inválido.',
   })
   @ApiResponse({
     status: 403,
