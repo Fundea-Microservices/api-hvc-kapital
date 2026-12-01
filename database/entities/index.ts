@@ -15,8 +15,8 @@ import { Menu } from './menu.entity';
 import { Acceso } from './acceso.entity';
 import { Keys } from './keys.entity';
 import { Config } from './config.entity';
-import { ConfigModulo } from './config-modulo.entity';
-import { ConfigPolitica } from './config-politica.entity';
+import { Modulo } from './modulo.entity';
+import { Funcionalidad } from './funcionalidad.entity';
 import { Puesto } from './puesto.entity';
 import { Sucursal } from './sucursal.entity';
 import { Permiso } from './permisos/permiso.entity';
@@ -27,9 +27,8 @@ import { Carousel } from './carousel.entity';
 import { TipoUsuario } from './tipo-usuario.entity';
 import { Dispositivo } from './dispositivo.entity';
 import { SesionApp } from './sesion-app.entity';
-import { Dominio } from './dominios/dominio.entity';
-import { DominioValor } from './dominios/dominio-valor.entity';
-import { DominioRelacion } from './dominios/dominio-relacion.entity';
+import { Catalogo } from './catalogos/catalogo.entity';
+import { CatalogoOpciones } from './catalogos/catalogo-opciones.entity';
 import { ConfigGeneral } from './configuracion/config-general.entity';
 import { BitacoraConfigGeneral } from './configuracion/bitacora-config-general.entity';
 
@@ -40,8 +39,8 @@ export const allEntities = [
   Acceso,
   Keys,
   Config,
-  ConfigModulo,
-  ConfigPolitica,
+  Modulo,
+  Funcionalidad,
   Puesto,
   Sucursal,
   Permiso,
@@ -52,9 +51,8 @@ export const allEntities = [
   TipoUsuario,
   Dispositivo,
   SesionApp,
-  Dominio,
-  DominioValor,
-  DominioRelacion,
+  Catalogo,
+  CatalogoOpciones,
   ConfigGeneral,
   BitacoraConfigGeneral,
 ];
@@ -67,8 +65,8 @@ export {
   Acceso,
   Keys,
   Config,
-  ConfigModulo,
-  ConfigPolitica,
+  Modulo,
+  Funcionalidad,
   Puesto,
   Sucursal,
   Permiso,
@@ -79,9 +77,8 @@ export {
   TipoUsuario,
   Dispositivo,
   SesionApp,
-  Dominio,
-  DominioValor,
-  DominioRelacion,
+  Catalogo,
+  CatalogoOpciones,
   ConfigGeneral,
   BitacoraConfigGeneral,
-};
+};

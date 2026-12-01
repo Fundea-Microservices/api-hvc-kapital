@@ -43,7 +43,7 @@ const EJEMPLO_MODULO = {
   deleted_at: null,
 };
 
-const PATH = 'config/modulos';
+const PATH = 'modulos';
 
 @ApiTags('Config - Módulos')
 @ApiBearerAuth('jwt')
@@ -107,10 +107,29 @@ export class ConfigModulosController {
     return this.modulosService.findAll(paginationDto);
   }
 
+  @Get(':moduloId/funcionalidades')
+  @ApiOperation({
+    summary: 'Listar las funcionalidades de un módulo',
+    description:
+      'Funcionalidades activas (o filtradas por `activo`) del módulo indicado, ordenadas por `orden` y `nombre`. Alimenta los filtros en cascada de catálogos.',
+  })
+  @ApiParam({
+    name: 'moduloId',
+    format: 'uuid',
+    description: 'UUID del módulo.',
+  })
+  @ApiOkResponse({ description: 'Funcionalidades del módulo.' })
+  findFuncionalidades(
+    @Param('moduloId', ParseGuidPipe) moduloId: string,
+    @Query() paginationDto: PaginationActiveDto,
+  ) {
+    return this.modulosService.findFuncionalidades(moduloId, paginationDto);
+  }
+
   @Get(':id')
   @ApiOperation({
     summary: 'Consultar un módulo de configuración por su UUID',
-    description: 'Incluye sus políticas activas ordenadas por `orden`.',
+    description: 'Incluye sus funcionalidades activas ordenadas por `orden`.',
   })
   @ApiParam({
     name: 'id',
@@ -128,11 +147,11 @@ export class ConfigModulosController {
         message: 'Módulo de configuración encontrado',
         data: {
           ...EJEMPLO_MODULO,
-          politicas: [
+          funcionalidades: [
             {
               id: 'b7e2f8a1-4c3d-4e9b-8a12-9f0c1d2e3f4a',
               moduloId: EJEMPLO_MODULO.id,
-              codigo: 'POL_TASAS_COMISIONES',
+              codigo: 'FUNC_TASAS_COMISIONES',
               nombre: 'Tasas y Comisiones',
               descripcion: 'Tasas de interés, comisiones y cargos.',
               orden: 1,
@@ -233,7 +252,7 @@ export class ConfigModulosController {
   @ApiOperation({
     summary: 'Eliminar un módulo de configuración',
     description:
-      'Eliminación lógica (soft-delete) que además marca `activo = false` y compacta el orden: los módulos posteriores bajan una posición. Se rechaza si el módulo tiene políticas activas.',
+      'Eliminación lógica (soft-delete) que además marca `activo = false` y compacta el orden: los módulos posteriores bajan una posición. Se rechaza si el módulo tiene funcionalidades activas.',
   })
   @ApiParam({
     name: 'id',
@@ -257,7 +276,7 @@ export class ConfigModulosController {
   @ApiResponse({
     status: 400,
     description:
-      'El id no es válido, no existe el módulo o tiene políticas activas.',
+      'El id no es válido, no existe el módulo o tiene funcionalidades activas.',
   })
   remove(@Param('id', ParseGuidPipe) id: string) {
     return this.modulosService.remove(id);

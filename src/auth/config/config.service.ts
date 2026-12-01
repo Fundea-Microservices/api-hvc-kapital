@@ -2,7 +2,7 @@ import { HttpException, HttpStatus, Inject, Injectable, Logger } from '@nestjs/c
 import { BaseService } from 'src/common';
 import { Brackets, Not, Repository } from 'typeorm';
 import { Config } from 'database/entities/config.entity';
-import { ConfigPolitica } from 'database/entities/config-politica.entity';
+import { Funcionalidad } from 'database/entities/funcionalidad.entity';
 import {
   CreateConfigDto,
   PaginationConfigDto,
@@ -16,8 +16,8 @@ export class ConfigService extends BaseService {
     @Inject('CONFIG_REPOSITORY')
     private readonly configRepository: Repository<Config>,
 
-    @Inject('CONFIG_POLITICA_REPOSITORY')
-    private readonly politicaRepository: Repository<ConfigPolitica>,
+    @Inject('FUNCIONALIDAD_REPOSITORY')
+    private readonly funcionalidadRepository: Repository<Funcionalidad>,
 
     private readonly executor: AuthorizationExecutorService,
   ) {
@@ -44,8 +44,8 @@ export class ConfigService extends BaseService {
         );
       }
 
-      await this.validarPoliticaActiva(
-        createConfigDto.politicaId,
+      await this.validarFuncionalidadActiva(
+        createConfigDto.funcionalidadId,
         'AUT-80-02',
         'AUT-80-03',
         'AUT-80-04',
@@ -93,14 +93,14 @@ export class ConfigService extends BaseService {
         activo,
         todos,
         moduloId,
-        politicaId,
+        funcionalidadId,
       } = paginationDto;
 
       const qb = this.configRepository
         .createQueryBuilder('c')
-        // Relaciones para que la tabla del frontend pinte Módulo y Política.
-        .leftJoinAndSelect('c.politica', 'politica')
-        .leftJoinAndSelect('politica.modulo', 'modulo');
+        // Relaciones para que la tabla del frontend pinte Módulo y Funcionalidad.
+        .leftJoinAndSelect('c.funcionalidad', 'funcionalidad')
+        .leftJoinAndSelect('funcionalidad.modulo', 'modulo');
 
       if (busqueda) {
         qb.andWhere(
@@ -117,13 +117,13 @@ export class ConfigService extends BaseService {
         qb.andWhere('c.activo = :activo', { activo });
       }
 
-      if (politicaId) {
-        qb.andWhere('c.politicaId = :politicaId', { politicaId });
+      if (funcionalidadId) {
+        qb.andWhere('c.funcionalidadId = :funcionalidadId', { funcionalidadId });
       }
 
-      // El módulo vive en la política: se filtra atravesando la relación.
+      // El módulo vive en la funcionalidad: se filtra atravesando la relación.
       if (moduloId) {
-        qb.andWhere('politica.moduloId = :moduloId', { moduloId });
+        qb.andWhere('funcionalidad.moduloId = :moduloId', { moduloId });
       }
 
       qb.orderBy('c.created_at', 'DESC');
@@ -162,7 +162,7 @@ export class ConfigService extends BaseService {
     try {
       const cfg = await this.configRepository.findOne({
         where: { id },
-        relations: { politica: { modulo: true } },
+        relations: { funcionalidad: { modulo: true } },
       });
       if (!cfg) {
         return this.customThrowError(
@@ -196,7 +196,7 @@ export class ConfigService extends BaseService {
     try {
       const cfg = await this.configRepository.findOne({
         where: { llave },
-        relations: { politica: { modulo: true } },
+        relations: { funcionalidad: { modulo: true } },
       });
       if (!cfg) {
         return this.customThrowError(
@@ -257,11 +257,11 @@ export class ConfigService extends BaseService {
         }
       }
 
-      // Al reasignar política se exige que exista y esté activa, igual que
+      // Al reasignar funcionalidad se exige que exista y esté activa, igual que
       // en la creación.
-      if (updateConfigDto.politicaId) {
-        await this.validarPoliticaActiva(
-          updateConfigDto.politicaId,
+      if (updateConfigDto.funcionalidadId) {
+        await this.validarFuncionalidadActiva(
+          updateConfigDto.funcionalidadId,
           'AUT-83-03',
           'AUT-83-04',
           'AUT-83-05',
@@ -340,46 +340,46 @@ export class ConfigService extends BaseService {
   }
 
   /**
-   * Verifica que la política y su módulo existan y estén activos antes de
+   * Verifica que la funcionalidad y su módulo existan y estén activos antes de
    * asociar parámetros.
    * Los códigos de error se reciben para conservar la numeración de cada
    * operación (alta vs. actualización).
    */
-  private async validarPoliticaActiva(
-    politicaId: string,
+  private async validarFuncionalidadActiva(
+    funcionalidadId: string,
     codigoNoExiste: string,
     codigoInactiva: string,
     codigoModuloInactivo: string,
   ): Promise<void> {
-    const politica = await this.politicaRepository.findOne({
-      where: { id: politicaId },
+    const funcionalidad = await this.funcionalidadRepository.findOne({
+      where: { id: funcionalidadId },
       relations: { modulo: true },
     });
 
-    if (!politica) {
+    if (!funcionalidad) {
       return this.customThrowError(
         '',
         codigoNoExiste,
-        `Política de configuración con ID ${politicaId} no encontrada`,
+        `Funcionalidad de configuración con ID ${funcionalidadId} no encontrada`,
       );
     }
 
-    if (!politica.activo) {
+    if (!funcionalidad.activo) {
       return this.customThrowError(
         '',
         codigoInactiva,
-        `La política ${politica.codigo} está inactiva; no puede asociarse a nuevos parámetros`,
+        `La funcionalidad ${funcionalidad.codigo} está inactiva; no puede asociarse a nuevos parámetros`,
       );
     }
 
-    // El módulo de la política también debe estar vigente: un módulo
-    // desactivado no admite parámetros nuevos, igual que una política
+    // El módulo de la funcionalidad también debe estar vigente: un módulo
+    // desactivado no admite parámetros nuevos, igual que una funcionalidad
     // inactiva.
-    if (!politica.modulo || !politica.modulo.activo) {
+    if (!funcionalidad.modulo || !funcionalidad.modulo.activo) {
       return this.customThrowError(
         '',
         codigoModuloInactivo,
-        `El módulo ${politica.modulo?.codigo ?? politica.moduloId} está inactivo; no puede asociarse a nuevos parámetros`,
+        `El módulo ${funcionalidad.modulo?.codigo ?? funcionalidad.moduloId} está inactivo; no puede asociarse a nuevos parámetros`,
       );
     }
   }

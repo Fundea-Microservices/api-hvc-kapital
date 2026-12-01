@@ -42,21 +42,21 @@ export class UpdateConfigGeneralDto {
   nombreComercial?: string;
 
   @ApiPropertyOptional({
-    description: 'UUID de un DominioValor activo del dominio CASA_CENTRAL.',
+    description: 'UUID de una opción activa del catálogo CASA_CENTRAL.',
   })
   @IsOptional()
   @IsUUID(undefined, { message: 'Campo codigoCasaCentral debe ser un UUID válido.' })
   codigoCasaCentral?: string;
 
   @ApiPropertyOptional({
-    description: 'UUID de un DominioValor activo del dominio PAIS.',
+    description: 'UUID de una opción activa del catálogo PAIS.',
   })
   @IsOptional()
   @IsUUID(undefined, { message: 'Campo pais debe ser un UUID válido.' })
   pais?: string;
 
   @ApiPropertyOptional({
-    description: 'UUID de un DominioValor activo del dominio MONEDA.',
+    description: 'UUID de una opción activa del catálogo MONEDA.',
   })
   @IsOptional()
   @IsUUID(undefined, { message: 'Campo monedaPrincipal debe ser un UUID válido.' })

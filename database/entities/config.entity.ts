@@ -9,7 +9,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { ConfigPolitica } from './config-politica.entity';
+import { Funcionalidad } from './funcionalidad.entity';
 
 export enum TipoConfiguracion {
   STRING = 'string',
@@ -20,28 +20,28 @@ export enum TipoConfiguracion {
 }
 
 @Entity({ schema: 'auth', name: 'config' })
-@Index('IX_Config_politicaId', ['politicaId'])
+@Index('IX_Config_funcionalidadId', ['funcionalidadId'])
 export class Config {
 
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
   /**
-   * Política a la que pertenece el parámetro. El módulo se resuelve
-   * atravesando `politica.moduloId`; no se duplica en esta tabla.
+   * Funcionalidad a la que pertenece el parámetro. El módulo se resuelve
+   * atravesando `funcionalidad.moduloId`; no se duplica en esta tabla.
    */
   @Column({ type: 'uuid', nullable: false })
-  politicaId!: string;
+  funcionalidadId!: string;
 
-  @ManyToOne(() => ConfigPolitica, (politica) => politica.configs, {
+  @ManyToOne(() => Funcionalidad, (funcionalidad) => funcionalidad.configs, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION',
   })
   @JoinColumn({
-    name: 'politicaId',
-    foreignKeyConstraintName: 'FK_Config_ConfigPolitica',
+    name: 'funcionalidadId',
+    foreignKeyConstraintName: 'FK_Config_Funcionalidad',
   })
-  politica?: ConfigPolitica;
+  funcionalidad?: Funcionalidad;
 
   @Column({ type: 'varchar', length: 50, nullable: false })
   llave!: string;

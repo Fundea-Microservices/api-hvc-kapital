@@ -3,7 +3,7 @@ import { EntityManager, IsNull, Repository } from 'typeorm';
 import { ConfigGeneral } from 'database/entities/configuracion/config-general.entity';
 import { BitacoraConfigGeneral } from 'database/entities/configuracion/bitacora-config-general.entity';
 import { BitacoraAutorizacion } from 'database/entities/bitacora-autorizacion.entity';
-import { DominioValor } from 'database/entities/dominios/dominio-valor.entity';
+import { CatalogoOpciones } from 'database/entities/catalogos/catalogo-opciones.entity';
 import { Permiso } from 'database/entities/permisos/permiso.entity';
 import { BaseService } from 'src/common';
 import { AuthorizationExecutorService } from 'src/auth/usuarios/authorization-executor.service';
@@ -33,7 +33,7 @@ export class ConfigGeneralService extends BaseService {
     super();
   }
 
-  /** Obtiene el único registro activo e incluye los DominioValor expandidos. */
+  /** Obtiene el único registro activo e incluye las opciones de catálogo expandidas. */
   async findOne() {
     try {
       const config = await this.obtenerRegistro();
@@ -150,7 +150,7 @@ export class ConfigGeneralService extends BaseService {
             };
           }
 
-          await this.validarReferenciasDominio(manager, cambios);
+          await this.validarReferenciasCatalogo(manager, cambios);
 
           const { delta, camposModificados } = calcularDelta(locked, cambios);
           const anterior = snapshotConfigGeneral(locked);
@@ -269,8 +269,11 @@ export class ConfigGeneralService extends BaseService {
     return registros[0];
   }
 
-  /** Valida que cada UUID pertenezca al dominio esperado y esté activo. */
-  private async validarReferenciasDominio(
+  /**
+   * Valida que cada UUID exista en `CatalogoOpciones`, esté activo y pertenezca
+   * al catálogo esperado (CASA_CENTRAL, PAIS, MONEDA).
+   */
+  private async validarReferenciasCatalogo(
     manager: EntityManager,
     cambios: Partial<Record<CampoConfigGeneral, unknown>>,
   ): Promise<void> {
@@ -279,32 +282,32 @@ export class ConfigGeneralService extends BaseService {
         CampoConfigGeneral,
         'codigoCasaCentral' | 'pais' | 'monedaPrincipal'
       >;
-      dominio: string;
+      catalogo: string;
     }> = [
-      { campo: 'codigoCasaCentral', dominio: 'CASA_CENTRAL' },
-      { campo: 'pais', dominio: 'PAIS' },
-      { campo: 'monedaPrincipal', dominio: 'MONEDA' },
+      { campo: 'codigoCasaCentral', catalogo: 'CASA_CENTRAL' },
+      { campo: 'pais', catalogo: 'PAIS' },
+      { campo: 'monedaPrincipal', catalogo: 'MONEDA' },
     ];
 
     for (const regla of reglas) {
       const valorId = cambios[regla.campo];
       if (valorId === undefined) continue;
 
-      const valor = await manager.getRepository(DominioValor).findOne({
+      const opcion = await manager.getRepository(CatalogoOpciones).findOne({
         where: { id: String(valorId), activo: true },
-        relations: ['dominio'],
+        relations: { catalogo: true },
       });
 
       if (
-        !valor ||
-        !valor.dominio ||
-        !valor.dominio.activo ||
-        valor.dominio.codigo !== regla.dominio
+        !opcion ||
+        !opcion.catalogo ||
+        !opcion.catalogo.activo ||
+        opcion.catalogo.codigo !== regla.catalogo
       ) {
         throw {
           statusCode: HttpStatus.BAD_REQUEST,
           success: false,
-          message: `(CFG-12) El valor enviado en ${regla.campo} no existe, está inactivo o no pertenece al dominio ${regla.dominio}.`,
+          message: `(CFG-12) La opción enviada en ${regla.campo} no existe, está inactiva o no pertenece al catálogo ${regla.catalogo}.`,
         };
       }
     }
