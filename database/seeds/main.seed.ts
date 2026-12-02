@@ -21,8 +21,9 @@ import { hashAuthCode } from 'src/common/crypto/hash-auth-code';
 import {
   Rol, Menu, Acceso, Sucursal, Puesto, Usuario,
   Permiso, PermisoRol, PermisoUsuario, Config, Keys, TipoUsuario,
-  Modulo, Funcionalidad, Catalogo, CatalogoOpciones,
+  Modulo, Funcionalidad,   Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion,
+  PuestoOrganizacional,
 } from '../entities';
 
 // ─── Seed UUIDs (deterministic for idempotency) ─────────────────────────────
@@ -146,6 +147,14 @@ const IDS = {
   catalogoDepartamento: 'F47E32F2-27CA-4D38-92F4-ABEC48F42E9B',
   catalogoMunicipio: 'D6DE5B10-8F3C-45BA-883D-67EFE6F8AA5F',
   catalogoTipoDocumento: '304F7F08-CAFE-49DE-905E-46AEC0F4E53B',
+  // Estructura organizacional
+  catalogoAreaUnidad: 'C6641250-5FAB-405D-A7C5-82FC3B5706E1',
+  catalogoNivelJerarquico: '492F8042-1586-4EB7-8FAC-56304D1623F0',
+  catalogoTipoLinea: 'FFFA72A6-4003-42B5-B12A-DABD7A1F967A',
+  permisoEstructuraLeer: '3BEAB967-C093-43B3-A3D3-44505AF4C6CA',
+  permisoEstructuraCrear: '1832284E-FF13-4217-85D2-C23D1D0B717F',
+  permisoEstructuraEditar: 'AF4527E9-5F6A-40E3-9629-395A7F423037',
+  permisoEstructuraEliminar: '0B74931A-C804-485B-B75D-4835D6CE9279',
   // Dominios maestros (valores) — Casa Central
   opcionCasaCentral001: '6D86227B-027D-4CA0-A8E5-F1826FE4A66C',
   opcionCasaCentral002: '24EB4B06-EEF3-4B85-91FF-6E30CEC61F4A',
@@ -278,6 +287,11 @@ const PERMISOS = [
   { id: IDS.permisoConfigGeneralLeer, codigo: 'CONFIG_GENERAL_LEER', modulo: 'ConfigGeneral', accion: 'LEER', descripcion: 'Permite consultar la configuración general institucional', requires_auth: false },
   { id: IDS.permisoConfigGeneralEditar, codigo: 'CONFIG_GENERAL_EDITAR', modulo: 'ConfigGeneral', accion: 'EDITAR', descripcion: 'Permite actualizar la configuración general institucional (con justificación y auth_code si se modifican fechas contables)', requires_auth: false },
   { id: IDS.permisoBitacoraConfigGeneralLeer, codigo: 'BITACORA_CONFIG_LEER', modulo: 'ConfigGeneral', accion: 'LEER', descripcion: 'Permite consultar la bitácora inmutable de configuración general', requires_auth: false },
+  // ─── Permisos de Estructura Organizacional ───
+  { id: IDS.permisoEstructuraLeer, codigo: 'ESTRUCTURA_LEER', modulo: 'EstructuraOrganizacional', accion: 'LEER', descripcion: 'Permite consultar los puestos organizacionales y el organigrama', requires_auth: false },
+  { id: IDS.permisoEstructuraCrear, codigo: 'ESTRUCTURA_CREAR', modulo: 'EstructuraOrganizacional', accion: 'CREAR', descripcion: 'Permite crear puestos organizacionales', requires_auth: true },
+  { id: IDS.permisoEstructuraEditar, codigo: 'ESTRUCTURA_EDITAR', modulo: 'EstructuraOrganizacional', accion: 'EDITAR', descripcion: 'Permite actualizar puestos organizacionales y sus opciones', requires_auth: true },
+  { id: IDS.permisoEstructuraEliminar, codigo: 'ESTRUCTURA_ELIMINAR', modulo: 'EstructuraOrganizacional', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) puestos organizacionales', requires_auth: true },
 ];
 
 // ─── Catálogos maestros ─────────────────────────────────────────────────────
@@ -342,6 +356,30 @@ const CATALOGOS: CatalogoSeed[] = [
     funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
     activo: true,
   },
+  {
+    id: IDS.catalogoAreaUnidad,
+    codigo: 'AREA_UNIDAD',
+    nombre: 'Áreas y Unidades',
+    descripcion: 'Áreas y unidades organizacionales de la institución',
+    funcionalidadCodigo: 'FUNC_ESTRUCTURA_ORGANIZACIONAL',
+    activo: true,
+  },
+  {
+    id: IDS.catalogoNivelJerarquico,
+    codigo: 'NIVEL_JERARQUICO',
+    nombre: 'Niveles Jerárquicos',
+    descripcion: 'Niveles de la estructura jerárquica del organigrama, ordenados de mayor a menor',
+    funcionalidadCodigo: 'FUNC_ESTRUCTURA_ORGANIZACIONAL',
+    activo: true,
+  },
+  {
+    id: IDS.catalogoTipoLinea,
+    codigo: 'TIPO_LINEA',
+    nombre: 'Tipos de Línea',
+    descripcion: 'Tipos de línea del organigrama: sólida jerárquica y punteada de asesoría o comité',
+    funcionalidadCodigo: 'FUNC_ESTRUCTURA_ORGANIZACIONAL',
+    activo: true,
+  },
 ];
 
 // ─── Catálogos maestros (opciones) ──────────────────────────────────────────
@@ -376,6 +414,88 @@ const CATALOGO_OPCIONES: CatalogoOpcionSeed[] = [
   { id: IDS.opcionTipoDocumentoDPI, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'DPI', nombre: 'Documento Personal de Identificación', orden: 1, porDefecto: true },
   { id: IDS.opcionTipoDocumentoPasaporte, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'PASAPORTE', nombre: 'Pasaporte', orden: 2 },
   { id: IDS.opcionTipoDocumentoNit, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'NIT', nombre: 'Número de Identificación Tributaria', orden: 3 },
+  // Estructura organizacional — Área / Unidad
+  { id: '22D75196-679D-45CE-A181-CD057084A824', catalogoCodigo: 'AREA_UNIDAD', codigo: 'GOB', nombre: 'Gerencia General', orden: 1, porDefecto: true },
+  { id: '517463B5-4AF1-4496-BD7B-4BE4A944C69F', catalogoCodigo: 'AREA_UNIDAD', codigo: 'COM', nombre: 'Comercial', orden: 2 },
+  { id: '2910BEC9-F1B9-467B-ACCE-57B24A3CE2B8', catalogoCodigo: 'AREA_UNIDAD', codigo: 'MER', nombre: 'Mercadeo', orden: 3 },
+  { id: '79323287-FC9B-4800-8870-E30E2A188C21', catalogoCodigo: 'AREA_UNIDAD', codigo: 'LEG', nombre: 'Legal', orden: 4 },
+  { id: '8549F49D-857D-4324-810D-1F4C070BCF3C', catalogoCodigo: 'AREA_UNIDAD', codigo: 'CON', nombre: 'Contabilidad', orden: 5 },
+  { id: '5C7468EE-73F4-4C60-B1B6-0DB39323743E', catalogoCodigo: 'AREA_UNIDAD', codigo: 'OPE', nombre: 'Operaciones', orden: 6 },
+  { id: 'BF7B8244-27E7-4859-BE39-8E25FF3789EF', catalogoCodigo: 'AREA_UNIDAD', codigo: 'TES', nombre: 'Tesorería', orden: 7 },
+  { id: '2F415688-90EA-46EC-9A85-50055E9B3122', catalogoCodigo: 'AREA_UNIDAD', codigo: 'CUM', nombre: 'Cumplimiento', orden: 8 },
+  { id: '9D2F8306-F04E-4BF1-B20C-B5BEFE5BABDB', catalogoCodigo: 'AREA_UNIDAD', codigo: 'RIE', nombre: 'Riesgos', orden: 9 },
+  { id: '4439EE25-7BCF-47E8-82F6-A22D2BDB28D7', catalogoCodigo: 'AREA_UNIDAD', codigo: 'PRO', nombre: 'Proyectos', orden: 10 },
+  // Estructura organizacional — Nivel jerárquico (orden ascendente desde la raíz)
+  { id: '494DE39F-57C0-47B5-AAAF-DDAAB9AF9134', catalogoCodigo: 'NIVEL_JERARQUICO', codigo: 'DIRECTIVO', nombre: 'Directivo', orden: 1, porDefecto: true },
+  { id: 'CEC96385-3F0A-4A78-96C6-58C1FC36CF25', catalogoCodigo: 'NIVEL_JERARQUICO', codigo: 'GERENCIAL', nombre: 'Gerencial', orden: 2 },
+  { id: '50ECC6D3-3B01-4021-B465-EE3BCE2323DF', catalogoCodigo: 'NIVEL_JERARQUICO', codigo: 'JEFATURA', nombre: 'Jefatura', orden: 3 },
+  { id: '843C2F17-6C36-47DF-8E7E-564653F4F164', catalogoCodigo: 'NIVEL_JERARQUICO', codigo: 'OPERATIVO', nombre: 'Operativo', orden: 4 },
+  // Estructura organizacional — Tipo de línea
+  { id: 'A438A2AE-90F8-4FBF-8A5B-D249EB3FA07A', catalogoCodigo: 'TIPO_LINEA', codigo: 'SOLIDA', nombre: 'Sólida jerárquica', orden: 1, porDefecto: true },
+  { id: 'EEA707BD-C7EE-43CF-ACC0-B03E3D13F119', catalogoCodigo: 'TIPO_LINEA', codigo: 'PUNTEADA', nombre: 'Punteada de asesoría / comité', orden: 2 },
+];
+
+// ─── Estructura organizacional (puestos) ───────────────────────────────────
+/**
+ * Catálogo inicial abstraído del prototipo `docs/index.html`.
+ *
+ * Ajustes necesarios para cumplir las reglas del backend (decisión D2):
+ * - Los 3 niveles del prototipo se resuelven por la profundidad real del
+ *   árbol: 0 → DIRECTIVO, 1 → GERENCIAL, 2 → JEFATURA, 3 → OPERATIVO. El
+ *   backend exige que el superior sea del nivel inmediatamente anterior.
+ * - `PST-CUM-02` (Oficial de Cumplimiento Suplente) reporta a la raíz y no al
+ *   titular: el suplente no puede ser subordinado del puesto titular.
+ * - El área "Procesos" del prototipo se mapea a la opción PRO (Proyectos).
+ * - Superior y suplente se declaran por `codigo` para no acoplar el seed a los
+ *   UUID de los catálogos.
+ */
+type PuestoOrganizacionalSeed = {
+  id: string;
+  codigo: string;
+  nombre: string;
+  areaCodigo: string;
+  nivelCodigo: string;
+  tipoLineaCodigo: string;
+  superiorCodigo: string | null;
+  suplenteCodigo?: string | null;
+  activo?: boolean;
+};
+
+/** UUID v4 deterministas para que el seed sea repetible. */
+const puestoOrganizacionalId = (n: number) =>
+  `E5C7A100-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+const PUESTOS_ORGANIZACIONALES: PuestoOrganizacionalSeed[] = [
+  // Nivel 1 — Gobierno corporativo
+  { id: puestoOrganizacionalId(1), codigo: 'PST-GOB-01', nombre: 'Consejo de Administración', areaCodigo: 'GOB', nivelCodigo: 'DIRECTIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: null },
+
+  // Nivel 2 — Jefaturas, titulares y control (hijos directos de la raíz)
+  { id: puestoOrganizacionalId(2), codigo: 'PST-COM-01', nombre: 'Comité de Inversión', areaCodigo: 'GOB', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'PUNTEADA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(3), codigo: 'PST-MER-01', nombre: 'Mercadeo', areaCodigo: 'GOB', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'PUNTEADA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(4), codigo: 'PST-LEG-01', nombre: 'Legal', areaCodigo: 'GOB', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'PUNTEADA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(5), codigo: 'PST-CON-01', nombre: 'Contador General (Contabilidad)', areaCodigo: 'CON', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(6), codigo: 'PST-OPE-01', nombre: 'Jefe de Operaciones (Operaciones)', areaCodigo: 'OPE', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(7), codigo: 'PST-TES-01', nombre: 'Tesorería (Estructurador)', areaCodigo: 'TES', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(8), codigo: 'PST-CUM-01', nombre: 'Oficial de Cumplimiento Titular', areaCodigo: 'CUM', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01', suplenteCodigo: 'PST-CUM-02' },
+  { id: puestoOrganizacionalId(9), codigo: 'PST-RIE-01', nombre: 'Coordinador de Riesgos', areaCodigo: 'RIE', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(10), codigo: 'PST-PRO-01', nombre: 'Coordinador de Procesos', areaCodigo: 'PRO', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01' },
+  { id: puestoOrganizacionalId(11), codigo: 'PST-CUM-02', nombre: 'Oficial de Cumplimiento Suplente', areaCodigo: 'CUM', nivelCodigo: 'GERENCIAL', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-GOB-01' },
+
+  // Nivel 3 — Jefaturas de línea y control
+  { id: puestoOrganizacionalId(12), codigo: 'PST-CON-02', nombre: 'Auxiliar Contable I', areaCodigo: 'CON', nivelCodigo: 'JEFATURA', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-CON-01' },
+  { id: puestoOrganizacionalId(13), codigo: 'PST-CON-03', nombre: 'Auxiliar Contable II', areaCodigo: 'CON', nivelCodigo: 'JEFATURA', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-CON-01' },
+  { id: puestoOrganizacionalId(14), codigo: 'PST-CTR-01', nombre: 'Control Interno', areaCodigo: 'OPE', nivelCodigo: 'JEFATURA', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-OPE-01' },
+  { id: puestoOrganizacionalId(15), codigo: 'PST-TDG-01', nombre: 'Coordinador Transformación Digital', areaCodigo: 'OPE', nivelCodigo: 'JEFATURA', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-OPE-01' },
+  { id: puestoOrganizacionalId(16), codigo: 'PST-BOF-01', nombre: 'Coordinador Back Office', areaCodigo: 'OPE', nivelCodigo: 'JEFATURA', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-OPE-01' },
+  { id: puestoOrganizacionalId(17), codigo: 'PST-SAC-01', nombre: 'Coordinadora Servicio al Cliente', areaCodigo: 'OPE', nivelCodigo: 'JEFATURA', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-OPE-01' },
+
+  // Nivel 4 — Operación y especialistas
+  { id: puestoOrganizacionalId(18), codigo: 'PST-SOP-01', nombre: 'Soporte I', areaCodigo: 'OPE', nivelCodigo: 'OPERATIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-TDG-01' },
+  { id: puestoOrganizacionalId(19), codigo: 'PST-SOP-02', nombre: 'Soporte II', areaCodigo: 'OPE', nivelCodigo: 'OPERATIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-TDG-01' },
+  { id: puestoOrganizacionalId(20), codigo: 'PST-AOP-01', nombre: 'Analista de Operaciones I', areaCodigo: 'OPE', nivelCodigo: 'OPERATIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-BOF-01' },
+  { id: puestoOrganizacionalId(21), codigo: 'PST-AOP-02', nombre: 'Analista de Operaciones II', areaCodigo: 'OPE', nivelCodigo: 'OPERATIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-BOF-01' },
+  { id: puestoOrganizacionalId(22), codigo: 'PST-ASC-01', nombre: 'Asistente de Servicio al Cliente I', areaCodigo: 'OPE', nivelCodigo: 'OPERATIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-SAC-01' },
+  { id: puestoOrganizacionalId(23), codigo: 'PST-ASC-02', nombre: 'Asistente de Servicio al Cliente II', areaCodigo: 'OPE', nivelCodigo: 'OPERATIVO', tipoLineaCodigo: 'SOLIDA', superiorCodigo: 'PST-SAC-01' },
 ];
 
 // ─── Configuración General (singleton) ──────────────────────────────────────
@@ -446,6 +566,7 @@ const FUNCIONALIDADES: FuncionalidadSeed[] = [
   { moduloCodigo: 'MOD_FACTURACION', codigo: 'POL_IMPUESTOS_RETENCIONES', nombre: 'Impuestos y Retenciones', descripcion: 'Tasas de IVA, ISR y retenciones.', orden: 2 },
   { moduloCodigo: 'MOD_NOTIFICACIONES', codigo: 'POL_ALERTAS_SMS_EMAIL', nombre: 'Alertas SMS y Email', descripcion: 'Remitentes y plantillas de notificación.', orden: 1 },
   { moduloCodigo: 'MOD_SISTEMA', codigo: 'POL_REGLAS_GENERALES', nombre: 'Reglas Generales', descripcion: 'Parámetros generales del sistema.', orden: 3 },
+  { moduloCodigo: 'MOD_SISTEMA', codigo: 'FUNC_ESTRUCTURA_ORGANIZACIONAL', nombre: 'Estructura Organizacional', descripcion: 'Catálogos y puestos de la estructura organizacional y el organigrama.', orden: 4 },
 ];
 
 // ─── DataSource bootstrap ────────────────────────────────────────────────────
@@ -457,7 +578,7 @@ async function bootstrap(): Promise<DataSource> {
     username: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    entities: [Rol, Menu, Acceso, Sucursal, Puesto, Usuario, Permiso, PermisoRol, PermisoUsuario, Config, Modulo, Funcionalidad, Keys, TipoUsuario, Catalogo, CatalogoOpciones, ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion], // ← sync with database/entities/index.ts if you add entities
+    entities: [Rol, Menu, Acceso, Sucursal, Puesto, Usuario, Permiso, PermisoRol, PermisoUsuario, Config, Modulo, Funcionalidad, Keys, TipoUsuario, Catalogo, CatalogoOpciones, ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion, PuestoOrganizacional], // ← sync with database/entities/index.ts if you add entities
     synchronize: false,
     options: {
       useUTC: true,
@@ -957,6 +1078,121 @@ async function seedCatalogoOpciones(ds: DataSource): Promise<void> {
   }
 }
 
+async function seedPuestosOrganizacionales(ds: DataSource): Promise<void> {
+  const repo = ds.getRepository(PuestoOrganizacional);
+  const catalogoRepo = ds.getRepository(Catalogo);
+  const opcionRepo = ds.getRepository(CatalogoOpciones);
+
+  const opcionPorCodigo = async (
+    catalogoCodigo: string,
+    opcionCodigo: string,
+  ): Promise<CatalogoOpciones | null> => {
+    const catalogo = await catalogoRepo.findOne({
+      where: { codigo: catalogoCodigo },
+    });
+    if (!catalogo) {
+      console.warn(
+        `  ⚠️  Catálogo "${catalogoCodigo}" no existe — puesto con opción "${opcionCodigo}" omitido.`,
+      );
+      return null;
+    }
+
+    const opcion = await opcionRepo.findOne({
+      where: { catalogoId: catalogo.id, codigo: opcionCodigo },
+    });
+    if (!opcion) {
+      console.warn(
+        `  ⚠️  Opción "${opcionCodigo}" del catálogo "${catalogoCodigo}" no existe — puesto omitido.`,
+      );
+    }
+    return opcion;
+  };
+
+  // Código → UUID real (sembrado ahora o ya existente en la base).
+  const idPorCodigo = new Map<string, string>();
+  const creados = new Set<string>();
+
+  for (const seed of PUESTOS_ORGANIZACIONALES) {
+    const area = await opcionPorCodigo('AREA_UNIDAD', seed.areaCodigo);
+    const nivel = await opcionPorCodigo(
+      'NIVEL_JERARQUICO',
+      seed.nivelCodigo,
+    );
+    const tipoLinea = await opcionPorCodigo(
+      'TIPO_LINEA',
+      seed.tipoLineaCodigo,
+    );
+
+    if (!area || !nivel || !tipoLinea) continue;
+
+    const existente = await repo.findOne({
+      where: { codigo: seed.codigo },
+      withDeleted: true,
+    });
+
+    if (existente) {
+      idPorCodigo.set(seed.codigo, existente.id);
+      console.log(
+        `  ⏭️  Puesto "${seed.codigo} — ${seed.nombre}" ya existe — omitido.`,
+      );
+      continue;
+    }
+
+    let superiorId: string | null = null;
+    if (seed.superiorCodigo) {
+      superiorId = idPorCodigo.get(seed.superiorCodigo) ?? null;
+      if (!superiorId) {
+        console.warn(
+          `  ⚠️  Puesto superior "${seed.superiorCodigo}" no resuelto — puesto "${seed.codigo}" omitido.`,
+        );
+        continue;
+      }
+    }
+
+    await repo.save(
+      repo.create({
+        id: seed.id,
+        codigo: seed.codigo,
+        nombre: seed.nombre,
+        areaId: area.id,
+        nivelJerarquicoId: nivel.id,
+        tipoLineaId: tipoLinea.id,
+        puestoSuperiorId: superiorId,
+        // La suplencia se asigna en una segunda pasada: es una FK
+        // autorreferente y el suplente puede declararse después del titular.
+        puestoSuplenteId: null,
+        activo: seed.activo ?? true,
+      }),
+    );
+
+    idPorCodigo.set(seed.codigo, seed.id);
+    creados.add(seed.codigo);
+    console.log(
+      `  ✅ Puesto "${seed.codigo} — ${seed.nombre}" creado.`,
+    );
+  }
+
+  for (const seed of PUESTOS_ORGANIZACIONALES) {
+    if (!seed.suplenteCodigo || !creados.has(seed.codigo)) continue;
+
+    const suplenteId = idPorCodigo.get(seed.suplenteCodigo);
+    if (!suplenteId) {
+      console.warn(
+        `  ⚠️  Puesto suplente "${seed.suplenteCodigo}" no resuelto — suplencia de "${seed.codigo}" omitida.`,
+      );
+      continue;
+    }
+
+    await repo.update(
+      { id: idPorCodigo.get(seed.codigo) },
+      { puestoSuplenteId: suplenteId },
+    );
+    console.log(
+      `  🔗 Suplencia "${seed.codigo}" → "${seed.suplenteCodigo}" asignada.`,
+    );
+  }
+}
+
 async function seedConfigGeneral(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(ConfigGeneral);
 
@@ -1048,6 +1284,9 @@ async function main(): Promise<void> {
 
     console.log('\n── Catálogos maestros (opciones) ──');
     await seedCatalogoOpciones(ds);
+
+    console.log('\n── Estructura organizacional (puestos) ──');
+    await seedPuestosOrganizacionales(ds);
 
     console.log('\n── Configuración General ──');
     await seedConfigGeneral(ds);

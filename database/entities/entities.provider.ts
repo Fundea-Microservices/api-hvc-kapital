@@ -7,6 +7,7 @@ import {
   Dispositivo, SesionApp,
   Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral,
+  PuestoOrganizacional,
 } from './index';
 
 const entities = [
@@ -32,6 +33,7 @@ const entities = [
   { token: 'CATALOGO_OPCIONES_REPOSITORY', entity: CatalogoOpciones },
   { token: 'CONFIG_GENERAL_REPOSITORY', entity: ConfigGeneral },
   { token: 'BITACORA_CONFIG_GENERAL_REPOSITORY', entity: BitacoraConfigGeneral },
+  { token: 'PUESTO_ORGANIZACIONAL_REPOSITORY', entity: PuestoOrganizacional },
 ];
 
 export const EntitiesProvider = entities.map(({ token, entity }) => ({

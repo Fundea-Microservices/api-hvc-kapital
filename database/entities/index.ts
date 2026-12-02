@@ -31,6 +31,7 @@ import { Catalogo } from './catalogos/catalogo.entity';
 import { CatalogoOpciones } from './catalogos/catalogo-opciones.entity';
 import { ConfigGeneral } from './configuracion/config-general.entity';
 import { BitacoraConfigGeneral } from './configuracion/bitacora-config-general.entity';
+import { PuestoOrganizacional } from './configuracion/puesto-organizacional.entity';
 
 export const allEntities = [
   Rol,
@@ -55,6 +56,7 @@ export const allEntities = [
   CatalogoOpciones,
   ConfigGeneral,
   BitacoraConfigGeneral,
+  PuestoOrganizacional,
 ];
 
 // Re-export individual entities for convenience (e.g. seed functions that call ds.getRepository(Rol))
@@ -81,4 +83,5 @@ export {
   CatalogoOpciones,
   ConfigGeneral,
   BitacoraConfigGeneral,
+  PuestoOrganizacional,
 };
