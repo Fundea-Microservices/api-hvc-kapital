@@ -29,7 +29,7 @@ jobs:
     uses: ./.github/workflows/deploy-api.yml
     with:
       runner-tag: "development"
-      deploy-dir: "/var/www/ProyectosFundea/hvc-kapital/api"
+      deploy-dir: "/var/www/api-hvc-kapital"
       environment-name: "development"
       pm2-service: "api-hvc-kapital"
       pm2-env: "development"
