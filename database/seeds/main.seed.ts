@@ -24,6 +24,9 @@ import {
   Modulo, Funcionalidad,   Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion,
   PuestoOrganizacional,
+  UiPantalla, UiAccion, UiBoton, UiFiltro, UiCuerpo, UiTablaColumna,
+  UiIconoPermitido, UiVersionConfig,
+  allEntities,
 } from '../entities';
 
 // ─── Seed UUIDs (deterministic for idempotency) ─────────────────────────────
@@ -182,23 +185,44 @@ const IDS = {
   configRolDefault: '20DCF45E-E39E-4647-BB07-F25C4F30A7C1',
   // Keys
   keysIntegracion: 'E90F144E-2EB4-4B98-9A52-40440BF19146',
+  // ─── Frontend dinámico (esquema ui) ───
+  permisoUiConfigLeer: '5A1E7C30-9B42-4D68-8F17-C2A94B0D6E53',
+  permisoUiConfigCrear: '6B2F8D41-AC53-4E79-9A28-D3BA5C1E7F64',
+  permisoUiConfigEditar: '7C309E52-BD64-4F8A-AB39-E4CB6D2F8A75',
+  permisoUiConfigEliminar: '8D41AF63-CE75-4A9B-BC4A-F5DC7E309B86',
+  permisoCatalogoLeer: '9E52B074-DF86-4BAC-8D5B-A6ED8F41AC97',
+  uiPantallaCatalogos: 'A063C185-E097-4CBD-9E6C-B7FE9052BDA8',
+  uiAccionAbrirCatalogo: 'B174D296-F1A8-4DCE-AF7D-C80FA163CEB9',
+  uiAccionEditarCatalogo: 'C285E3A7-02B9-4EDF-8A8E-D91FB274DFCA',
+  uiAccionEliminarCatalogo: 'D396F4B8-13CA-4FE0-9B9F-EA20C385EADB',
+  uiBotonNuevo: 'E4A705C9-24DB-40F1-8CA0-FB31D496FBEC',
+  uiBotonEditar: 'F5B816DA-35EC-41A2-9DB1-0C42E5A70CFD',
+  uiBotonEliminar: '06C927EB-46FD-42B3-8EC2-1D53F6B81DAE',
+  uiFiltroBuscar: '17DA38FC-570E-43C4-9FD3-2E6407C92EBF',
+  uiCuerpoPrincipal: '28EB490D-681F-44D5-A0E4-3F7518DA3FC0',
+  uiColCodigo: '39FC5A1E-792A-45E6-B1F5-408629EB40D1',
+  uiColNombre: '4A0D6B2F-8A3B-46F7-8206-51973AFC51E2',
+  uiColDescripcion: '5B1E7C30-9B4C-47A8-9317-62A84B0D62F3',
+  uiColActivo: '6C2F8D41-AC5D-48B9-A428-73B95C1E7304',
+  menuCatalogos: '11A72E77-C68D-4BB9-B206-D08FF31FE386',
 } as const;
 
 // ─── Menu seed data (color = 'white' per SQL) ──────────────────────────────
 const MENUS = [
-  { id: IDS.menuConfig, label: 'Configuración', descripcion: 'Configuración de roles, usuarios, menús y accesos', pathApp: 'config', pathWeb: '/config', icono: 'settings', color: 'white', principal: true },
-  { id: IDS.menuUsuarios, label: 'Usuarios', descripcion: 'Manejo de usuarios', pathApp: '/config/usuarios', pathWeb: '/config/usuarios', icono: 'circle-user-round', color: 'white', principal: false },
-  { id: IDS.menuRoles, label: 'Roles', descripcion: 'Manejo de roles', pathApp: '/config/roles', pathWeb: '/config/roles', icono: 'user-check', color: 'white', principal: false },
-  { id: IDS.menuMenus, label: 'Menus', descripcion: 'Manejo de los menús', pathApp: '/config/menus', pathWeb: '/config/menus', icono: 'menu', color: 'white', principal: false },
-  { id: IDS.menuAccesos, label: 'Accesos', descripcion: 'Manejo de los accesos por rol', pathApp: '/config/accesos', pathWeb: '/config/accesos', icono: 'user-lock', color: 'white', principal: false },
-  { id: IDS.menuConfiguraciones, label: 'Configuraciones', descripcion: 'Variables generales', pathApp: '/config/general', pathWeb: '/config/general', icono: 'settings', color: 'white', principal: false },
-  { id: IDS.menuPuestos, label: 'Puestos', descripcion: 'Puestos de los usuarios', pathApp: '/config/puestos', pathWeb: '/config/puestos', icono: 'users', color: 'white', principal: false },
-  { id: IDS.menuSucursales, label: 'Sucursales', descripcion: 'Sucursales', pathApp: '/config/sucursales', pathWeb: '/config/sucursales', icono: 'store', color: 'white', principal: false },
-  { id: IDS.menuPermisos, label: 'Permisos', descripcion: 'Permisos', pathApp: '/config/permisos', pathWeb: '/config/permisos', icono: 'lock', color: 'white', principal: false },
-  { id: IDS.menuPermisosRol, label: 'Permisos - Rol', descripcion: 'Permisos por rol', pathApp: '/config/permisos-rol', pathWeb: '/config/permisos-rol', icono: 'lock', color: 'white', principal: false },
-  { id: IDS.menuBitacora, label: 'Bitácora', descripcion: 'Bitácora de autorizaciones y auditoría de peticiones', pathApp: '/config/bitacora', pathWeb: '/config/bitacora', icono: 'clipboard-list', color: 'white', principal: false },
-  { id: IDS.menuPermisosUsuario, label: 'Permisos - Usuario', descripcion: 'Asignación de permisos directos a usuarios', pathApp: '/config/permisos-usuario', pathWeb: '/config/permisos-usuario', icono: 'shield-check', color: 'white', principal: false },
-  { id: IDS.menuCarousel, label: 'Carrusel', descripcion: 'Noticias y promociones del carrusel de la web y la app', pathApp: '/config/carousel', pathWeb: '/config/carousel', icono: 'images', color: 'white', principal: false },
+  { id: IDS.menuConfig, label: 'Configuración', descripcion: 'Configuración de roles, usuarios, menús y accesos', pathApp: 'config', pathWeb: '/config', icono: 'settings', color: 'white', principal: true, parentMenuId: null as string | null, orden: 1 },
+  { id: IDS.menuUsuarios, label: 'Usuarios', descripcion: 'Manejo de usuarios', pathApp: '/config/usuarios', pathWeb: '/config/usuarios', icono: 'circle-user-round', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 1 },
+  { id: IDS.menuRoles, label: 'Roles', descripcion: 'Manejo de roles', pathApp: '/config/roles', pathWeb: '/config/roles', icono: 'user-check', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 2 },
+  { id: IDS.menuMenus, label: 'Menus', descripcion: 'Manejo de los menús', pathApp: '/config/menus', pathWeb: '/config/menus', icono: 'menu', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 3 },
+  { id: IDS.menuAccesos, label: 'Accesos', descripcion: 'Manejo de los accesos por rol', pathApp: '/config/accesos', pathWeb: '/config/accesos', icono: 'user-lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 4 },
+  { id: IDS.menuConfiguraciones, label: 'Configuraciones', descripcion: 'Variables generales', pathApp: '/config/general', pathWeb: '/config/general', icono: 'settings', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 5 },
+  { id: IDS.menuPuestos, label: 'Puestos', descripcion: 'Puestos de los usuarios', pathApp: '/config/puestos', pathWeb: '/config/puestos', icono: 'users', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 6 },
+  { id: IDS.menuSucursales, label: 'Sucursales', descripcion: 'Sucursales', pathApp: '/config/sucursales', pathWeb: '/config/sucursales', icono: 'store', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 7 },
+  { id: IDS.menuPermisos, label: 'Permisos', descripcion: 'Permisos', pathApp: '/config/permisos', pathWeb: '/config/permisos', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 8 },
+  { id: IDS.menuPermisosRol, label: 'Permisos - Rol', descripcion: 'Permisos por rol', pathApp: '/config/permisos-rol', pathWeb: '/config/permisos-rol', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 9 },
+  { id: IDS.menuBitacora, label: 'Bitácora', descripcion: 'Bitácora de autorizaciones y auditoría de peticiones', pathApp: '/config/bitacora', pathWeb: '/config/bitacora', icono: 'clipboard-list', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 10 },
+  { id: IDS.menuPermisosUsuario, label: 'Permisos - Usuario', descripcion: 'Asignación de permisos directos a usuarios', pathApp: '/config/permisos-usuario', pathWeb: '/config/permisos-usuario', icono: 'shield-check', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 11 },
+  { id: IDS.menuCatalogos, label: 'Catálogos Maestros', descripcion: 'Catálogos maestros del sistema y sus opciones', pathApp: '/config/catalogos', pathWeb: '/config/catalogos', icono: 'database', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 12 },
+  { id: IDS.menuCarousel, label: 'Carrusel', descripcion: 'Noticias y promociones del carrusel de la web y la app', pathApp: '/config/carousel', pathWeb: '/config/carousel', icono: 'images', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 13 },
 ];
 
 // ─── Access seed data (all for admin role) ───────────────────────────────────
@@ -215,7 +239,8 @@ const ACCESOS_ADMIN = [
   { id: 'D20302E9-6D33-47C7-8162-63E68AD5E64F', ordenMenu: 9, menuId: IDS.menuPermisosRol, mainMenuId: IDS.menuConfig },
   { id: '0E094E59-6952-4FC6-8A1B-CEFD3533948A', ordenMenu: 10, menuId: IDS.menuBitacora, mainMenuId: IDS.menuConfig },
   { id: 'F2E8D4C7-1A3B-4E5F-9C6D-8B2A7D1E4F30', ordenMenu: 11, menuId: IDS.menuPermisosUsuario, mainMenuId: IDS.menuConfig },
-  { id: '780EA2E4-2D6B-43AB-BDE0-8D44A02C90E3', ordenMenu: 12, menuId: IDS.menuCarousel, mainMenuId: IDS.menuConfig },
+  { id: '780EA2E4-2D6B-43AB-BDE0-8D44A02C90E3', ordenMenu: 13, menuId: IDS.menuCarousel, mainMenuId: IDS.menuConfig },
+  { id: '7B0F3A15-6C8D-4E2A-8B9F-1D4C6A8E0F27', ordenMenu: 12, menuId: IDS.menuCatalogos, mainMenuId: IDS.menuConfig },
 ];
 
 // ─── Permission seed data ────────────────────────────────────────────────────
@@ -292,6 +317,13 @@ const PERMISOS = [
   { id: IDS.permisoEstructuraCrear, codigo: 'ESTRUCTURA_CREAR', modulo: 'EstructuraOrganizacional', accion: 'CREAR', descripcion: 'Permite crear puestos organizacionales', requires_auth: true },
   { id: IDS.permisoEstructuraEditar, codigo: 'ESTRUCTURA_EDITAR', modulo: 'EstructuraOrganizacional', accion: 'EDITAR', descripcion: 'Permite actualizar puestos organizacionales y sus opciones', requires_auth: true },
   { id: IDS.permisoEstructuraEliminar, codigo: 'ESTRUCTURA_ELIMINAR', modulo: 'EstructuraOrganizacional', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) puestos organizacionales', requires_auth: true },
+  // ─── Permisos de catálogos (lectura) ───
+  { id: IDS.permisoCatalogoLeer, codigo: 'CATALOGO_LEER', modulo: 'Catalogos', accion: 'LEER', descripcion: 'Permite consultar catálogos maestros y sus opciones', requires_auth: false },
+  // ─── Permisos de parametrización UI (frontend dinámico) ───
+  { id: IDS.permisoUiConfigLeer, codigo: 'UI_CONFIG_LEER', modulo: 'UiConfig', accion: 'LEER', descripcion: 'Permite consultar la configuración de frontend dinámico', requires_auth: false },
+  { id: IDS.permisoUiConfigCrear, codigo: 'UI_CONFIG_CREAR', modulo: 'UiConfig', accion: 'CREAR', descripcion: 'Permite crear pantallas, acciones, botones, filtros, cuerpos y columnas de UI', requires_auth: true },
+  { id: IDS.permisoUiConfigEditar, codigo: 'UI_CONFIG_EDITAR', modulo: 'UiConfig', accion: 'EDITAR', descripcion: 'Permite actualizar la configuración de frontend dinámico', requires_auth: true },
+  { id: IDS.permisoUiConfigEliminar, codigo: 'UI_CONFIG_ELIMINAR', modulo: 'UiConfig', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) la configuración de frontend dinámico', requires_auth: true },
 ];
 
 // ─── Catálogos maestros ─────────────────────────────────────────────────────
@@ -578,7 +610,9 @@ async function bootstrap(): Promise<DataSource> {
     username: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    entities: [Rol, Menu, Acceso, Sucursal, Puesto, Usuario, Permiso, PermisoRol, PermisoUsuario, Config, Modulo, Funcionalidad, Keys, TipoUsuario, Catalogo, CatalogoOpciones, ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion, PuestoOrganizacional], // ← sync with database/entities/index.ts if you add entities
+    // `allEntities` es la fuente única: evita que el seed quede desfasado al
+    // agregar entidades nuevas.
+    entities: allEntities,
     synchronize: false,
     options: {
       useUTC: true,
@@ -783,7 +817,11 @@ async function seedAccesos(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(Acceso);
 
   for (const acceso of ACCESOS_ADMIN) {
-    if (!(await exists(repo, { id: acceso.id }))) {
+    const yaAsignado =
+      (await exists(repo, { id: acceso.id })) ||
+      (await exists(repo, { rolId: IDS.rolAdmin, menuId: acceso.menuId }));
+
+    if (!yaAsignado) {
       await repo.save(
         repo.create({
           id: acceso.id,
@@ -1253,6 +1291,374 @@ async function seedConfigGeneral(ds: DataSource): Promise<void> {
   console.log('  ✅ Configuración General creada con su evento INSERT.');
 }
 
+// ─── Frontend dinámico (esquema ui) ─────────────────────────────────────────
+
+/**
+ * Íconos Lucide ya usados por la aplicación (menús actuales) más los íconos
+ * operativos estándar del motor UI. La whitelist alimenta las validaciones de
+ * `UiPantalla.iconoOverride` y `UiBoton.icono`.
+ */
+const UI_ICONOS = [
+  // Menús existentes
+  'settings', 'circle-user-round', 'user-check', 'menu', 'user-lock', 'users',
+  'store', 'lock', 'clipboard-list', 'shield-check', 'images', 'database',
+  // Acciones y navegación
+  'plus', 'download', 'upload', 'square-pen', 'pencil', 'trash-2',
+  'sliders-horizontal', 'search', 'shield', 'eye', 'refresh-cw', 'x', 'check',
+  'filter', 'chevron-down', 'chevron-right', 'chevron-left', 'more-vertical',
+  'file-text', 'calendar', 'building-2', 'table', 'list', 'save', 'arrow-left',
+  'log-out', 'key-round', 'layout-dashboard',
+];
+
+async function crearSiNoExiste(
+  repo: any,
+  where: Record<string, any>,
+  datos: Record<string, any>,
+  etiqueta: string,
+): Promise<{ registro: any; creado: boolean }> {
+  const existente = await repo.findOne({ where });
+  if (existente) {
+    console.log(`  ⏭️  ${etiqueta} ya existe — omitido.`);
+    return { registro: existente, creado: false };
+  }
+
+  const registro = await repo.save(repo.create(datos));
+  console.log(`  ✅ ${etiqueta} creado.`);
+  return { registro, creado: true };
+}
+
+async function seedUiBase(ds: DataSource): Promise<void> {
+  const versionRepo = ds.getRepository(UiVersionConfig);
+
+  if (!(await exists(versionRepo, { id: 1 }))) {
+    await versionRepo.save(versionRepo.create({ id: 1, version: 1 }));
+    console.log('  ✅ UiVersionConfig inicializada (id = 1).');
+  } else {
+    console.log('  ⏭️  UiVersionConfig ya existe — omitida.');
+  }
+
+  const iconoRepo = ds.getRepository(UiIconoPermitido);
+  let nuevos = 0;
+
+  for (const nombre of UI_ICONOS) {
+    const existente = await iconoRepo.findOne({ where: { nombre } });
+
+    if (!existente) {
+      await iconoRepo.save(iconoRepo.create({ nombre, activo: true }));
+      nuevos += 1;
+    } else if (!existente.activo) {
+      await iconoRepo.update({ nombre }, { activo: true });
+    }
+  }
+
+  console.log(
+    `  ✅ Íconos permitidos: ${UI_ICONOS.length} revisados, ${nuevos} nuevos.`,
+  );
+}
+
+/**
+ * Pantalla piloto CONFIG_CATALOGOS (menú creado previamente).
+ *
+ * Reutiliza los endpoints existentes de catálogos y sus permisos CRUD; solo
+ * crea CATALOGO_LEER si no existía (se declara en PERMISOS).
+ */
+async function seedUiPantallaCatalogos(ds: DataSource): Promise<void> {
+  const menu = await ds
+    .getRepository(Menu)
+    .findOne({ where: { pathWeb: '/config/catalogos' } });
+
+  if (!menu) {
+    console.warn(
+      '  ⚠️  No existe el menú /config/catalogos — pantalla CONFIG_CATALOGOS omitida.',
+    );
+    return;
+  }
+
+  const permisos = new Map(
+    (await ds.getRepository(Permiso).find()).map((p) => [p.codigo, p.id]),
+  );
+  const permiso = (codigo: string): string | null => permisos.get(codigo) ?? null;
+
+  const requeridos = [
+    'CATALOGO_LEER',
+    'CATALOGO_CREAR',
+    'CATALOGO_EDITAR',
+    'CATALOGO_ELIMINAR',
+  ];
+  const faltantes = requeridos.filter((codigo) => !permisos.has(codigo));
+
+  if (faltantes.length > 0) {
+    console.warn(
+      `  ⚠️  Faltan permisos (${faltantes.join(', ')}) — pantalla CONFIG_CATALOGOS omitida.`,
+    );
+    return;
+  }
+
+  const pantallaRepo = ds.getRepository(UiPantalla);
+  const accionRepo = ds.getRepository(UiAccion);
+  const botonRepo = ds.getRepository(UiBoton);
+  const filtroRepo = ds.getRepository(UiFiltro);
+  const cuerpoRepo = ds.getRepository(UiCuerpo);
+  const columnaRepo = ds.getRepository(UiTablaColumna);
+
+  let cambios = 0;
+
+  const { registro: pantalla, creado } = await crearSiNoExiste(
+    pantallaRepo,
+    { codigo: 'CONFIG_CATALOGOS' },
+    {
+      id: IDS.uiPantallaCatalogos,
+      codigo: 'CONFIG_CATALOGOS',
+      menuId: menu.id,
+      tipo: 'GENERICA',
+      layout: 'CRUD_ESTANDAR',
+      tituloOverride: 'Catálogos Maestros',
+      iconoOverride: 'database',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: true,
+      orden: 0,
+      visible: true,
+      activo: true,
+    },
+    'Pantalla UI "CONFIG_CATALOGOS"',
+  );
+
+  if (creado) cambios += 1;
+
+  if (!pantalla.menuId) {
+    await pantallaRepo.update({ id: pantalla.id }, { menuId: menu.id });
+    console.log('  🔗 Pantalla CONFIG_CATALOGOS vinculada al menú de catálogos.');
+    cambios += 1;
+  }
+
+  const acciones = [
+    {
+      id: IDS.uiAccionAbrirCatalogo,
+      codigo: 'ABRIR_CATALOGO',
+      descripcion: 'Abre el formulario de creación de catálogo',
+      tipo: 'ABRIR_MODAL',
+      ejecucion: 'CLIENTE',
+      manejadorCodigo: 'CatalogoFormModal',
+      endpoint: '/v1/catalogos',
+      metodoHttp: 'POST',
+      requiereConfirmacion: false,
+    },
+    {
+      id: IDS.uiAccionEditarCatalogo,
+      codigo: 'EDITAR_CATALOGO',
+      descripcion: 'Abre el formulario de edición de catálogo',
+      tipo: 'ABRIR_MODAL',
+      ejecucion: 'CLIENTE',
+      manejadorCodigo: 'CatalogoFormModal',
+      endpoint: '/v1/catalogos/:id',
+      metodoHttp: 'PATCH',
+      requiereConfirmacion: false,
+    },
+    {
+      id: IDS.uiAccionEliminarCatalogo,
+      codigo: 'ELIMINAR_CATALOGO',
+      descripcion: 'Elimina lógicamente un catálogo',
+      tipo: 'CONFIRMAR_ELIMINACION',
+      ejecucion: 'SERVIDOR',
+      manejadorCodigo: null,
+      endpoint: '/v1/catalogos/:id',
+      metodoHttp: 'DELETE',
+      requiereConfirmacion: true,
+      confirmacionTitulo: 'Eliminar catálogo',
+      confirmacionTexto:
+        'El catálogo se eliminará lógicamente. No es posible si tiene opciones o catálogos hijos.',
+    },
+  ];
+
+  const accionId = new Map<string, string>();
+
+  for (const accion of acciones) {
+    const resultado = await crearSiNoExiste(
+      accionRepo,
+      { codigo: accion.codigo },
+      { ...accion, activo: true },
+      `Acción UI "${accion.codigo}"`,
+    );
+    accionId.set(accion.codigo, resultado.registro.id);
+    if (resultado.creado) cambios += 1;
+  }
+
+  const botones = [
+    {
+      id: IDS.uiBotonNuevo,
+      codigo: 'NUEVO',
+      etiqueta: 'Nuevo catálogo',
+      icono: 'plus',
+      variante: 'PRIMARY',
+      ambito: 'CABECERA',
+      orden: 1,
+      accionId: accionId.get('ABRIR_CATALOGO'),
+      permisoId: permiso('CATALOGO_CREAR'),
+      tooltip: 'Crear un catálogo maestro',
+    },
+    {
+      id: IDS.uiBotonEditar,
+      codigo: 'EDITAR',
+      etiqueta: 'Editar',
+      icono: 'square-pen',
+      variante: 'SECONDARY',
+      ambito: 'FILA',
+      orden: 1,
+      accionId: accionId.get('EDITAR_CATALOGO'),
+      permisoId: permiso('CATALOGO_EDITAR'),
+      tooltip: 'Editar el catálogo',
+    },
+    {
+      id: IDS.uiBotonEliminar,
+      codigo: 'ELIMINAR',
+      etiqueta: 'Eliminar',
+      icono: 'trash-2',
+      variante: 'DANGER',
+      ambito: 'FILA',
+      orden: 2,
+      accionId: accionId.get('ELIMINAR_CATALOGO'),
+      permisoId: permiso('CATALOGO_ELIMINAR'),
+      tooltip: 'Eliminar el catálogo',
+    },
+  ];
+
+  for (const boton of botones) {
+    const resultado = await crearSiNoExiste(
+      botonRepo,
+      { pantallaId: pantalla.id, codigo: boton.codigo },
+      {
+        ...boton,
+        pantallaId: pantalla.id,
+        soloEscritorio: false,
+        visible: true,
+        activo: true,
+      },
+      `Botón UI "${boton.codigo}"`,
+    );
+    if (resultado.creado) cambios += 1;
+  }
+
+  const resultadoFiltro = await crearSiNoExiste(
+    filtroRepo,
+    { pantallaId: pantalla.id, codigo: 'BUSCAR' },
+    {
+      id: IDS.uiFiltroBuscar,
+      pantallaId: pantalla.id,
+      codigo: 'BUSCAR',
+      etiqueta: 'Buscar',
+      tipoControl: 'TEXTO',
+      campoQuery: 'busqueda',
+      operador: 'LIKE',
+      orden: 1,
+      placeholder: 'Buscar por código, nombre o descripción',
+      fuenteTipo: 'ENDPOINT',
+      fuenteRef: '/v1/catalogos',
+      limpiarSiNoCoincide: true,
+      visible: true,
+      activo: true,
+    },
+    'Filtro UI "BUSCAR"',
+  );
+  if (resultadoFiltro.creado) cambios += 1;
+
+  const resultadoCuerpo = await crearSiNoExiste(
+    cuerpoRepo,
+    { pantallaId: pantalla.id, codigo: 'PRINCIPAL' },
+    {
+      id: IDS.uiCuerpoPrincipal,
+      pantallaId: pantalla.id,
+      codigo: 'PRINCIPAL',
+      titulo: 'Catálogos',
+      tipo: 'TABLA',
+      endpointDatos: '/v1/catalogos',
+      metodoDatos: 'GET',
+      paginado: true,
+      campoIdFila: 'id',
+      campoTotal: 'metadata.total',
+      ordenPorDefecto: 'nombre',
+      permisoId: permiso('CATALOGO_LEER'),
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    'Cuerpo UI "PRINCIPAL"',
+  );
+  if (resultadoCuerpo.creado) cambios += 1;
+
+  const columnas = [
+    {
+      id: IDS.uiColCodigo,
+      codigo: 'CODIGO',
+      etiqueta: 'Código',
+      origen: 'CAMPO',
+      campoCodigo: 'codigo',
+      tipoDato: 'CODIGO',
+      alineacion: 'IZQ',
+      anchoPx: 160,
+      orden: 1,
+    },
+    {
+      id: IDS.uiColNombre,
+      codigo: 'NOMBRE',
+      etiqueta: 'Nombre',
+      origen: 'CAMPO',
+      campoCodigo: 'nombre',
+      tipoDato: 'TEXTO',
+      alineacion: 'IZQ',
+      orden: 2,
+    },
+    {
+      id: IDS.uiColDescripcion,
+      codigo: 'DESCRIPCION',
+      etiqueta: 'Descripción',
+      origen: 'CAMPO',
+      campoCodigo: 'descripcion',
+      tipoDato: 'TEXTO',
+      alineacion: 'IZQ',
+      orden: 3,
+    },
+    {
+      id: IDS.uiColActivo,
+      codigo: 'ACTIVO',
+      etiqueta: 'Activo',
+      origen: 'CAMPO',
+      campoCodigo: 'activo',
+      tipoDato: 'BOOLEAN_SWITCH',
+      alineacion: 'CENTRO',
+      anchoPx: 110,
+      orden: 4,
+    },
+  ];
+
+  for (const columna of columnas) {
+    const resultado = await crearSiNoExiste(
+      columnaRepo,
+      { cuerpoId: resultadoCuerpo.registro.id, codigo: columna.codigo },
+      {
+        ...columna,
+        cuerpoId: resultadoCuerpo.registro.id,
+        visible: true,
+        activo: true,
+      },
+      `Columna UI "${columna.codigo}"`,
+    );
+    if (resultado.creado) cambios += 1;
+  }
+
+  if (cambios > 0) {
+    await ds.query(`
+      UPDATE [ui].[UiVersionConfig]
+        SET [version] = [version] + 1, [updated_at] = getdate()
+        WHERE [id] = 1;
+    `);
+    console.log(
+      `  🔄 Versión UI incrementada por ${cambios} registro(s) del piloto.`,
+    );
+  }
+}
+
 // ─── Main ────────────────────────────────────────────────────────────────────
 async function main(): Promise<void> {
   console.log('\n🌱 Iniciando seed de datos iniciales...\n');
@@ -1305,6 +1711,12 @@ async function main(): Promise<void> {
 
     console.log('\n── Permisos-Rol (Admin) ──');
     await seedPermisosRol(ds);
+
+    console.log('\n── UI (versión e íconos permitidos) ──');
+    await seedUiBase(ds);
+
+    console.log('\n── UI (pantalla piloto CONFIG_CATALOGOS) ──');
+    await seedUiPantallaCatalogos(ds);
 
     console.log('\n── Config (parámetros) ──');
     await seedConfig(ds);
