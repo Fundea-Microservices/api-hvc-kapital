@@ -346,7 +346,7 @@ private mapearArgumentosDinamicos(
       try {
             // ENVOLVEMOS LA LLAMADA EN EL CONTEXTO DE NODE.JS
         resultado = await ExecutionContextCls.run(
-          { isAuthorizedExecution: true },
+          { isAuthorizedExecution: true, usuarioId: solicitanteId },
           async () => {
             return await handler(body || {}, solicitanteId, params);
           }

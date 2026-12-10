@@ -73,12 +73,27 @@ export class PermissionsGuard implements CanActivate {
 
       const permiso = await this.permisoRepository.findOne({
         where: { codigo },
-        select: { id: true, codigo: true, modulo: true, accion: true, requires_auth: true },
+        select: {
+          id: true,
+          codigo: true,
+          modulo: true,
+          accion: true,
+          requires_auth: true,
+          activo: true,
+        },
       });
 
       if (!permiso) {
         throw new InternalServerErrorException(
           `El permiso con código ${codigo} no ha sido configurado en la base de datos`,
+        );
+      }
+
+      // Un permiso desactivado se comporta como no asignado, no como error de
+      // configuración: se niega el acceso en lugar de devolver 500.
+      if (!permiso.activo) {
+        throw new ForbiddenException(
+          'El usuario no tiene el permiso para ejecutar esta acción',
         );
       }
 
