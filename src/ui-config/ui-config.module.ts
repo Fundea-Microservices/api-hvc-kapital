@@ -11,8 +11,10 @@ import {
   UiTablaColumnaAdminController,
 } from './controllers/ui-admin.controller';
 import { UiRuntimeController } from './controllers/ui-runtime.controller';
+import { UiModuloController } from './controllers/ui-modulo.controller';
 import { UiAdminService } from './services/ui-admin.service';
 import { UiBitacoraService } from './services/ui-bitacora.service';
+import { UiModuloService } from './services/ui-modulo.service';
 import { UiRuntimeService } from './services/ui-runtime.service';
 
 @Module({
@@ -27,8 +29,19 @@ import { UiRuntimeService } from './services/ui-runtime.service';
     UiTablaColumnaAdminController,
     UiIconoAdminController,
     UiBitacoraAdminController,
+    UiModuloController,
   ],
-  providers: [UiBitacoraService, UiAdminService, UiRuntimeService],
-  exports: [UiBitacoraService, UiAdminService, UiRuntimeService],
+  providers: [
+    UiBitacoraService,
+    UiAdminService,
+    UiModuloService,
+    UiRuntimeService,
+  ],
+  exports: [
+    UiBitacoraService,
+    UiAdminService,
+    UiModuloService,
+    UiRuntimeService,
+  ],
 })
 export class UiConfigModule {}

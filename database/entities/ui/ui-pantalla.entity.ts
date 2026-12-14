@@ -73,6 +73,10 @@ export class UiPantalla {
   @Column({ type: 'bit', default: true })
   activo!: boolean;
 
+  /** Versión de la fila para concurrencia optimista del editor de módulos. */
+  @Column({ type: 'int', default: 1 })
+  version!: number;
+
   @CreateDateColumn({ type: 'datetime2', default: () => 'getdate()' })
   created_at!: Date;
 

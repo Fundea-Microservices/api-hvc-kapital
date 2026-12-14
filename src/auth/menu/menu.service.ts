@@ -1,9 +1,18 @@
-import { HttpException, HttpStatus, Inject, Injectable, Logger } from '@nestjs/common';
-import { Like, Not, Repository } from 'typeorm';
+import {
+  HttpException,
+  HttpStatus,
+  Inject,
+  Injectable,
+  Logger,
+} from '@nestjs/common';
+import { Like, Repository } from 'typeorm';
 import { Menu } from 'database/entities/menu.entity';
+import { Acceso } from 'database/entities/acceso.entity';
+import { UiPantalla } from 'database/entities/ui/ui-pantalla.entity';
 import { BaseService } from 'src/common';
 import { PaginationActiveDto } from 'src/common/dto/pagination-active.dto';
 import { CreateMenuDto, UpdateMenuDto } from './dto';
+import { errorMenu, validarMenu } from './menu.validation';
 import { AuthorizationExecutorService } from '../usuarios/authorization-executor.service';
 
 @Injectable()
@@ -31,44 +40,12 @@ export class MenuService extends BaseService {
   // AUT-50
   async create(createMenuDto: CreateMenuDto) {
     try {
-      // Verificar si ya existe un menú con el mismo label
-      const existingMenu = await this.menuRepository.findOne({
-        where: { label: createMenuDto.label },
-      });
-
-      if (existingMenu) {
-        return this.customThrowError(
-          '',
-          'AUT-50-01',
-          `Ya existe un menú con el label ${createMenuDto.label}`,
-        );
-      }
-
-      // Verificar si ya existe un menú con el mismo pathApp
-      const existingPathApp = await this.menuRepository.findOne({
-        where: { pathApp: createMenuDto.pathApp },
-      });
-
-      if (existingPathApp) {
-        return this.customThrowError(
-          '',
-          'AUT-50-02',
-          `Ya existe un menú con el pathApp ${createMenuDto.pathApp}`,
-        );
-      }
-
-      // Verificar si ya existe un menú con el mismo pathWeb
-      const existingPathWeb = await this.menuRepository.findOne({
-        where: { pathWeb: createMenuDto.pathWeb },
-      });
-
-      if (existingPathWeb) {
-        return this.customThrowError(
-          '',
-          'AUT-50-03',
-          `Ya existe un menú con el pathWeb ${createMenuDto.pathWeb}`,
-        );
-      }
+      // Validaciones de unicidad, jerarquía e ícono (compartidas con el
+      // endpoint transaccional de módulos).
+      const datos = await validarMenu(
+        this.menuRepository.manager,
+        createMenuDto,
+      );
 
       // PUNTO DE CONTROL: validaciones completadas, justo antes de escribir.
       await this.executor.verificarPuntoDeAutorizacion();
@@ -76,8 +53,7 @@ export class MenuService extends BaseService {
       // Crear el menú
       const menu = this.menuRepository.create({
         ...createMenuDto,
-        principal: createMenuDto.principal ?? true,
-        activo: createMenuDto.activo ?? true,
+        ...datos,
       });
 
       const savedMenu = await this.menuRepository.save(menu);
@@ -231,66 +207,35 @@ export class MenuService extends BaseService {
         );
       }
 
-      // Verificar si ya existe otro menú con el mismo label (si se está actualizando el label)
-      if (updateMenuDto.label && updateMenuDto.label !== menu.label) {
-        const existingMenu = await this.menuRepository.findOne({
-          where: {
-            label: updateMenuDto.label,
-            id: Not(id),
-          },
-        });
-
-        if (existingMenu) {
-          return this.customThrowError(
-            '',
-            'AUT-53-02',
-            `Ya existe otro menú con el label ${updateMenuDto.label}`,
-          );
-        }
-      }
-
-      // Verificar si ya existe otro menú con el mismo pathApp (si se está actualizando el pathApp)
-      if (updateMenuDto.pathApp && updateMenuDto.pathApp !== menu.pathApp) {
-        const existingPathApp = await this.menuRepository.findOne({
-          where: {
-            pathApp: updateMenuDto.pathApp,
-            id: Not(id),
-          },
-        });
-
-        if (existingPathApp) {
-          return this.customThrowError(
-            '',
-            'AUT-53-03',
-            `Ya existe otro menú con el pathApp ${updateMenuDto.pathApp}`,
-          );
-        }
-      }
-
-      // Verificar si ya existe otro menú con el mismo pathWeb (si se está actualizando el pathWeb)
-      if (updateMenuDto.pathWeb && updateMenuDto.pathWeb !== menu.pathWeb) {
-        const existingPathWeb = await this.menuRepository.findOne({
-          where: {
-            pathWeb: updateMenuDto.pathWeb,
-            id: Not(id),
-          },
-        });
-
-        if (existingPathWeb) {
-          return this.customThrowError(
-            '',
-            'AUT-53-04',
-            `Ya existe otro menú con el pathWeb ${updateMenuDto.pathWeb}`,
-          );
-        }
-      }
+      // Se valida el estado resultante (no solo los campos enviados), porque
+      // quitar el padre de un submenú o invertir `principal` también puede
+      // dejar el menú inconsistente.
+      const datos = await validarMenu(
+        this.menuRepository.manager,
+        {
+          label: updateMenuDto.label ?? menu.label,
+          descripcion: updateMenuDto.descripcion ?? menu.descripcion,
+          pathApp: updateMenuDto.pathApp ?? menu.pathApp,
+          pathWeb: updateMenuDto.pathWeb ?? menu.pathWeb,
+          icono: updateMenuDto.icono ?? menu.icono,
+          color: updateMenuDto.color ?? menu.color,
+          principal: updateMenuDto.principal ?? menu.principal,
+          parentMenuId:
+            updateMenuDto.parentMenuId !== undefined
+              ? updateMenuDto.parentMenuId
+              : menu.parentMenuId,
+          orden: updateMenuDto.orden ?? menu.orden,
+          activo: updateMenuDto.activo ?? menu.activo,
+        },
+        id,
+      );
 
       // PUNTO DE CONTROL: validaciones y búsquedas completadas,
       // justo antes de la primera escritura en la base de datos.
       await this.executor.verificarPuntoDeAutorizacion();
 
       // Actualizar los campos del menú
-      Object.assign(menu, updateMenuDto);
+      Object.assign(menu, updateMenuDto, datos);
 
       const updatedMenu = await this.menuRepository.save(menu);
 
@@ -333,10 +278,49 @@ export class MenuService extends BaseService {
         );
       }
 
+      const manager = this.menuRepository.manager;
+
+      const hijos = await this.menuRepository.count({
+        where: { parentMenuId: id },
+      });
+
+      if (hijos > 0) {
+        errorMenu(
+          HttpStatus.CONFLICT,
+          'UI_031_MENU_CON_DEPENDENCIAS',
+          `El menú tiene ${hijos} submenú(s) asociado(s). Elimínelos primero.`,
+        );
+      }
+
+      const pantalla = await manager.getRepository(UiPantalla).findOne({
+        where: { menuId: id },
+      });
+
+      if (pantalla) {
+        errorMenu(
+          HttpStatus.CONFLICT,
+          'UI_031_MENU_CON_DEPENDENCIAS',
+          `El menú tiene la pantalla dinámica ${pantalla.codigo} asociada.`,
+        );
+      }
+
+      const accesos = await manager.getRepository(Acceso).count({
+        where: { menuId: id },
+      });
+
+      if (accesos > 0) {
+        errorMenu(
+          HttpStatus.CONFLICT,
+          'UI_031_MENU_CON_DEPENDENCIAS',
+          `El menú tiene ${accesos} acceso(s) asignado(s) a roles.`,
+        );
+      }
+
       // PUNTO DE CONTROL: validaciones completadas, justo antes de escribir.
       await this.executor.verificarPuntoDeAutorizacion();
 
-      await this.menuRepository.remove(menu);
+      await this.menuRepository.update(id, { activo: false });
+      await this.menuRepository.softDelete(id);
 
       return this.customSuccessResponse(
         menu,
