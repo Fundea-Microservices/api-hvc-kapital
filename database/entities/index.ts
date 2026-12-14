@@ -32,6 +32,15 @@ import { CatalogoOpciones } from './catalogos/catalogo-opciones.entity';
 import { ConfigGeneral } from './configuracion/config-general.entity';
 import { BitacoraConfigGeneral } from './configuracion/bitacora-config-general.entity';
 import { PuestoOrganizacional } from './configuracion/puesto-organizacional.entity';
+import { UiPantalla } from './ui/ui-pantalla.entity';
+import { UiAccion } from './ui/ui-accion.entity';
+import { UiBoton } from './ui/ui-boton.entity';
+import { UiFiltro } from './ui/ui-filtro.entity';
+import { UiCuerpo } from './ui/ui-cuerpo.entity';
+import { UiTablaColumna } from './ui/ui-tabla-columna.entity';
+import { UiIconoPermitido } from './ui/ui-icono-permitido.entity';
+import { UiVersionConfig } from './ui/ui-version-config.entity';
+import { UiBitacoraConfig } from './ui/ui-bitacora-config.entity';
 
 export const allEntities = [
   Rol,
@@ -57,6 +66,15 @@ export const allEntities = [
   ConfigGeneral,
   BitacoraConfigGeneral,
   PuestoOrganizacional,
+  UiPantalla,
+  UiAccion,
+  UiBoton,
+  UiFiltro,
+  UiCuerpo,
+  UiTablaColumna,
+  UiIconoPermitido,
+  UiVersionConfig,
+  UiBitacoraConfig,
 ];
 
 // Re-export individual entities for convenience (e.g. seed functions that call ds.getRepository(Rol))
@@ -84,4 +102,13 @@ export {
   ConfigGeneral,
   BitacoraConfigGeneral,
   PuestoOrganizacional,
+  UiPantalla,
+  UiAccion,
+  UiBoton,
+  UiFiltro,
+  UiCuerpo,
+  UiTablaColumna,
+  UiIconoPermitido,
+  UiVersionConfig,
+  UiBitacoraConfig,
 };

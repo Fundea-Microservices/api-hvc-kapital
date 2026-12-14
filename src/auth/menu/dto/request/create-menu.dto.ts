@@ -1,10 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
   IsString,
   MinLength,
   MaxLength,
   IsOptional,
   IsBoolean,
+  IsInt,
+  IsUUID,
+  Min,
 } from 'class-validator';
 
 export class CreateMenuDto {
@@ -79,8 +83,7 @@ export class CreateMenuDto {
   color!: string;
 
   @ApiPropertyOptional({
-    description:
-      'Marca la entrada como menú de primer nivel, no como submenú.',
+    description: 'Marca la entrada como menú de primer nivel, no como submenú.',
     example: true,
     default: true,
   })
@@ -96,4 +99,28 @@ export class CreateMenuDto {
   @IsBoolean({ message: 'Campo activo debe ser un valor booleano.' })
   @IsOptional()
   activo?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'UUID del menú padre. NULL (o ausente) para un menú principal. Un submenú lo exige.',
+    nullable: true,
+    example: '11a72e77-c68d-4bb9-b206-d08ff31fe386',
+  })
+  @IsOptional()
+  @IsUUID(undefined, {
+    message: 'Campo parentMenuId debe ser un UUID válido.',
+  })
+  parentMenuId?: string | null;
+
+  @ApiPropertyOptional({
+    description: 'Orden estructural dentro del menú padre.',
+    example: 1,
+    default: 0,
+    minimum: 0,
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt({ message: 'Campo orden debe ser un entero.' })
+  @Min(0, { message: 'Campo orden no puede ser negativo.' })
+  orden?: number;
 }

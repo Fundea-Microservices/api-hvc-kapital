@@ -26,6 +26,10 @@ import { AuthorizationExecutorService } from '../usuarios/authorization-executor
 const RUTA_MI_MENU = 'auth/accesos/mi-menu';
 const OK_MENU = 'Menú obtenido correctamente';
 
+/** Ruta y mensaje que viajan en el envelope de mi-menu-web. */
+const RUTA_MI_MENU_WEB = 'auth/accesos/mi-menu-web';
+const OK_MENU_WEB = 'Menú web obtenido correctamente';
+
 /** Fila cruda del menú tal como la devuelve el QueryBuilder. */
 interface FilaMiMenu {
   id: string;
@@ -939,6 +943,108 @@ export class AccesosService extends BaseService {
         error,
         'AUT-96',
         'Error al obtener el menú del usuario',
+      );
+    }
+  }
+
+  /**
+   * Menú web del usuario del token: árbol listo para el sidebar.
+   *
+   * A diferencia de `findAccesoByRol` (vista administrativa), aquí se filtra
+   * por la configuración vigente: acceso activo, `showWeb` y menú activo. Un
+   * submenú cuyo padre no pasó el filtro tampoco se devuelve, para no dejar
+   * enlaces huérfanos que el usuario no puede alcanzar.
+   *
+   * Mantiene la misma forma que `findAccesoByRol` para no romper los modelos
+   * del frontend.
+   */
+  // AUT-97
+  async miMenuWeb(usuario: Usuario) {
+    try {
+      const rolId = usuario?.rol?.id ?? usuario?.rolId;
+      if (!rolId) {
+        return this.customSuccessResponse(
+          [],
+          { total: 0 },
+          HttpStatus.OK,
+          OK_MENU_WEB,
+          RUTA_MI_MENU_WEB,
+        );
+      }
+
+      const tipoUsuario = usuario?.tipoUsuario?.trim().toUpperCase() || null;
+
+      const principales = await this.accesoRepository
+        .createQueryBuilder('a')
+        .innerJoinAndSelect('a.menu', 'm')
+        .where('a.rolId = :rolId', { rolId })
+        .andWhere('a.mainMenuId IS NULL')
+        .andWhere('a.activo = 1')
+        .andWhere('a.showWeb = 1')
+        .andWhere('a.deleted_at IS NULL')
+        .andWhere('m.activo = 1')
+        .andWhere('m.deleted_at IS NULL')
+        .andWhere(
+          `(m.tiposUsuario IS NULL OR ${this.listaContiene('m.tiposUsuario', 'patronTipo')})`,
+          { patronTipo: tipoUsuario ? this.patronLista(tipoUsuario) : null },
+        )
+        .orderBy('a.ordenMenu', 'ASC')
+        .getMany();
+
+      const accesos: any[] = [];
+
+      for (const principal of principales) {
+        const subMenus = await this.accesoRepository
+          .createQueryBuilder('a')
+          .innerJoinAndSelect('a.menu', 'm')
+          .where('a.rolId = :rolId', { rolId })
+          .andWhere('a.mainMenuId = :padreId', { padreId: principal.menuId })
+          .andWhere('a.activo = 1')
+          .andWhere('a.showWeb = 1')
+          .andWhere('a.deleted_at IS NULL')
+          .andWhere('m.activo = 1')
+          .andWhere('m.deleted_at IS NULL')
+          .andWhere(
+            `(m.tiposUsuario IS NULL OR ${this.listaContiene('m.tiposUsuario', 'patronTipo')})`,
+            { patronTipo: tipoUsuario ? this.patronLista(tipoUsuario) : null },
+          )
+          .orderBy('a.ordenMenu', 'ASC')
+          .getMany();
+
+        accesos.push({
+          accesoId: principal.id,
+          ordenMenu: principal.ordenMenu,
+          showApp: principal.showApp,
+          showWeb: principal.showWeb,
+          activo: principal.activo,
+          menu: principal.menu,
+          subMenus: subMenus.map((sub) => ({
+            accesoId: sub.id,
+            ordenMenu: sub.ordenMenu,
+            showApp: sub.showApp,
+            showWeb: sub.showWeb,
+            activo: sub.activo,
+            menu: sub.menu,
+            menuId: sub.menuId,
+            rolId,
+          })),
+          menuId: principal.menuId,
+          rolId,
+        });
+      }
+
+      return this.customSuccessResponse(
+        accesos,
+        { total: accesos.length },
+        HttpStatus.OK,
+        OK_MENU_WEB,
+        RUTA_MI_MENU_WEB,
+      );
+    } catch (error) {
+      this.customThrowError(
+        error,
+        'AUT-97',
+        'Error al obtener el menú web del usuario',
       );
     }
   }

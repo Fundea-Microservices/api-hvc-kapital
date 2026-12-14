@@ -4,6 +4,8 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   OneToMany,
+  ManyToOne,
+  JoinColumn,
   DeleteDateColumn,
   UpdateDateColumn
 } from 'typeorm';
@@ -14,23 +16,48 @@ export class Menu {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
 
-  @Column({ type: 'varchar', length: 30 })
+  @Column({ type: 'nvarchar', length: 30 })
   label!: string;
 
-  @Column({ type: 'varchar', length: 255 })
-  descripcion!: string;
+  /**
+   * Jerarquía estructural para breadcrumb. NULL = menú principal.
+   * La navegación por rol sigue resolviéndose con `Acceso.mainMenuId`.
+   */
+  @Column({ type: 'uuid', nullable: true })
+  parentMenuId?: string | null;
 
-  @Column({ type: 'varchar', length: 100 })
-  pathApp!: string;
+  @ManyToOne(() => Menu, (menu) => menu.hijos, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION',
+    nullable: true,
+  })
+  @JoinColumn({
+    name: 'parentMenuId',
+    foreignKeyConstraintName: 'FK_Menu_ParentMenu',
+  })
+  parentMenu?: Menu | null;
+
+  @OneToMany(() => Menu, (menu) => menu.parentMenu)
+  hijos?: Menu[];
+
+  /** Orden estructural dentro del menú padre. */
+  @Column({ type: 'int', default: 0 })
+  orden!: number;
+
+  @Column({ type: 'nvarchar', length: 255, nullable: true })
+  descripcion?: string | null;
+
+  @Column({ type: 'nvarchar', length: 200, nullable: true })
+  pathApp?: string | null;
   
-  @Column({ type: 'varchar', length: 100 })
-  pathWeb!: string;
+  @Column({ type: 'nvarchar', length: 200, nullable: true })
+  pathWeb?: string | null;
 
-  @Column({ type: 'varchar', length: 80 })
+  @Column({ type: 'nvarchar', length: 80 })
   icono!: string;
 
-  @Column({ type: 'varchar', length: 30 })
-  color!: string;
+  @Column({ type: 'nvarchar', length: 30, nullable: true })
+  color?: string | null;
 
   @Column({ type: 'bit', default: true })
   principal!: boolean;

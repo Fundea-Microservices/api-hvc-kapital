@@ -36,7 +36,7 @@ export class AccesosController {
   constructor(private readonly accesosService: AccesosService) {}
 
   @Post()
-  // @RequirePermissions('ACCESO_CREAR')
+  @RequirePermissions('ACCESO_CREAR')
   @AdminOnly()
   @UseGuards(AdminOnlyGuard)
   @ApiOperation({
@@ -73,6 +73,7 @@ export class AccesosController {
   }
 
   @Get()
+  @RequirePermissions('ACCESO_LEER')
   @ApiOperation({
     summary: 'Listar accesos',
     description:
@@ -147,8 +148,70 @@ export class AccesosController {
     return this.accesosService.miMenu(usuario);
   }
 
+  @Get('mi-menu-web')
+  @ApiOperation({
+    summary: 'Menú web del usuario del token',
+    description:
+      'Árbol de navegación listo para el sidebar. Solo incluye accesos del rol ' +
+      'con activo y showWeb en true, y menús activos. Descarta submenús cuyo ' +
+      'padre no sea visible y respeta la audiencia (tiposUsuario) del menú.',
+  })
+  @ApiOkResponse({
+    description: 'Menú web del usuario.',
+    schema: {
+      example: {
+        success: true,
+        statusCode: '200',
+        path: 'auth/accesos/mi-menu-web',
+        timestamp: '30/11/2026 09:00:00',
+        message: 'Menú web obtenido correctamente',
+        data: [
+          {
+            accesoId: 'uuid-acceso',
+            ordenMenu: 1,
+            showApp: true,
+            showWeb: true,
+            activo: true,
+            menu: {
+              id: 'uuid-menu',
+              label: 'Configuración',
+              icono: 'settings',
+              pathWeb: '/dashboard/config',
+            },
+            subMenus: [
+              {
+                accesoId: 'uuid-sub',
+                ordenMenu: 1,
+                showApp: false,
+                showWeb: true,
+                activo: true,
+                menu: {
+                  id: 'uuid-sub-menu',
+                  label: 'Usuarios',
+                  pathWeb: '/dashboard/config/usuarios',
+                },
+                menuId: 'uuid-sub-menu',
+                rolId: 'uuid-rol',
+              },
+            ],
+            menuId: 'uuid-menu',
+            rolId: 'uuid-rol',
+          },
+        ],
+        metadata: { total: 1 },
+      },
+    },
+  })
+  @ApiResponse({
+    status: 401,
+    description: 'Token ausente, inválido o vencido.',
+  })
+  miMenuWeb(@GetUser() usuario: Usuario) {
+    return this.accesosService.miMenuWeb(usuario);
+  }
+
   @Patch('reorder')
-  //@RequirePermissions('ACCESO_ORDENAR')
+  @RequirePermissions('ACCESO_ORDENAR')
   @AdminOnly()
   @UseGuards(AdminOnlyGuard)
   @ApiOperation({
@@ -189,6 +252,7 @@ export class AccesosController {
   }
 
   @Get(':id')
+  @RequirePermissions('ACCESO_LEER')
   @ApiOperation({ summary: 'Consultar un acceso por su UUID' })
   @ApiParam({ name: 'id', format: 'uuid', description: 'UUID del acceso.' })
   @ApiOkResponse({
@@ -220,7 +284,7 @@ export class AccesosController {
   }
 
   @Put(':id')
-  // @RequirePermissions('ACCESO_EDITAR')
+  @RequirePermissions('ACCESO_EDITAR')
   @AdminOnly()
   @UseGuards(AdminOnlyGuard)
   @ApiOperation({ summary: 'Actualizar un acceso' })
