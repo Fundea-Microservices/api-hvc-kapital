@@ -18,6 +18,11 @@ async function bootstrap() {
   });
   app.setGlobalPrefix(envs.prefix);
 
+  // El API corre detrás de nginx: sin esto req.ip sería siempre 127.0.0.1 y el
+  // rate limiting (ThrottlerGuard) contaría a todos los usuarios como uno solo.
+  // Confía solo en el primer proxy (nginx); el puerto 3200 no debe exponerse.
+  app.set('trust proxy', 1);
+
   // Mitigación de CVE-2026-111181 (body-parser <= 2.3.0, sin versión 2.x
   // corregida publicada aún): un cuerpo comprimido malformado puede tumbar el
   // proceso. Ningún cliente nuestro envía cuerpos con Content-Encoding, así que
@@ -42,6 +47,7 @@ async function bootstrap() {
       'http://172.25.5.11:8008',
       'http://172.25.9.11',
       'http://172.25.9.11:8008',
+      'https://dev-hvc.fundea.org.gt',
     ],
     credentials: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
