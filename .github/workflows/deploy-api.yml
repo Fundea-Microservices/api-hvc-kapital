@@ -92,6 +92,10 @@ jobs:
           if [ ! -f ".env" ]; then
             echo "⚠️  Archivo .env no encontrado en ${DEPLOY_DIR}."
             echo "    Asegúrese de que el .env exista en el servidor."
+            echo "--- Diagnóstico ---"
+            echo "Host: $(hostname) | Usuario: $(whoami) | PWD: $(pwd)"
+            ls -laZ . 2>/dev/null || ls -la .
+            stat .env 2>&1 || true
             exit 1
           fi
           echo "✅ Archivo .env encontrado."
