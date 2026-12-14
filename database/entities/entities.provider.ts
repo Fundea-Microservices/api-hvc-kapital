@@ -8,6 +8,8 @@ import {
   Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral,
   PuestoOrganizacional,
+  UiPantalla, UiAccion, UiBoton, UiFiltro, UiCuerpo, UiTablaColumna,
+  UiIconoPermitido, UiVersionConfig, UiBitacoraConfig,
 } from './index';
 
 const entities = [
@@ -34,6 +36,15 @@ const entities = [
   { token: 'CONFIG_GENERAL_REPOSITORY', entity: ConfigGeneral },
   { token: 'BITACORA_CONFIG_GENERAL_REPOSITORY', entity: BitacoraConfigGeneral },
   { token: 'PUESTO_ORGANIZACIONAL_REPOSITORY', entity: PuestoOrganizacional },
+  { token: 'UI_PANTALLA_REPOSITORY', entity: UiPantalla },
+  { token: 'UI_ACCION_REPOSITORY', entity: UiAccion },
+  { token: 'UI_BOTON_REPOSITORY', entity: UiBoton },
+  { token: 'UI_FILTRO_REPOSITORY', entity: UiFiltro },
+  { token: 'UI_CUERPO_REPOSITORY', entity: UiCuerpo },
+  { token: 'UI_TABLA_COLUMNA_REPOSITORY', entity: UiTablaColumna },
+  { token: 'UI_ICONO_PERMITIDO_REPOSITORY', entity: UiIconoPermitido },
+  { token: 'UI_VERSION_CONFIG_REPOSITORY', entity: UiVersionConfig },
+  { token: 'UI_BITACORA_CONFIG_REPOSITORY', entity: UiBitacoraConfig },
 ];
 
 export const EntitiesProvider = entities.map(({ token, entity }) => ({

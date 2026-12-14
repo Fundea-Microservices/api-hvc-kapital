@@ -58,6 +58,7 @@ export class MenuController {
   }
 
   @Get()
+  @RequirePermissions('MENU_LEER')
   @ApiOperation({
     summary: 'Listar menús',
     description: 'Devuelve los menús de forma paginada, con filtros opcionales.',
@@ -80,6 +81,7 @@ export class MenuController {
   }
 
   @Get(':id')
+  @RequirePermissions('MENU_LEER')
   @ApiOperation({ summary: 'Consultar un menú por su UUID' })
   @ApiParam({ name: 'id', format: 'uuid', description: 'UUID del menú.' })
   @ApiOkResponse({

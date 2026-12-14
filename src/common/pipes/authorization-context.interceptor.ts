@@ -15,6 +15,11 @@ export class AuthorizationContextInterceptor implements NestInterceptor {
       [context.getHandler(), context.getClass()],
     );
 
+    // Usuario autenticado de la petición original (puede no existir en rutas
+    // públicas o en ejecuciones internas).
+    const request = context.switchToHttp().getRequest();
+    const usuarioId = (request?.user as { id?: string } | undefined)?.id;
+
     const permisoCodigo = requiredPermissions && requiredPermissions.length > 0 
       ? requiredPermissions[0] 
       : undefined;
@@ -22,7 +27,7 @@ export class AuthorizationContextInterceptor implements NestInterceptor {
     // 2. Envolver el resto del ciclo de vida (Pipes y Servicios) en el contexto
     return new Observable((subscriber) => {
       ExecutionContextCls.run(
-        { isAuthorizedExecution: false, permisoCodigo }, 
+        { isAuthorizedExecution: false, permisoCodigo, usuarioId },
         () => {
           next.handle().subscribe(subscriber);
         }

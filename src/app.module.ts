@@ -11,6 +11,7 @@ import { SesionesAppModule } from './sesiones-app/sesiones-app.module';
 import { CatalogosModule } from './catalogos/catalogos.module';
 import { ConfigGeneralModule } from './config-general/config-general.module';
 import { EstructuraOrganizacionalModule } from './estructura-organizacional/estructura-organizacional.module';
+import { UiConfigModule } from './ui-config/ui-config.module';
 import { AuthGuard } from './common/guards/auth.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
 
@@ -29,6 +30,7 @@ import { PermissionsGuard } from './common/guards/permissions.guard';
     CatalogosModule,
     ConfigGeneralModule,
     EstructuraOrganizacionalModule,
+    UiConfigModule,
   ],
   controllers: [AppController],
   providers: [
