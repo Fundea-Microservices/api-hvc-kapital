@@ -21,7 +21,7 @@ on:
         type: string
         default: "api-hvc-kapital"
       pm2-env:
-        description: "Entorno de ecosystem.config.js (--env)"
+        description: "Entorno de ecosystem.config.js (--env): development, testing o production"
         required: false
         type: string
         default: "development"
@@ -51,7 +51,10 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
-          node-version: "20"
+          # tedious >= 20.4.1 (CVE-2026-150442) exige Node >= 22. Con Node 20
+          # es probable que fuera la causa de que fallaran las migraciones
+          # (motivo por el que estaba fijado en 18.6.1).
+          node-version: "22"
           cache: "npm"
 
       - name: Instalar dependencias
@@ -92,6 +95,10 @@ jobs:
           if [ ! -f ".env" ]; then
             echo "⚠️  Archivo .env no encontrado en ${DEPLOY_DIR}."
             echo "    Asegúrese de que el .env exista en el servidor."
+            echo "--- Diagnóstico ---"
+            echo "Host: $(hostname) | Usuario: $(whoami) | PWD: $(pwd)"
+            ls -laZ . 2>/dev/null || ls -la .
+            stat .env 2>&1 || true
             exit 1
           fi
           echo "✅ Archivo .env encontrado."

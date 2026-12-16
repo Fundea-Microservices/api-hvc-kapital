@@ -1,0 +1,40 @@
+name: "CD Testing - Pipeline (Backend)"
+
+on:
+  push:
+    branches: [ "testing" ]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - '.gitignore'
+  # Permite lanzar el despliegue a mano desde la pestaña Actions
+  workflow_dispatch:
+
+# Evita dos despliegues simultáneos sobre el mismo servidor (rsync + migraciones).
+# Los despliegues se encolan en lugar de pisarse.
+concurrency:
+  group: cd-testing-backend
+  cancel-in-progress: false
+
+jobs:
+  # 1. Mandar a llamar al flujo de seguridad
+  ejecutar-seguridad:
+    name: "Validaciones de Seguridad"
+    uses: ./.github/workflows/security-scan.yml
+
+  # 2. Si el escaneo es exitoso, proceder con el despliegue del API
+  desplegar-backend:
+    name: "Despliegue de Backend (Testing)"
+    needs: ejecutar-seguridad
+    uses: ./.github/workflows/deploy-api.yml
+    with:
+      # Mismo servidor que develop: solo el runner "localhost" tiene la etiqueta "hvc".
+      runner-tag: "hvc"
+      # Carpeta, proceso PM2 y puerto propios para no chocar con develop
+      # (/var/www/api-hvc-kapital, api-hvc-kapital, 3200).
+      # La carpeta debe tener su propio .env (BD de testing).
+      deploy-dir: "/var/www/api-hvc-kapital-test"
+      environment-name: "testing"
+      pm2-service: "api-hvc-kapital-test"
+      pm2-env: "testing"
+      port: "3201"

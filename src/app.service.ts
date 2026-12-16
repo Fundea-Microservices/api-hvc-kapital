@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { envs } from './config/envs';
 
 // El proceso corre en UTC (TZ=UTC) porque la API y la base de datos guardan
 // todo en UTC. Esta zona se usa solo para presentar fechas al usuario, nunca
@@ -44,8 +45,7 @@ export class AppService {
       version: '2025-01',
       lastUpdate: '2025-10-06',
       status: 'online',
-      // environment: process.env.NODE_ENV || 'development',
-      environment: 'development',
+      environment: envs.nodeEnv,
       today: enZonaLocal(new Date()),
       timezone: ZONA_PRESENTACION,
       docs: '/v1/docs',
