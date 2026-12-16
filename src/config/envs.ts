@@ -1,7 +1,10 @@
 import 'dotenv/config';
 import * as joi from 'joi';
 
+export type AppEnvironment = 'development' | 'testing' | 'production';
+
 interface EnvVars {
+  NODE_ENV: AppEnvironment;
   PORT: number;
   DB_HOST: string;
   DB_PORT: number;
@@ -22,6 +25,12 @@ interface EnvVars {
 
 const envsSchema = joi
   .object({
+    // En servidores lo define PM2 (ecosystem.config.js --env); localmente
+    // puede venir del .env y, si falta, se asume desarrollo.
+    NODE_ENV: joi
+      .string()
+      .valid('development', 'testing', 'production')
+      .default('development'),
     PORT: joi.number().required(),
     DB_HOST: joi.string().required(),
     DB_PORT: joi.number().required(),
@@ -67,6 +76,7 @@ if (error) {
 const envVars: EnvVars = value;
 
 export const envs = {
+  nodeEnv: envVars.NODE_ENV,
   port: envVars.PORT,
   dbServer: envVars.DB_HOST,
   dbPort: envVars.DB_PORT,
