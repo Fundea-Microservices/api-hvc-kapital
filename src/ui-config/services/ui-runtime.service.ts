@@ -112,7 +112,10 @@ export class UiRuntimeService extends BaseService {
       const filtrosPermitidos = this.filtrarPorPermiso(filtros, permisos);
       const cuerposPermitidos = this.filtrarPorPermiso(cuerpos, permisos);
 
-      const acciones = await this.resolverAcciones(botonesPermitidos);
+      const acciones = await this.resolverAcciones(
+        botonesPermitidos,
+        cuerposPermitidos,
+      );
       const cuerposConColumnas = await Promise.all(
         cuerposPermitidos.map(async (cuerpo) => {
           const columnas = await this.columnaRepository.find({
@@ -205,15 +208,57 @@ export class UiRuntimeService extends BaseService {
     return mapa;
   }
 
-  private async resolverAcciones(botones: UiBoton[]): Promise<UiAccion[]> {
-    if (botones.length === 0) return [];
-
+  /**
+   * Acciones que expone la pantalla:
+   *  - las referenciadas por sus botones visibles/permitidos;
+   *  - acciones `ALTERNAR_ESTADO` activas cuyo endpoint pertenece al endpoint de
+   *    datos de algún cuerpo de la pantalla (el switch de columna no tiene botón).
+   */
+  private async resolverAcciones(
+    botones: UiBoton[],
+    cuerpos: UiCuerpo[] = [],
+  ): Promise<UiAccion[]> {
     const ids = Array.from(new Set(botones.map((boton) => boton.accionId)));
-    const acciones = await this.accionRepository.find({
-      where: ids.map((id) => ({ id, activo: true })),
-    });
+    const porId = new Map<string, UiAccion>();
 
-    return acciones.sort((a, b) => a.codigo.localeCompare(b.codigo));
+    if (ids.length > 0) {
+      const accionesBotones = await this.accionRepository.find({
+        where: ids.map((id) => ({ id, activo: true })),
+      });
+      for (const accion of accionesBotones) porId.set(accion.id, accion);
+    }
+
+    const basesDatos = new Set(
+      cuerpos
+        .map((cuerpo) => this.baseEndpoint(cuerpo.endpointDatos))
+        .filter(Boolean),
+    );
+
+    if (basesDatos.size > 0) {
+      const alternar = await this.accionRepository.find({
+        where: { tipo: 'ALTERNAR_ESTADO', activo: true },
+      });
+      for (const accion of alternar) {
+        if (basesDatos.has(this.baseEndpoint(accion.endpoint))) {
+          porId.set(accion.id, accion);
+        }
+      }
+    }
+
+    return Array.from(porId.values()).sort((a, b) =>
+      a.codigo.localeCompare(b.codigo),
+    );
+  }
+
+  /** Ruta base sin querystring ni sufijo `/:id`, en minúsculas. */
+  private baseEndpoint(endpoint: string | null | undefined): string {
+    if (!endpoint) return '';
+    return endpoint
+      .trim()
+      .toLowerCase()
+      .split('?')[0]
+      .replace(/\/:id\b.*$/, '')
+      .replace(/\/+$/, '');
   }
 
   /** Recorre `Menu.parentMenuId` hasta la raíz y devuelve raíz -> hoja. */
