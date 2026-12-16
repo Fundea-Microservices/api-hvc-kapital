@@ -72,6 +72,9 @@ const IDS = {
   menuBitacora: 'C810A11B-4E38-4A12-9A92-99810A2B3C4D',
   menuPermisosUsuario: 'B7E2F4A9-3C6D-4E8A-9F1B-2D5A7C3E8F60',
   menuCarousel: '8306A2DF-A561-4D7D-BCDF-D0A26AD4BF6A',
+  menuModulosFuncionalidades: '0E36FB0B-AF4D-4E46-B803-6ABBB5CEA770',
+  menuConfiguracionGeneral: 'C3A23354-903C-43B3-A29B-EBB6C504ED1C',
+  menuEstructuraOrganizacional: 'B9C25423-8F44-4EC8-B7DF-C5FB96944D74',
   // Permisos
   permisoUsrCrear: '8A57A8A0-6899-4EAF-97A9-CC5AB854A716',
   permisoUsrEditar: 'D4B7E9F1-3A2C-4E8B-9F5D-1C7A2B6E8D03',
@@ -204,7 +207,37 @@ const IDS = {
   uiColNombre: '4A0D6B2F-8A3B-46F7-8206-51973AFC51E2',
   uiColDescripcion: '5B1E7C30-9B4C-47A8-9317-62A84B0D62F3',
   uiColActivo: '6C2F8D41-AC5D-48B9-A428-73B95C1E7304',
+  uiAccionDescargarPlantilla: '988E6221-4438-4D4B-8934-A10AD5CEEDB0',
+  uiAccionAbrirOpciones: '86D71A1A-CF38-4D00-BD3D-ABA9708055E8',
+  uiAccionAlternarActivoCatalogo: 'CDB01220-3CCC-4363-9368-EBE03B64A765',
+  uiBotonDescargarPlantilla: 'DB52511A-02FD-492A-86FF-E5BB38703367',
+  uiBotonOpciones: '8434D3E4-400F-4F06-B57B-001586DD84C4',
+  uiFiltroModulo: '4843DDBD-ECF2-4C54-B0F5-6C422BEB34BB',
+  uiFiltroFuncionalidad: '3931BF43-21C4-4286-B280-2827A64A093C',
+  uiColModulo: '63DD160E-D78D-44FD-8D60-583CA6F3C741',
+  uiColFuncionalidad: '2AE893F6-29A6-4E2F-AAB8-94D8A24B034F',
+  uiColCatalogoPadre: '382BF07A-3E86-40A2-B2A6-0478513384DB',
   menuCatalogos: '11A72E77-C68D-4BB9-B206-D08FF31FE386',
+  // ─── Permisos nuevos Fase 1 ───
+  permisoConfigLeer: 'FADE6BD5-362D-4856-A86B-ECF00B191AAF',
+  permisoRolLeer: '5E6F7908-27C7-4FC4-97FA-008F2A9F6514',
+  permisoPuestoLeer: '423FD6C0-40D6-4ED3-BCD8-C5A3C179B53E',
+  permisoMenuLeer: 'BD363A45-C4DB-4117-BC43-3D14D9B917CD',
+  permisoAccesoLeer: 'AE233FF6-D473-4023-A46D-D8F5F7515DD7',
+  permisoUsrLeer: 'DCF1D2C4-2A76-4FCF-B5B3-5F281716129C',
+  permisoPermLeer: '35C15A57-0DB7-4888-9FC0-4C024CF152E4',
+  permisoPermRolLeer: '6DD06F5E-12E2-45F8-AE85-66B0D625FE32',
+  permisoSucursalLeer: 'DA9AEAFC-5F4B-48D0-A4A1-1AB1D3CCA8CB',
+  permisoCarouselLeer: '48A88D0D-24CB-4E55-B4CE-6895BBC06095',
+  permisoModuloLeer: 'B2621B08-D5C4-40D9-9C6C-8571C9374D61',
+  permisoModuloCrear: '2C6E4E4B-4EAC-4AFD-AC41-37E2F48BD274',
+  permisoModuloEditar: 'E0FB807D-B2FF-4AD0-919D-FF0686D81F76',
+  permisoModuloEliminar: '4ECB3503-7035-4A70-B4FD-5556D8C03599',
+  permisoFuncionalidadLeer: '89A3C5ED-64DF-47D6-ACCE-D77D3ABC3BA5',
+  permisoFuncionalidadCrear: 'C0260B9A-A578-40E8-BCED-CAC552A8E46A',
+  permisoFuncionalidadEditar: 'CF4D481A-0CCE-4EE4-A1C6-12957DF2C13E',
+  permisoFuncionalidadEliminar: '319B0F82-E217-46D6-A513-51D447121E10',
+  permisoFuncionalidadOrdenar: '8452BECA-82B3-4258-8C6E-948FD27F1D16',
 } as const;
 
 // ─── Menu seed data (color = 'white' per SQL) ──────────────────────────────
@@ -216,13 +249,16 @@ const MENUS = [
   { id: IDS.menuAccesos, label: 'Accesos', descripcion: 'Manejo de los accesos por rol', pathApp: '/config/accesos', pathWeb: '/config/accesos', icono: 'user-lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 4 },
   { id: IDS.menuConfiguraciones, label: 'Configuraciones', descripcion: 'Variables generales', pathApp: '/config/general', pathWeb: '/config/general', icono: 'settings', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 5 },
   { id: IDS.menuPuestos, label: 'Puestos', descripcion: 'Puestos de los usuarios', pathApp: '/config/puestos', pathWeb: '/config/puestos', icono: 'users', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 6 },
-  { id: IDS.menuSucursales, label: 'Sucursales', descripcion: 'Sucursales', pathApp: '/config/sucursales', pathWeb: '/config/sucursales', icono: 'store', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 7 },
+  { id: IDS.menuSucursales, label: 'Sedes', descripcion: 'Sedes', pathApp: '/config/sedes', pathWeb: '/config/sedes', icono: 'store', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 7 },
   { id: IDS.menuPermisos, label: 'Permisos', descripcion: 'Permisos', pathApp: '/config/permisos', pathWeb: '/config/permisos', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 8 },
   { id: IDS.menuPermisosRol, label: 'Permisos - Rol', descripcion: 'Permisos por rol', pathApp: '/config/permisos-rol', pathWeb: '/config/permisos-rol', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 9 },
   { id: IDS.menuBitacora, label: 'Bitácora', descripcion: 'Bitácora de autorizaciones y auditoría de peticiones', pathApp: '/config/bitacora', pathWeb: '/config/bitacora', icono: 'clipboard-list', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 10 },
   { id: IDS.menuPermisosUsuario, label: 'Permisos - Usuario', descripcion: 'Asignación de permisos directos a usuarios', pathApp: '/config/permisos-usuario', pathWeb: '/config/permisos-usuario', icono: 'shield-check', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 11 },
   { id: IDS.menuCatalogos, label: 'Catálogos Maestros', descripcion: 'Catálogos maestros del sistema y sus opciones', pathApp: '/config/catalogos', pathWeb: '/config/catalogos', icono: 'database', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 12 },
   { id: IDS.menuCarousel, label: 'Carrusel', descripcion: 'Noticias y promociones del carrusel de la web y la app', pathApp: '/config/carousel', pathWeb: '/config/carousel', icono: 'images', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 13 },
+  { id: IDS.menuModulosFuncionalidades, label: 'Módulos y Funcionalidades', descripcion: 'Administración de módulos y funcionalidades del sistema', pathApp: '/config/modulos-funcionalidades', pathWeb: '/config/modulos-funcionalidades', icono: 'list', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 14 },
+  { id: IDS.menuConfiguracionGeneral, label: 'Configuración General', descripcion: 'Configuración general institucional', pathApp: '/config/configuracion-general', pathWeb: '/config/configuracion-general', icono: 'sliders-horizontal', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 15 },
+  { id: IDS.menuEstructuraOrganizacional, label: 'Estructura Organizacional', descripcion: 'Puestos organizacionales y organigrama', pathApp: '/config/estructura-organizacional', pathWeb: '/config/estructura-organizacional', icono: 'building-2', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 16 },
 ];
 
 // ─── Access seed data (all for admin role) ───────────────────────────────────
@@ -241,6 +277,9 @@ const ACCESOS_ADMIN = [
   { id: 'F2E8D4C7-1A3B-4E5F-9C6D-8B2A7D1E4F30', ordenMenu: 11, menuId: IDS.menuPermisosUsuario, mainMenuId: IDS.menuConfig },
   { id: '780EA2E4-2D6B-43AB-BDE0-8D44A02C90E3', ordenMenu: 13, menuId: IDS.menuCarousel, mainMenuId: IDS.menuConfig },
   { id: '7B0F3A15-6C8D-4E2A-8B9F-1D4C6A8E0F27', ordenMenu: 12, menuId: IDS.menuCatalogos, mainMenuId: IDS.menuConfig },
+  { id: '7D3D244A-8D17-416A-9561-08774F170541', ordenMenu: 14, menuId: IDS.menuModulosFuncionalidades, mainMenuId: IDS.menuConfig },
+  { id: '9E38FEF7-98C4-472F-920F-A06E0132FA54', ordenMenu: 15, menuId: IDS.menuConfiguracionGeneral, mainMenuId: IDS.menuConfig },
+  { id: 'F13102A3-DA8D-442F-A3DC-288B25F41027', ordenMenu: 16, menuId: IDS.menuEstructuraOrganizacional, mainMenuId: IDS.menuConfig },
 ];
 
 // ─── Permission seed data ────────────────────────────────────────────────────
@@ -324,6 +363,27 @@ const PERMISOS = [
   { id: IDS.permisoUiConfigCrear, codigo: 'UI_CONFIG_CREAR', modulo: 'UiConfig', accion: 'CREAR', descripcion: 'Permite crear pantallas, acciones, botones, filtros, cuerpos y columnas de UI', requires_auth: true },
   { id: IDS.permisoUiConfigEditar, codigo: 'UI_CONFIG_EDITAR', modulo: 'UiConfig', accion: 'EDITAR', descripcion: 'Permite actualizar la configuración de frontend dinámico', requires_auth: true },
   { id: IDS.permisoUiConfigEliminar, codigo: 'UI_CONFIG_ELIMINAR', modulo: 'UiConfig', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) la configuración de frontend dinámico', requires_auth: true },
+  // ─── Permisos de lectura para pantallas existentes ───
+  { id: IDS.permisoConfigLeer, codigo: 'CONFIG_LEER', modulo: 'Configuracion', accion: 'LEER', descripcion: 'Permite consultar parámetros de configuración', requires_auth: false },
+  { id: IDS.permisoRolLeer, codigo: 'ROL_LEER', modulo: 'Roles', accion: 'LEER', descripcion: 'Permite consultar roles del sistema', requires_auth: false },
+  { id: IDS.permisoPuestoLeer, codigo: 'PUESTO_LEER', modulo: 'Puestos', accion: 'LEER', descripcion: 'Permite consultar puestos de trabajo', requires_auth: false },
+  { id: IDS.permisoMenuLeer, codigo: 'MENU_LEER', modulo: 'Menus', accion: 'LEER', descripcion: 'Permite consultar las entradas de menú', requires_auth: false },
+  { id: IDS.permisoAccesoLeer, codigo: 'ACCESO_LEER', modulo: 'Accesos', accion: 'LEER', descripcion: 'Permite consultar accesos de menú por rol', requires_auth: false },
+  { id: IDS.permisoUsrLeer, codigo: 'USR_LEER', modulo: 'usuarios', accion: 'LEER', descripcion: 'Permite consultar usuarios del sistema', requires_auth: false },
+  { id: IDS.permisoPermLeer, codigo: 'PERM_LEER', modulo: 'Permisos', accion: 'LEER', descripcion: 'Permite consultar el catálogo de permisos', requires_auth: false },
+  { id: IDS.permisoPermRolLeer, codigo: 'PERM_ROL_LEER', modulo: 'PermisosRol', accion: 'LEER', descripcion: 'Permite consultar la matriz de permisos por rol', requires_auth: false },
+  { id: IDS.permisoSucursalLeer, codigo: 'SUCURSAL_LEER', modulo: 'Sucursales', accion: 'LEER', descripcion: 'Permite consultar sucursales', requires_auth: false },
+  { id: IDS.permisoCarouselLeer, codigo: 'CAROUSEL_LEER', modulo: 'Carousel', accion: 'LEER', descripcion: 'Permite consultar elementos del carrusel', requires_auth: false },
+  // ─── Permisos de Módulos y Funcionalidades ───
+  { id: IDS.permisoModuloLeer, codigo: 'MODULO_LEER', modulo: 'Modulos', accion: 'LEER', descripcion: 'Permite consultar módulos del sistema', requires_auth: false },
+  { id: IDS.permisoModuloCrear, codigo: 'MODULO_CREAR', modulo: 'Modulos', accion: 'CREAR', descripcion: 'Permite crear módulos del sistema', requires_auth: true },
+  { id: IDS.permisoModuloEditar, codigo: 'MODULO_EDITAR', modulo: 'Modulos', accion: 'EDITAR', descripcion: 'Permite editar módulos del sistema', requires_auth: true },
+  { id: IDS.permisoModuloEliminar, codigo: 'MODULO_ELIMINAR', modulo: 'Modulos', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) módulos del sistema', requires_auth: true },
+  { id: IDS.permisoFuncionalidadLeer, codigo: 'FUNCIONALIDAD_LEER', modulo: 'Funcionalidades', accion: 'LEER', descripcion: 'Permite consultar funcionalidades del sistema', requires_auth: false },
+  { id: IDS.permisoFuncionalidadCrear, codigo: 'FUNCIONALIDAD_CREAR', modulo: 'Funcionalidades', accion: 'CREAR', descripcion: 'Permite crear funcionalidades del sistema', requires_auth: true },
+  { id: IDS.permisoFuncionalidadEditar, codigo: 'FUNCIONALIDAD_EDITAR', modulo: 'Funcionalidades', accion: 'EDITAR', descripcion: 'Permite editar funcionalidades del sistema', requires_auth: true },
+  { id: IDS.permisoFuncionalidadEliminar, codigo: 'FUNCIONALIDAD_ELIMINAR', modulo: 'Funcionalidades', accion: 'ELIMINAR', descripcion: 'Permite eliminar (soft-delete) funcionalidades del sistema', requires_auth: true },
+  { id: IDS.permisoFuncionalidadOrdenar, codigo: 'FUNCIONALIDAD_ORDENAR', modulo: 'Funcionalidades', accion: 'ORDENAR', descripcion: 'Permite reordenar funcionalidades dentro de un módulo', requires_auth: true },
 ];
 
 // ─── Catálogos maestros ─────────────────────────────────────────────────────
@@ -804,7 +864,11 @@ async function seedMenus(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(Menu);
 
   for (const menu of MENUS) {
-    if (!(await exists(repo, { id: menu.id }))) {
+    const yaExiste =
+      (await exists(repo, { id: menu.id })) ||
+      (await exists(repo, { pathWeb: menu.pathWeb }));
+
+    if (!yaExiste) {
       await repo.save(repo.create(menu));
       console.log(`  ✅ Menú "${menu.label}" creado.`);
     } else {
@@ -815,11 +879,20 @@ async function seedMenus(ds: DataSource): Promise<void> {
 
 async function seedAccesos(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(Acceso);
+  const menuRepo = ds.getRepository(Menu);
 
   for (const acceso of ACCESOS_ADMIN) {
+    // Resolver el menú por su ruta (clave natural) para tolerar menús ya
+    // existentes con otro UUID y no violar la FK acceso_menu.
+    const menuSeed = MENUS.find((m) => m.id === acceso.menuId);
+    const menu = menuSeed
+      ? await menuRepo.findOne({ where: { pathWeb: menuSeed.pathWeb } })
+      : null;
+    const menuId = menu?.id ?? acceso.menuId;
+
     const yaAsignado =
       (await exists(repo, { id: acceso.id })) ||
-      (await exists(repo, { rolId: IDS.rolAdmin, menuId: acceso.menuId }));
+      (await exists(repo, { rolId: IDS.rolAdmin, menuId }));
 
     if (!yaAsignado) {
       await repo.save(
@@ -829,14 +902,14 @@ async function seedAccesos(ds: DataSource): Promise<void> {
           showApp: true,
           showWeb: true,
           activo: true,
-          menuId: acceso.menuId,
+          menuId,
           rolId: IDS.rolAdmin,
           mainMenuId: acceso.mainMenuId ?? undefined,
         }),
       );
-      console.log(`  ✅ Acceso al menú ${acceso.menuId} para admin creado.`);
+      console.log(`  ✅ Acceso al menú ${menuId} para admin creado.`);
     } else {
-      console.log(`  ⏭️  Acceso al menú ${acceso.menuId} para admin ya existe — omitido.`);
+      console.log(`  ⏭️  Acceso al menú ${menuId} para admin ya existe — omitido.`);
     }
   }
 }
@@ -845,7 +918,11 @@ async function seedPermisos(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(Permiso);
 
   for (const permiso of PERMISOS) {
-    if (!(await exists(repo, { id: permiso.id }))) {
+    const yaExiste =
+      (await exists(repo, { id: permiso.id })) ||
+      (await exists(repo, { codigo: permiso.codigo }));
+
+    if (!yaExiste) {
       await repo.save(repo.create(permiso));
       console.log(`  ✅ Permiso "${permiso.codigo}" creado.`);
     } else {
@@ -1357,42 +1434,91 @@ async function seedUiBase(ds: DataSource): Promise<void> {
 }
 
 /**
- * Pantalla piloto CONFIG_CATALOGOS (menú creado previamente).
- *
- * Reutiliza los endpoints existentes de catálogos y sus permisos CRUD; solo
- * crea CATALOGO_LEER si no existía (se declara en PERMISOS).
+ * Contrato declarativo para sembrar una pantalla UI con sus acciones, botones,
+ * filtros, cuerpo y columnas. Todos los registros se crean con clave natural
+ * (codigo o pantallaId/cuerpoId + codigo) para que el seed sea idempotente.
  */
-async function seedUiPantallaCatalogos(ds: DataSource): Promise<void> {
+type UiSeedRecord = Record<string, any>;
+
+interface UiPantallaSeedDefinicion {
+  codigo: string;
+  menuPathWeb: string;
+  permisosRequeridos: string[];
+  pantalla: UiSeedRecord;
+  acciones: Array<UiSeedRecord & { codigo: string }>;
+  botones: Array<
+    UiSeedRecord & {
+      codigo: string;
+      accionCodigo: string;
+      permisoCodigo: string | null;
+    }
+  >;
+  filtros?: Array<
+    UiSeedRecord & { codigo: string; dependeDeCodigo?: string }
+  >;
+  cuerpo: UiSeedRecord & { codigo: string; permisoCodigo: string | null };
+  columnas: Array<UiSeedRecord & { codigo: string }>;
+  /**
+   * Si es true, el seed reconcilia los registros existentes de la pantalla con
+   * esta definición (actualización acotada). Reservado para pantallas piloto
+   * propiedad del seed; por defecto solo crea lo que falte.
+   */
+  reconciliar?: boolean;
+}
+
+/**
+ * Siembra una pantalla UI completa y devuelve cuántos registros nuevos creó.
+ * No actualiza registros existentes (crearSiNoExiste) y omite la pantalla con
+ * aviso si falta su menú o alguno de los permisos requeridos.
+ */
+async function seedUiPantalla(
+  ds: DataSource,
+  definicion: UiPantallaSeedDefinicion,
+): Promise<number> {
   const menu = await ds
     .getRepository(Menu)
-    .findOne({ where: { pathWeb: '/config/catalogos' } });
+    .findOne({ where: { pathWeb: definicion.menuPathWeb } });
 
   if (!menu) {
     console.warn(
-      '  ⚠️  No existe el menú /config/catalogos — pantalla CONFIG_CATALOGOS omitida.',
+      `  ⚠️  No existe el menú ${definicion.menuPathWeb} — pantalla ${definicion.codigo} omitida.`,
     );
-    return;
+    return 0;
+  }
+
+  const pantallaExistente = await ds
+    .getRepository(UiPantalla)
+    .findOne({ where: { codigo: definicion.codigo } });
+
+  if (!pantallaExistente) {
+    const ocupada = await ds
+      .getRepository(UiPantalla)
+      .findOne({ where: { menuId: menu.id } });
+
+    if (ocupada && ocupada.codigo !== definicion.codigo) {
+      console.warn(
+        `  ⚠️  El menú ${definicion.menuPathWeb} ya está vinculado a la pantalla ${ocupada.codigo} — pantalla ${definicion.codigo} omitida.`,
+      );
+      return 0;
+    }
   }
 
   const permisos = new Map(
     (await ds.getRepository(Permiso).find()).map((p) => [p.codigo, p.id]),
   );
-  const permiso = (codigo: string): string | null => permisos.get(codigo) ?? null;
-
-  const requeridos = [
-    'CATALOGO_LEER',
-    'CATALOGO_CREAR',
-    'CATALOGO_EDITAR',
-    'CATALOGO_ELIMINAR',
-  ];
-  const faltantes = requeridos.filter((codigo) => !permisos.has(codigo));
+  const faltantes = definicion.permisosRequeridos.filter(
+    (codigo) => !permisos.has(codigo),
+  );
 
   if (faltantes.length > 0) {
     console.warn(
-      `  ⚠️  Faltan permisos (${faltantes.join(', ')}) — pantalla CONFIG_CATALOGOS omitida.`,
+      `  ⚠️  Faltan permisos (${faltantes.join(', ')}) — pantalla ${definicion.codigo} omitida.`,
     );
-    return;
+    return 0;
   }
+
+  const permiso = (codigo: string | null): string | null =>
+    codigo ? (permisos.get(codigo) ?? null) : null;
 
   const pantallaRepo = ds.getRepository(UiPantalla);
   const accionRepo = ds.getRepository(UiAccion);
@@ -1405,11 +1531,269 @@ async function seedUiPantallaCatalogos(ds: DataSource): Promise<void> {
 
   const { registro: pantalla, creado } = await crearSiNoExiste(
     pantallaRepo,
-    { codigo: 'CONFIG_CATALOGOS' },
+    { codigo: definicion.codigo },
     {
-      id: IDS.uiPantallaCatalogos,
-      codigo: 'CONFIG_CATALOGOS',
+      ...definicion.pantalla,
+      codigo: definicion.codigo,
       menuId: menu.id,
+    },
+    `Pantalla UI "${definicion.codigo}"`,
+  );
+
+  if (creado) cambios += 1;
+
+  if (!pantalla.menuId) {
+    await pantallaRepo.update({ id: pantalla.id }, { menuId: menu.id });
+    console.log(
+      `  🔗 Pantalla ${definicion.codigo} vinculada al menú ${definicion.menuPathWeb}.`,
+    );
+    cambios += 1;
+  }
+
+  const accionId = new Map<string, string>();
+
+  for (const accion of definicion.acciones) {
+    const { codigo, ...datos } = accion;
+    const resultado = await crearSiNoExiste(
+      accionRepo,
+      { codigo },
+      { ...datos, codigo, activo: datos.activo ?? true },
+      `Acción UI "${codigo}"`,
+    );
+    accionId.set(codigo, resultado.registro.id);
+    if (resultado.creado) cambios += 1;
+  }
+
+  for (const boton of definicion.botones) {
+    const { accionCodigo, permisoCodigo, ...datos } = boton;
+    const resultado = await crearSiNoExiste(
+      botonRepo,
+      { pantallaId: pantalla.id, codigo: boton.codigo },
+      {
+        ...datos,
+        pantallaId: pantalla.id,
+        accionId: accionId.get(accionCodigo) ?? null,
+        permisoId: permiso(permisoCodigo),
+        soloEscritorio: datos.soloEscritorio ?? false,
+        visible: datos.visible ?? true,
+        activo: datos.activo ?? true,
+      },
+      `Botón UI "${boton.codigo}"`,
+    );
+    if (resultado.creado) cambios += 1;
+  }
+
+  const filtroId = new Map<string, string>();
+
+  for (const filtro of definicion.filtros ?? []) {
+    const { dependeDeCodigo, ...datosFiltro } = filtro;
+    const resultado = await crearSiNoExiste(
+      filtroRepo,
+      { pantallaId: pantalla.id, codigo: filtro.codigo },
+      {
+        ...datosFiltro,
+        pantallaId: pantalla.id,
+        dependerDeFiltroId: dependeDeCodigo
+          ? (filtroId.get(dependeDeCodigo) ?? null)
+          : (datosFiltro.dependerDeFiltroId ?? null),
+        visible: datosFiltro.visible ?? true,
+        activo: datosFiltro.activo ?? true,
+      },
+      `Filtro UI "${filtro.codigo}"`,
+    );
+    filtroId.set(filtro.codigo, resultado.registro.id);
+    if (resultado.creado) cambios += 1;
+  }
+
+  const { permisoCodigo: permisoCuerpo, ...datosCuerpo } = definicion.cuerpo;
+  const resultadoCuerpo = await crearSiNoExiste(
+    cuerpoRepo,
+    { pantallaId: pantalla.id, codigo: definicion.cuerpo.codigo },
+    {
+      ...datosCuerpo,
+      pantallaId: pantalla.id,
+      permisoId: permiso(permisoCuerpo),
+      visible: datosCuerpo.visible ?? true,
+      activo: datosCuerpo.activo ?? true,
+    },
+    `Cuerpo UI "${definicion.cuerpo.codigo}"`,
+  );
+  if (resultadoCuerpo.creado) cambios += 1;
+
+  for (const columna of definicion.columnas) {
+    const resultado = await crearSiNoExiste(
+      columnaRepo,
+      { cuerpoId: resultadoCuerpo.registro.id, codigo: columna.codigo },
+      {
+        ...columna,
+        cuerpoId: resultadoCuerpo.registro.id,
+        visible: columna.visible ?? true,
+        activo: columna.activo ?? true,
+      },
+      `Columna UI "${columna.codigo}"`,
+    );
+    if (resultado.creado) cambios += 1;
+  }
+
+  return cambios;
+}
+
+/**
+ * Pantalla piloto CONFIG_CATALOGOS (menú creado previamente).
+ *
+ * Reutiliza los endpoints existentes de catálogos y sus permisos CRUD; solo
+ * crea CATALOGO_LEER si no existía (se declara en PERMISOS).
+ */
+
+/** Helpers declarativos para las pantallas CRUD de la Fase 3. */
+const uiPantallaBase = (
+  tituloOverride: string,
+  iconoOverride: string,
+  orden: number,
+): UiSeedRecord => ({
+  tipo: 'GENERICA',
+  layout: 'CRUD_ESTANDAR',
+  tituloOverride,
+  iconoOverride,
+  mostrarBreadcrumb: true,
+  mostrarEncabezado: true,
+  mostrarFiltros: true,
+  orden,
+  visible: true,
+  activo: true,
+});
+
+const uiAccionAbrirModal = (
+  codigo: string,
+  descripcion: string,
+  manejadorCodigo: string,
+  endpoint: string,
+  metodoHttp: string,
+): UiSeedRecord & { codigo: string } => ({
+  codigo,
+  descripcion,
+  tipo: 'ABRIR_MODAL',
+  ejecucion: 'CLIENTE',
+  manejadorCodigo,
+  endpoint,
+  metodoHttp,
+  requiereConfirmacion: false,
+});
+
+const uiAccionEliminar = (
+  codigo: string,
+  descripcion: string,
+  endpoint: string,
+): UiSeedRecord & { codigo: string } => ({
+  codigo,
+  descripcion,
+  tipo: 'CONFIRMAR_ELIMINACION',
+  ejecucion: 'SERVIDOR',
+  manejadorCodigo: null,
+  endpoint,
+  metodoHttp: 'DELETE',
+  requiereConfirmacion: true,
+  confirmacionTitulo: 'Confirmar eliminación',
+  confirmacionTexto: descripcion,
+});
+
+const uiAccionAlternar = (
+  codigo: string,
+  descripcion: string,
+  endpoint: string,
+  metodoHttp: string,
+  parametrosJson: string,
+): UiSeedRecord & { codigo: string } => ({
+  codigo,
+  descripcion,
+  tipo: 'ALTERNAR_ESTADO',
+  ejecucion: 'SERVIDOR',
+  manejadorCodigo: null,
+  endpoint,
+  metodoHttp,
+  parametrosJson,
+  requiereConfirmacion: false,
+});
+
+const uiBoton = (
+  codigo: string,
+  etiqueta: string,
+  icono: string,
+  variante: string,
+  ambito: string,
+  orden: number,
+  accionCodigo: string,
+  permisoCodigo: string | null,
+  tooltip: string,
+): UiSeedRecord & {
+  codigo: string;
+  accionCodigo: string;
+  permisoCodigo: string | null;
+} => ({
+  codigo,
+  etiqueta,
+  icono,
+  variante,
+  ambito,
+  orden,
+  accionCodigo,
+  permisoCodigo,
+  tooltip,
+  visible: true,
+  activo: true,
+});
+
+const uiFiltroBuscar = (
+  endpoint: string,
+  placeholder = 'Buscar...',
+): UiSeedRecord & { codigo: string } => ({
+  codigo: 'BUSCAR',
+  etiqueta: 'Buscar',
+  tipoControl: 'TEXTO',
+  campoQuery: 'busqueda',
+  operador: 'LIKE',
+  orden: 1,
+  placeholder,
+  fuenteTipo: 'ENDPOINT',
+  fuenteRef: endpoint,
+  limpiarSiNoCoincide: true,
+  visible: true,
+  activo: true,
+});
+
+const uiCuerpoTabla = (
+  endpoint: string,
+  permisoCodigo: string,
+  ordenPorDefecto: string,
+): UiSeedRecord & { codigo: string; permisoCodigo: string | null } => ({
+  codigo: 'PRINCIPAL',
+  tipo: 'TABLA',
+  endpointDatos: endpoint,
+  metodoDatos: 'GET',
+  paginado: true,
+  campoIdFila: 'id',
+  campoTotal: 'metadata.total',
+  ordenPorDefecto,
+  permisoCodigo,
+  orden: 1,
+  esPredeterminado: true,
+  visible: true,
+  activo: true,
+});
+
+const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
+  {
+    codigo: 'CONFIG_CATALOGOS',
+    menuPathWeb: '/config/catalogos',
+    reconciliar: true,
+    permisosRequeridos: [
+      'CATALOGO_LEER',
+      'CATALOGO_CREAR',
+      'CATALOGO_EDITAR',
+      'CATALOGO_ELIMINAR',
+    ],
+    pantalla: {
+      id: IDS.uiPantallaCatalogos,
       tipo: 'GENERICA',
       layout: 'CRUD_ESTANDAR',
       tituloOverride: 'Catálogos Maestros',
@@ -1421,153 +1805,192 @@ async function seedUiPantallaCatalogos(ds: DataSource): Promise<void> {
       visible: true,
       activo: true,
     },
-    'Pantalla UI "CONFIG_CATALOGOS"',
-  );
-
-  if (creado) cambios += 1;
-
-  if (!pantalla.menuId) {
-    await pantallaRepo.update({ id: pantalla.id }, { menuId: menu.id });
-    console.log('  🔗 Pantalla CONFIG_CATALOGOS vinculada al menú de catálogos.');
-    cambios += 1;
-  }
-
-  const acciones = [
-    {
-      id: IDS.uiAccionAbrirCatalogo,
-      codigo: 'ABRIR_CATALOGO',
-      descripcion: 'Abre el formulario de creación de catálogo',
-      tipo: 'ABRIR_MODAL',
-      ejecucion: 'CLIENTE',
-      manejadorCodigo: 'CatalogoFormModal',
-      endpoint: '/v1/catalogos',
-      metodoHttp: 'POST',
-      requiereConfirmacion: false,
-    },
-    {
-      id: IDS.uiAccionEditarCatalogo,
-      codigo: 'EDITAR_CATALOGO',
-      descripcion: 'Abre el formulario de edición de catálogo',
-      tipo: 'ABRIR_MODAL',
-      ejecucion: 'CLIENTE',
-      manejadorCodigo: 'CatalogoFormModal',
-      endpoint: '/v1/catalogos/:id',
-      metodoHttp: 'PATCH',
-      requiereConfirmacion: false,
-    },
-    {
-      id: IDS.uiAccionEliminarCatalogo,
-      codigo: 'ELIMINAR_CATALOGO',
-      descripcion: 'Elimina lógicamente un catálogo',
-      tipo: 'CONFIRMAR_ELIMINACION',
-      ejecucion: 'SERVIDOR',
-      manejadorCodigo: null,
-      endpoint: '/v1/catalogos/:id',
-      metodoHttp: 'DELETE',
-      requiereConfirmacion: true,
-      confirmacionTitulo: 'Eliminar catálogo',
-      confirmacionTexto:
-        'El catálogo se eliminará lógicamente. No es posible si tiene opciones o catálogos hijos.',
-    },
-  ];
-
-  const accionId = new Map<string, string>();
-
-  for (const accion of acciones) {
-    const resultado = await crearSiNoExiste(
-      accionRepo,
-      { codigo: accion.codigo },
-      { ...accion, activo: true },
-      `Acción UI "${accion.codigo}"`,
-    );
-    accionId.set(accion.codigo, resultado.registro.id);
-    if (resultado.creado) cambios += 1;
-  }
-
-  const botones = [
-    {
-      id: IDS.uiBotonNuevo,
-      codigo: 'NUEVO',
-      etiqueta: 'Nuevo catálogo',
-      icono: 'plus',
-      variante: 'PRIMARY',
-      ambito: 'CABECERA',
-      orden: 1,
-      accionId: accionId.get('ABRIR_CATALOGO'),
-      permisoId: permiso('CATALOGO_CREAR'),
-      tooltip: 'Crear un catálogo maestro',
-    },
-    {
-      id: IDS.uiBotonEditar,
-      codigo: 'EDITAR',
-      etiqueta: 'Editar',
-      icono: 'square-pen',
-      variante: 'SECONDARY',
-      ambito: 'FILA',
-      orden: 1,
-      accionId: accionId.get('EDITAR_CATALOGO'),
-      permisoId: permiso('CATALOGO_EDITAR'),
-      tooltip: 'Editar el catálogo',
-    },
-    {
-      id: IDS.uiBotonEliminar,
-      codigo: 'ELIMINAR',
-      etiqueta: 'Eliminar',
-      icono: 'trash-2',
-      variante: 'DANGER',
-      ambito: 'FILA',
-      orden: 2,
-      accionId: accionId.get('ELIMINAR_CATALOGO'),
-      permisoId: permiso('CATALOGO_ELIMINAR'),
-      tooltip: 'Eliminar el catálogo',
-    },
-  ];
-
-  for (const boton of botones) {
-    const resultado = await crearSiNoExiste(
-      botonRepo,
-      { pantallaId: pantalla.id, codigo: boton.codigo },
+    acciones: [
       {
-        ...boton,
-        pantallaId: pantalla.id,
-        soloEscritorio: false,
+        id: IDS.uiAccionDescargarPlantilla,
+        codigo: 'DESCARGAR_PLANTILLA',
+        descripcion: 'Descarga la plantilla CSV de referencia para catálogos',
+        tipo: 'DESCARGAR',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: 'DESCARGAR_PLANTILLA_CATALOGOS',
+        endpoint: null,
+        metodoHttp: null,
+        requiereConfirmacion: false,
+      },
+      {
+        id: IDS.uiAccionAbrirCatalogo,
+        codigo: 'ABRIR_CATALOGO',
+        descripcion: 'Abre el formulario de creación de catálogo',
+        tipo: 'ABRIR_MODAL',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: 'CatalogoFormModal',
+        endpoint: '/v1/catalogos',
+        metodoHttp: 'POST',
+        requiereConfirmacion: false,
+      },
+      {
+        id: IDS.uiAccionEditarCatalogo,
+        codigo: 'EDITAR_CATALOGO',
+        descripcion: 'Abre el formulario de edición de catálogo',
+        tipo: 'ABRIR_MODAL',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: 'CatalogoFormModal',
+        endpoint: '/v1/catalogos/:id',
+        metodoHttp: 'PATCH',
+        requiereConfirmacion: false,
+      },
+      {
+        id: IDS.uiAccionAbrirOpciones,
+        codigo: 'ABRIR_OPCIONES',
+        descripcion: 'Abre la gestión de opciones del catálogo',
+        tipo: 'ABRIR_MODAL',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: 'CatalogoOpcionesModal',
+        endpoint: null,
+        metodoHttp: null,
+        requiereConfirmacion: false,
+      },
+      {
+        id: IDS.uiAccionAlternarActivoCatalogo,
+        codigo: 'ALTERNAR_ACTIVO_CATALOGO',
+        descripcion: 'Cambia el estado activo del catálogo',
+        tipo: 'ALTERNAR_ESTADO',
+        ejecucion: 'SERVIDOR',
+        manejadorCodigo: null,
+        endpoint: '/v1/catalogos/:id',
+        metodoHttp: 'PATCH',
+        parametrosJson: '{"campo":"activo"}',
+        requiereConfirmacion: false,
+      },
+      {
+        id: IDS.uiAccionEliminarCatalogo,
+        codigo: 'ELIMINAR_CATALOGO',
+        descripcion: 'Elimina lógicamente un catálogo',
+        tipo: 'CONFIRMAR_ELIMINACION',
+        ejecucion: 'SERVIDOR',
+        manejadorCodigo: null,
+        endpoint: '/v1/catalogos/:id',
+        metodoHttp: 'DELETE',
+        requiereConfirmacion: true,
+        confirmacionTitulo: 'Eliminar catálogo',
+        confirmacionTexto:
+          'El catálogo se eliminará lógicamente. No es posible si tiene opciones o catálogos hijos.',
+      },
+    ],
+    botones: [
+      {
+        id: IDS.uiBotonDescargarPlantilla,
+        codigo: 'DESCARGAR_PLANTILLA',
+        etiqueta: 'Descargar plantilla',
+        icono: 'download',
+        variante: 'SECONDARY',
+        ambito: 'CABECERA',
+        orden: 1,
+        accionCodigo: 'DESCARGAR_PLANTILLA',
+        permisoCodigo: null,
+        tooltip: 'Descargar la plantilla CSV de referencia',
+      },
+      {
+        id: IDS.uiBotonNuevo,
+        codigo: 'NUEVO',
+        etiqueta: 'Nuevo catálogo',
+        icono: 'plus',
+        variante: 'PRIMARY',
+        ambito: 'CABECERA',
+        orden: 2,
+        accionCodigo: 'ABRIR_CATALOGO',
+        permisoCodigo: 'CATALOGO_CREAR',
+        tooltip: 'Crear un catálogo maestro',
+      },
+      {
+        id: IDS.uiBotonOpciones,
+        codigo: 'OPCIONES',
+        etiqueta: 'Opciones',
+        icono: 'sliders-horizontal',
+        variante: 'GOLD',
+        ambito: 'FILA',
+        orden: 1,
+        accionCodigo: 'ABRIR_OPCIONES',
+        permisoCodigo: 'CATALOGO_EDITAR',
+        tooltip: 'Opciones',
+      },
+      {
+        id: IDS.uiBotonEditar,
+        codigo: 'EDITAR',
+        etiqueta: 'Editar',
+        icono: 'square-pen',
+        variante: 'PRIMARY',
+        ambito: 'FILA',
+        orden: 2,
+        accionCodigo: 'EDITAR_CATALOGO',
+        permisoCodigo: 'CATALOGO_EDITAR',
+        tooltip: 'Editar catálogo',
+      },
+      {
+        id: IDS.uiBotonEliminar,
+        codigo: 'ELIMINAR',
+        etiqueta: 'Eliminar',
+        icono: 'trash-2',
+        variante: 'DANGER',
+        ambito: 'FILA',
+        orden: 3,
+        accionCodigo: 'ELIMINAR_CATALOGO',
+        permisoCodigo: 'CATALOGO_ELIMINAR',
+        tooltip: 'Eliminar catálogo',
+      },
+    ],
+    filtros: [
+      {
+        id: IDS.uiFiltroModulo,
+        codigo: 'MODULO',
+        etiqueta: 'Módulo',
+        tipoControl: 'SELECT',
+        campoQuery: 'moduloId',
+        operador: 'EQ',
+        orden: 1,
+        fuenteTipo: 'MODULO',
+        fuenteRef: null,
+        fuenteValorCampo: 'id',
+        fuenteTextoCampo: 'nombre',
+        limpiarSiNoCoincide: true,
         visible: true,
         activo: true,
       },
-      `Botón UI "${boton.codigo}"`,
-    );
-    if (resultado.creado) cambios += 1;
-  }
-
-  const resultadoFiltro = await crearSiNoExiste(
-    filtroRepo,
-    { pantallaId: pantalla.id, codigo: 'BUSCAR' },
-    {
-      id: IDS.uiFiltroBuscar,
-      pantallaId: pantalla.id,
-      codigo: 'BUSCAR',
-      etiqueta: 'Buscar',
-      tipoControl: 'TEXTO',
-      campoQuery: 'busqueda',
-      operador: 'LIKE',
-      orden: 1,
-      placeholder: 'Buscar por código, nombre o descripción',
-      fuenteTipo: 'ENDPOINT',
-      fuenteRef: '/v1/catalogos',
-      limpiarSiNoCoincide: true,
-      visible: true,
-      activo: true,
-    },
-    'Filtro UI "BUSCAR"',
-  );
-  if (resultadoFiltro.creado) cambios += 1;
-
-  const resultadoCuerpo = await crearSiNoExiste(
-    cuerpoRepo,
-    { pantallaId: pantalla.id, codigo: 'PRINCIPAL' },
-    {
+      {
+        id: IDS.uiFiltroFuncionalidad,
+        codigo: 'FUNCIONALIDAD',
+        etiqueta: 'Funcionalidad',
+        tipoControl: 'SELECT',
+        campoQuery: 'funcionalidadId',
+        operador: 'EQ',
+        orden: 2,
+        fuenteTipo: 'FUNCIONALIDAD',
+        fuenteRef: null,
+        fuenteValorCampo: 'id',
+        fuenteTextoCampo: 'nombre',
+        dependeDeCodigo: 'MODULO',
+        limpiarSiNoCoincide: true,
+        visible: true,
+        activo: true,
+      },
+      {
+        id: IDS.uiFiltroBuscar,
+        codigo: 'BUSCAR',
+        etiqueta: 'Buscar',
+        tipoControl: 'TEXTO',
+        campoQuery: 'busqueda',
+        operador: 'LIKE',
+        orden: 3,
+        placeholder: 'Buscar por nombre o código...',
+        fuenteTipo: 'ENDPOINT',
+        fuenteRef: '/v1/catalogos',
+        limpiarSiNoCoincide: true,
+        visible: true,
+        activo: true,
+      },
+    ],
+    cuerpo: {
       id: IDS.uiCuerpoPrincipal,
-      pantallaId: pantalla.id,
       codigo: 'PRINCIPAL',
       titulo: 'Catálogos',
       tipo: 'TABLA',
@@ -1577,86 +2000,1078 @@ async function seedUiPantallaCatalogos(ds: DataSource): Promise<void> {
       campoIdFila: 'id',
       campoTotal: 'metadata.total',
       ordenPorDefecto: 'nombre',
-      permisoId: permiso('CATALOGO_LEER'),
+      permisoCodigo: 'CATALOGO_LEER',
       orden: 1,
       esPredeterminado: true,
       visible: true,
       activo: true,
     },
-    'Cuerpo UI "PRINCIPAL"',
-  );
-  if (resultadoCuerpo.creado) cambios += 1;
-
-  const columnas = [
-    {
-      id: IDS.uiColCodigo,
-      codigo: 'CODIGO',
-      etiqueta: 'Código',
-      origen: 'CAMPO',
-      campoCodigo: 'codigo',
-      tipoDato: 'CODIGO',
-      alineacion: 'IZQ',
-      anchoPx: 160,
-      orden: 1,
-    },
-    {
-      id: IDS.uiColNombre,
-      codigo: 'NOMBRE',
-      etiqueta: 'Nombre',
-      origen: 'CAMPO',
-      campoCodigo: 'nombre',
-      tipoDato: 'TEXTO',
-      alineacion: 'IZQ',
-      orden: 2,
-    },
-    {
-      id: IDS.uiColDescripcion,
-      codigo: 'DESCRIPCION',
-      etiqueta: 'Descripción',
-      origen: 'CAMPO',
-      campoCodigo: 'descripcion',
-      tipoDato: 'TEXTO',
-      alineacion: 'IZQ',
-      orden: 3,
-    },
-    {
-      id: IDS.uiColActivo,
-      codigo: 'ACTIVO',
-      etiqueta: 'Activo',
-      origen: 'CAMPO',
-      campoCodigo: 'activo',
-      tipoDato: 'BOOLEAN_SWITCH',
-      alineacion: 'CENTRO',
-      anchoPx: 110,
-      orden: 4,
-    },
-  ];
-
-  for (const columna of columnas) {
-    const resultado = await crearSiNoExiste(
-      columnaRepo,
-      { cuerpoId: resultadoCuerpo.registro.id, codigo: columna.codigo },
+    columnas: [
       {
-        ...columna,
-        cuerpoId: resultadoCuerpo.registro.id,
+        id: IDS.uiColModulo,
+        codigo: 'MODULO',
+        etiqueta: 'Módulo',
+        origen: 'LOOKUP',
+        campoCodigo: 'funcionalidad.moduloId',
+        lookupRef: 'funcionalidad.modulo.nombre',
+        tipoDato: 'TEXTO',
+        alineacion: 'IZQ',
+        orden: 1,
+      },
+      {
+        id: IDS.uiColFuncionalidad,
+        codigo: 'FUNCIONALIDAD',
+        etiqueta: 'Funcionalidad',
+        origen: 'LOOKUP',
+        campoCodigo: 'funcionalidadId',
+        lookupRef: 'funcionalidad.nombre',
+        tipoDato: 'TEXTO',
+        alineacion: 'IZQ',
+        orden: 2,
+      },
+      {
+        id: IDS.uiColNombre,
+        codigo: 'NOMBRE',
+        etiqueta: 'Nombre',
+        origen: 'CAMPO',
+        campoCodigo: 'nombre',
+        tipoDato: 'TEXTO',
+        alineacion: 'IZQ',
+        orden: 3,
+      },
+      {
+        id: IDS.uiColCatalogoPadre,
+        codigo: 'CATALOGO_PADRE',
+        etiqueta: 'Catálogo padre',
+        origen: 'LOOKUP',
+        campoCodigo: 'catalogoPadreId',
+        lookupRef: 'catalogoPadre.nombre+catalogoPadre.codigo',
+        tipoDato: 'TEXTO',
+        alineacion: 'IZQ',
+        orden: 4,
+      },
+      {
+        id: IDS.uiColCodigo,
+        codigo: 'CODIGO',
+        etiqueta: 'Código',
+        origen: 'CAMPO',
+        campoCodigo: 'codigo',
+        tipoDato: 'CODIGO',
+        alineacion: 'IZQ',
+        anchoPx: 160,
+        orden: 5,
+      },
+      {
+        id: IDS.uiColActivo,
+        codigo: 'ACTIVO',
+        etiqueta: 'Activo',
+        origen: 'CAMPO',
+        campoCodigo: 'activo',
+        tipoDato: 'BOOLEAN_SWITCH',
+        alineacion: 'CENTRO',
+        anchoPx: 110,
+        orden: 6,
+      },
+    ],
+  },
+  // ─── Fase 3: CRUD tabulares ───────────────────────────────────────────────
+  {
+    codigo: 'CONFIG_PUESTOS',
+    menuPathWeb: '/config/puestos',
+    permisosRequeridos: [
+      'PUESTO_LEER',
+      'PUESTO_CREAR',
+      'PUESTO_EDITAR',
+      'PUESTO_ELIMINAR',
+    ],
+    pantalla: uiPantallaBase('Puestos', 'users', 1),
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_PUESTO',
+        'Abre el formulario de creación de puesto',
+        'MODAL_PUESTO',
+        '/v1/auth/puestos',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_PUESTO',
+        'Abre el formulario de edición de puesto',
+        'MODAL_PUESTO',
+        '/v1/auth/puestos/:id',
+        'PUT',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_PUESTO',
+        'Elimina un puesto de trabajo',
+        '/v1/auth/puestos/:id',
+      ),
+    ],
+    botones: [
+      uiBoton('NUEVO', 'Nuevo puesto', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_PUESTO', 'PUESTO_CREAR', 'Crear un puesto'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_PUESTO', 'PUESTO_EDITAR', 'Editar puesto'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_PUESTO', 'PUESTO_ELIMINAR', 'Eliminar puesto'),
+    ],
+    filtros: [uiFiltroBuscar('/v1/auth/puestos', 'Buscar puesto...')],
+    cuerpo: uiCuerpoTabla('/v1/auth/puestos', 'PUESTO_LEER', 'nombre'),
+    columnas: [
+      { codigo: 'NOMBRE', etiqueta: 'Nombre', origen: 'CAMPO', campoCodigo: 'nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
+    ],
+  },
+  {
+    codigo: 'CONFIG_SEDES',
+    menuPathWeb: '/config/sedes',
+    permisosRequeridos: [
+      'SUCURSAL_LEER',
+      'SUCURSAL_CREAR',
+      'SUCURSAL_EDITAR',
+      'SUCURSAL_ELIMINAR',
+    ],
+    pantalla: uiPantallaBase('Sedes', 'store', 2),
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_SUCURSAL',
+        'Abre el formulario de creación de sede',
+        'MODAL_SUCURSAL',
+        '/v1/auth/sucursal',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_SUCURSAL',
+        'Abre el formulario de edición de sede',
+        'MODAL_SUCURSAL',
+        '/v1/auth/sucursal/:id',
+        'PUT',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_SUCURSAL',
+        'Elimina una sede',
+        '/v1/auth/sucursal/:id',
+      ),
+    ],
+    botones: [
+      uiBoton('NUEVO', 'Nueva sede', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_SUCURSAL', 'SUCURSAL_CREAR', 'Crear una sede'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_SUCURSAL', 'SUCURSAL_EDITAR', 'Editar sede'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_SUCURSAL', 'SUCURSAL_ELIMINAR', 'Eliminar sede'),
+    ],
+    filtros: [uiFiltroBuscar('/v1/auth/sucursal', 'Buscar sede...')],
+    cuerpo: uiCuerpoTabla('/v1/auth/sucursal', 'SUCURSAL_LEER', 'nombre'),
+    columnas: [
+      { codigo: 'NOMBRE', etiqueta: 'Nombre', origen: 'CAMPO', campoCodigo: 'nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
+      { codigo: 'MUNICIPIO', etiqueta: 'Municipio', origen: 'CAMPO', campoCodigo: 'municipio', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
+      { codigo: 'DEPARTAMENTO', etiqueta: 'Departamento', origen: 'CAMPO', campoCodigo: 'departamento', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
+      { codigo: 'TELEFONO', etiqueta: 'Teléfono', origen: 'CAMPO', campoCodigo: 'telefono', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 4 },
+      { codigo: 'DIRECCION', etiqueta: 'Dirección', origen: 'CAMPO', campoCodigo: 'direccion', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 5 },
+    ],
+  },
+  {
+    codigo: 'CONFIG_ROLES',
+    menuPathWeb: '/config/roles',
+    permisosRequeridos: [
+      'ROL_LEER',
+      'ROL_CREAR',
+      'ROL_EDITAR',
+      'ROL_ELIMINAR',
+    ],
+    pantalla: uiPantallaBase('Roles', 'user-check', 3),
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_ROL',
+        'Abre el formulario de creación de rol',
+        'MODAL_ROL',
+        '/v1/auth/roles',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_ROL',
+        'Abre el formulario de edición de rol',
+        'MODAL_ROL',
+        '/v1/auth/roles/:id',
+        'PUT',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_ROL',
+        'Elimina un rol del sistema',
+        '/v1/auth/roles/:id',
+      ),
+      uiAccionAlternar(
+        'ALTERNAR_ACTIVO_ROL',
+        'Cambia el estado activo del rol',
+        '/v1/auth/roles/:id',
+        'PUT',
+        '{"campo":"activo","conservar":["nombre","invitado","porDefecto"]}',
+      ),
+    ],
+    botones: [
+      uiBoton('NUEVO', 'Nuevo rol', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_ROL', 'ROL_CREAR', 'Crear un rol'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_ROL', 'ROL_EDITAR', 'Editar rol'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_ROL', 'ROL_ELIMINAR', 'Eliminar rol'),
+    ],
+    filtros: [uiFiltroBuscar('/v1/auth/roles', 'Buscar rol...')],
+    cuerpo: uiCuerpoTabla('/v1/auth/roles', 'ROL_LEER', 'nombre'),
+    columnas: [
+      { codigo: 'NOMBRE', etiqueta: 'Nombre', origen: 'CAMPO', campoCodigo: 'nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
+      { codigo: 'POR_DEFECTO', etiqueta: 'Por defecto', origen: 'CAMPO', campoCodigo: 'porDefecto', tipoDato: 'BADGE', alineacion: 'CENTRO', formateadorCodigo: 'SI_VERDADERO:Por defecto', orden: 2 },
+      { codigo: 'ACTIVO', etiqueta: 'Activo', origen: 'CAMPO', campoCodigo: 'activo', tipoDato: 'BOOLEAN_SWITCH', alineacion: 'CENTRO', anchoPx: 110, formateadorCodigo: 'BLOQUEAR_SI:esAdmin', orden: 3 },
+      { codigo: 'CREADO', etiqueta: 'Creado', origen: 'CAMPO', campoCodigo: 'created_at', tipoDato: 'FECHA', alineacion: 'CENTRO', orden: 4 },
+    ],
+  },
+  {
+    codigo: 'CONFIG_PERMISOS',
+    menuPathWeb: '/config/permisos',
+    permisosRequeridos: [
+      'PERM_LEER',
+      'PERM_CREAR',
+      'PERM_EDITAR',
+      'PERM_ELIMINAR',
+    ],
+    pantalla: uiPantallaBase('Permisos', 'lock', 4),
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_PERMISO',
+        'Abre el formulario de creación de permiso',
+        'MODAL_PERMISO',
+        '/v1/auth/permisos',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_PERMISO',
+        'Abre el formulario de edición de permiso',
+        'MODAL_PERMISO',
+        '/v1/auth/permisos/:id',
+        'PUT',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_PERMISO',
+        'Elimina un permiso del catálogo',
+        '/v1/auth/permisos/:id',
+      ),
+      uiAccionAlternar(
+        'ALTERNAR_ACTIVO_PERMISO',
+        'Cambia el estado activo del permiso',
+        '/v1/auth/permisos/:id',
+        'PUT',
+        '{"campo":"activo","conservar":["codigo","modulo","accion","descripcion","requires_auth"]}',
+      ),
+      uiAccionAlternar(
+        'ALTERNAR_AUTORIZACION_PERMISO',
+        'Cambia si el permiso requiere autorización previa',
+        '/v1/auth/permisos/:id',
+        'PUT',
+        '{"campo":"requires_auth","conservar":["codigo","modulo","accion","descripcion","activo"]}',
+      ),
+    ],
+    botones: [
+      uiBoton('NUEVO', 'Nuevo permiso', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_PERMISO', 'PERM_CREAR', 'Crear un permiso'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_PERMISO', 'PERM_EDITAR', 'Editar permiso'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_PERMISO', 'PERM_ELIMINAR', 'Eliminar permiso'),
+    ],
+    filtros: [uiFiltroBuscar('/v1/auth/permisos', 'Buscar permiso...')],
+    cuerpo: uiCuerpoTabla('/v1/auth/permisos', 'PERM_LEER', 'codigo'),
+    columnas: [
+      { codigo: 'CODIGO', etiqueta: 'Código', origen: 'CAMPO', campoCodigo: 'codigo', tipoDato: 'CODIGO', alineacion: 'IZQ', anchoPx: 180, orden: 1 },
+      { codigo: 'MODULO', etiqueta: 'Módulo', origen: 'CAMPO', campoCodigo: 'modulo', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
+      { codigo: 'ACCION', etiqueta: 'Acción', origen: 'CAMPO', campoCodigo: 'accion', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
+      { codigo: 'DESCRIPCION', etiqueta: 'Descripción', origen: 'CAMPO', campoCodigo: 'descripcion', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 4 },
+      { codigo: 'ACTIVO', etiqueta: 'Activo', origen: 'CAMPO', campoCodigo: 'activo', tipoDato: 'BOOLEAN_SWITCH', alineacion: 'CENTRO', anchoPx: 110, orden: 5 },
+      { codigo: 'AUTORIZACION', etiqueta: 'Autorización', origen: 'CAMPO', campoCodigo: 'requires_auth', tipoDato: 'BOOLEAN_SWITCH', alineacion: 'CENTRO', anchoPx: 120, orden: 6 },
+      { codigo: 'CREADO', etiqueta: 'Creado', origen: 'CAMPO', campoCodigo: 'created_at', tipoDato: 'FECHA', alineacion: 'CENTRO', orden: 7 },
+    ],
+  },
+  {
+    codigo: 'CONFIG_CONFIGURACIONES',
+    menuPathWeb: '/config/general',
+    permisosRequeridos: [
+      'CONFIG_LEER',
+      'CONFIG_CREAR',
+      'CONFIG_EDITAR',
+      'CONFIG_ELIMINAR',
+    ],
+    pantalla: uiPantallaBase('Parámetros Generales', 'settings', 5),
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_CONFIG',
+        'Abre el formulario de creación de parámetro',
+        'MODAL_CONFIG',
+        '/v1/auth/config',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_CONFIG',
+        'Abre el formulario de edición de parámetro',
+        'MODAL_CONFIG',
+        '/v1/auth/config/:id',
+        'PATCH',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_CONFIG',
+        'Elimina un parámetro de configuración',
+        '/v1/auth/config/:id',
+      ),
+      uiAccionAlternar(
+        'ALTERNAR_ACTIVO_CONFIG',
+        'Cambia el estado activo del parámetro',
+        '/v1/auth/config/:id',
+        'PATCH',
+        '{"campo":"activo"}',
+      ),
+    ],
+    botones: [
+      uiBoton('NUEVO', 'Nuevo parámetro', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_CONFIG', 'CONFIG_CREAR', 'Crear un parámetro'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_CONFIG', 'CONFIG_EDITAR', 'Editar parámetro'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_CONFIG', 'CONFIG_ELIMINAR', 'Eliminar parámetro'),
+    ],
+    filtros: [
+      {
+        codigo: 'MODULO',
+        etiqueta: 'Módulo',
+        tipoControl: 'SELECT',
+        campoQuery: 'moduloId',
+        operador: 'EQ',
+        orden: 1,
+        fuenteTipo: 'MODULO',
+        fuenteRef: null,
+        fuenteValorCampo: 'id',
+        fuenteTextoCampo: 'nombre',
+        limpiarSiNoCoincide: true,
         visible: true,
         activo: true,
       },
-      `Columna UI "${columna.codigo}"`,
-    );
-    if (resultado.creado) cambios += 1;
+      {
+        codigo: 'FUNCIONALIDAD',
+        etiqueta: 'Funcionalidad',
+        tipoControl: 'SELECT',
+        campoQuery: 'funcionalidadId',
+        operador: 'EQ',
+        orden: 2,
+        fuenteTipo: 'FUNCIONALIDAD',
+        fuenteRef: null,
+        fuenteValorCampo: 'id',
+        fuenteTextoCampo: 'nombre',
+        dependeDeCodigo: 'MODULO',
+        limpiarSiNoCoincide: true,
+        visible: true,
+        activo: true,
+      },
+      uiFiltroBuscar('/v1/auth/config', 'Buscar por llave o descripción...'),
+    ],
+    cuerpo: uiCuerpoTabla('/v1/auth/config', 'CONFIG_LEER', 'llave'),
+    columnas: [
+      { codigo: 'LLAVE', etiqueta: 'Llave', origen: 'CAMPO', campoCodigo: 'llave', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
+      { codigo: 'MODULO', etiqueta: 'Módulo', origen: 'LOOKUP', campoCodigo: 'funcionalidad.moduloId', lookupRef: 'funcionalidad.modulo.nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
+      { codigo: 'FUNCIONALIDAD', etiqueta: 'Funcionalidad', origen: 'LOOKUP', campoCodigo: 'funcionalidadId', lookupRef: 'funcionalidad.nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
+      { codigo: 'TIPO', etiqueta: 'Tipo', origen: 'CAMPO', campoCodigo: 'tipo', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 4 },
+      { codigo: 'VALOR', etiqueta: 'Valor', origen: 'LOOKUP', campoCodigo: 'valor', lookupRef: 'ROLES.nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', anchoPx: 280, orden: 5 },
+      { codigo: 'ACTIVO', etiqueta: 'Activo', origen: 'CAMPO', campoCodigo: 'activo', tipoDato: 'BOOLEAN_SWITCH', alineacion: 'CENTRO', anchoPx: 110, orden: 6 },
+    ],
+  },
+  {
+    codigo: 'CONFIG_USUARIOS',
+    menuPathWeb: '/config/usuarios',
+    permisosRequeridos: [
+      'USR_LEER',
+      'USR_CREAR',
+      'USR_EDITAR',
+      'USR_ELIMINAR',
+      'USR_RESET_CLAVE',
+    ],
+    pantalla: uiPantallaBase('Usuarios', 'circle-user-round', 6),
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_USUARIO',
+        'Abre el formulario de creación de usuario',
+        'MODAL_USUARIO',
+        '/v1/auth/usuarios',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_USUARIO',
+        'Abre el formulario de edición de usuario',
+        'MODAL_USUARIO',
+        '/v1/auth/usuarios/:id',
+        'PUT',
+      ),
+      uiAccionAbrirModal(
+        'RESET_CLAVE',
+        'Abre el formulario para restablecer la contraseña',
+        'MODAL_RESET_CLAVE',
+        '/v1/auth/usuarios/reset-clave',
+        'POST',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_USUARIO',
+        'Elimina un usuario del sistema',
+        '/v1/auth/usuarios/:id',
+      ),
+      uiAccionAlternar(
+        'ALTERNAR_ACTIVO_USUARIO',
+        'Cambia el estado activo del usuario',
+        '/v1/auth/usuarios/:id',
+        'PUT',
+        '{"campo":"activo","conservar":["nombre1","nombre2","nombre3","apellido1","apellido2","apellido3","userName","correo","rolId","puestoId","sucursalId","autoriza"]}',
+      ),
+    ],
+    botones: [
+      uiBoton('NUEVO', 'Nuevo usuario', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_USUARIO', 'USR_CREAR', 'Crear un usuario'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_USUARIO', 'USR_EDITAR', 'Editar usuario'),
+      uiBoton('RESET_CLAVE', 'Restablecer contraseña', 'key-round', 'GOLD', 'FILA', 2, 'RESET_CLAVE', 'USR_RESET_CLAVE', 'Restablecer contraseña'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 3, 'ELIMINAR_USUARIO', 'USR_ELIMINAR', 'Eliminar usuario'),
+    ],
+    filtros: [uiFiltroBuscar('/v1/auth/usuarios', 'Buscar usuario...')],
+    cuerpo: uiCuerpoTabla('/v1/auth/usuarios', 'USR_LEER', 'userName'),
+    columnas: [
+      { codigo: 'USUARIO', etiqueta: 'Usuario', origen: 'CAMPO', campoCodigo: 'userName', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
+      { codigo: 'NOMBRE', etiqueta: 'Nombre', origen: 'CAMPO', campoCodigo: 'nombreCompleto', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
+      { codigo: 'ROL', etiqueta: 'Rol', origen: 'LOOKUP', campoCodigo: 'rolId', lookupRef: 'rol.nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
+      { codigo: 'PUESTO', etiqueta: 'Puesto', origen: 'LOOKUP', campoCodigo: 'puestoId', lookupRef: 'puesto.nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 4 },
+      { codigo: 'ACTIVO', etiqueta: 'Activo', origen: 'CAMPO', campoCodigo: 'activo', tipoDato: 'BOOLEAN_SWITCH', alineacion: 'CENTRO', anchoPx: 110, formateadorCodigo: 'BLOQUEAR_SI:rol.esAdmin', orden: 5 },
+    ],
+  },
+  {
+    codigo: 'CONFIG_MENUS',
+    menuPathWeb: '/config/menus',
+    permisosRequeridos: [
+      'MENU_LEER',
+      'MENU_CREAR',
+      'MENU_EDITAR',
+      'MENU_ELIMINAR',
+    ],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'MENUS_TABS',
+      tituloOverride: 'Menús',
+      iconoOverride: 'menu',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 7,
+      visible: true,
+      activo: true,
+    },
+    acciones: [
+      uiAccionAbrirModal(
+        'ABRIR_MENU',
+        'Abre el formulario de creación de menú',
+        'MODAL_MENU',
+        '/v1/auth/menus',
+        'POST',
+      ),
+      uiAccionAbrirModal(
+        'EDITAR_MENU',
+        'Abre el formulario de edición de menú',
+        'MODAL_MENU',
+        '/v1/auth/menus/:id',
+        'PUT',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_MENU',
+        'Elimina una entrada de menú',
+        '/v1/auth/menus/:id',
+      ),
+      uiAccionAlternar(
+        'ALTERNAR_ACTIVO_MENU',
+        'Cambia el estado activo del menú',
+        '/v1/auth/menus/:id',
+        'PUT',
+        '{"campo":"activo","conservar":["label","descripcion","color","icono","pathApp","pathWeb","principal","parentMenuId","orden"]}',
+      ),
+    ],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'MENUS_TABS',
+      paginado: false,
+      permisoCodigo: 'MENU_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_BITACORA',
+    menuPathWeb: '/config/bitacora',
+    permisosRequeridos: ['BIT_LEER', 'BIT_ELIMINAR'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'BITACORA_JSON',
+      tituloOverride: 'Bitácora de Autorización',
+      iconoOverride: 'clipboard-list',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 8,
+      visible: true,
+      activo: true,
+    },
+    acciones: [
+      uiAccionEliminar(
+        'ELIMINAR_BITACORA',
+        'Elimina un registro de la bitácora',
+        '/v1/auth/bitacora/:id',
+      ),
+    ],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'BITACORA_JSON',
+      paginado: false,
+      permisoCodigo: 'BIT_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_CARRUSEL',
+    menuPathWeb: '/config/carousel',
+    permisosRequeridos: [
+      'CAROUSEL_LEER',
+      'CAROUSEL_CREAR',
+      'CAROUSEL_EDITAR',
+      'CAROUSEL_ELIMINAR',
+    ],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'CARRUSEL_LISTA',
+      tituloOverride: 'Carrusel',
+      iconoOverride: 'images',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 9,
+      visible: true,
+      activo: true,
+    },
+    acciones: [
+      {
+        codigo: 'ABRIR_PREVIA_CARRUSEL',
+        descripcion: 'Abre la vista previa del carrusel',
+        tipo: 'ABRIR_MODAL',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: 'CARRUSEL_PREVIEW',
+        endpoint: null,
+        metodoHttp: null,
+        requiereConfirmacion: false,
+      },
+      {
+        codigo: 'NUEVO_CARRUSEL',
+        descripcion: 'Navega al formulario de nuevo elemento',
+        tipo: 'NAVEGAR',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: null,
+        endpoint: '/dashboard/config/carousel/nuevo',
+        metodoHttp: null,
+        requiereConfirmacion: false,
+      },
+      {
+        codigo: 'EDITAR_CARRUSEL',
+        descripcion: 'Navega al formulario de edición del elemento',
+        tipo: 'NAVEGAR',
+        ejecucion: 'CLIENTE',
+        manejadorCodigo: null,
+        endpoint: '/dashboard/config/carousel/editar/{{fila.carouselId}}',
+        metodoHttp: null,
+        requiereConfirmacion: false,
+      },
+      uiAccionAlternar(
+        'ALTERNAR_ACTIVO_CARRUSEL',
+        'Cambia el estado activo del elemento',
+        '/v1/config/carrusel/:id',
+        'PUT',
+        '{"campo":"activo"}',
+      ),
+      uiAccionEliminar(
+        'ELIMINAR_CARRUSEL',
+        'Elimina un elemento del carrusel',
+        '/v1/config/carrusel/:id',
+      ),
+    ],
+    botones: [
+      uiBoton(
+        'PREVIA',
+        'Vista previa',
+        'eye',
+        'SECONDARY',
+        'CABECERA',
+        1,
+        'ABRIR_PREVIA_CARRUSEL',
+        'CAROUSEL_LEER',
+        'Abrir vista previa del carrusel',
+      ),
+      uiBoton(
+        'NUEVO',
+        'Nuevo elemento',
+        'plus',
+        'PRIMARY',
+        'CABECERA',
+        2,
+        'NUEVO_CARRUSEL',
+        'CAROUSEL_CREAR',
+        'Crear un elemento del carrusel',
+      ),
+    ],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'CARRUSEL_LISTA',
+      paginado: false,
+      permisoCodigo: 'CAROUSEL_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_PERMISOS_ROL',
+    menuPathWeb: '/config/permisos-rol',
+    permisosRequeridos: ['PERM_ROL_LEER', 'PERM_ROL_CREAR', 'PERM_ROL_ELIMINAR'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'MATRIZ_PERMISOS_ROL',
+      tituloOverride: 'Permisos por rol',
+      iconoOverride: 'lock',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 10,
+      visible: true,
+      activo: true,
+    },
+    acciones: [],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'MATRIZ_PERMISOS_ROL',
+      paginado: false,
+      permisoCodigo: 'PERM_ROL_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_PERMISOS_USUARIO',
+    menuPathWeb: '/config/permisos-usuario',
+    permisosRequeridos: ['PERM_USR_LEER', 'PERM_USR_CREAR', 'PERM_USR_EDITAR', 'PERM_USR_ELIMINAR'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'MATRIZ_PERMISOS_USUARIO',
+      tituloOverride: 'Permisos por usuario',
+      iconoOverride: 'user-check',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 11,
+      visible: true,
+      activo: true,
+    },
+    acciones: [],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'MATRIZ_PERMISOS_USUARIO',
+      paginado: false,
+      permisoCodigo: 'PERM_USR_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_MODULOS_FUNCIONALIDADES',
+    menuPathWeb: '/config/modulos-funcionalidades',
+    permisosRequeridos: ['MODULO_LEER', 'MODULO_CREAR', 'MODULO_EDITAR', 'MODULO_ELIMINAR', 'FUNCIONALIDAD_LEER', 'FUNCIONALIDAD_CREAR', 'FUNCIONALIDAD_EDITAR', 'FUNCIONALIDAD_ELIMINAR', 'FUNCIONALIDAD_ORDENAR'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'MODULOS_DOS_PANELES',
+      tituloOverride: 'Módulos y Funcionalidades',
+      iconoOverride: 'list',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 12,
+      visible: true,
+      activo: true,
+    },
+    acciones: [],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'MODULOS_DOS_PANELES',
+      paginado: false,
+      permisoCodigo: 'MODULO_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_ESTRUCTURA_ORGANIZACIONAL',
+    menuPathWeb: '/config/estructura-organizacional',
+    permisosRequeridos: ['ESTRUCTURA_LEER', 'ESTRUCTURA_CREAR', 'ESTRUCTURA_EDITAR', 'ESTRUCTURA_ELIMINAR'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'ORGANIGRAMA',
+      tituloOverride: 'Estructura Organizacional',
+      iconoOverride: 'network',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 13,
+      visible: true,
+      activo: true,
+    },
+    acciones: [],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'ORGANIGRAMA',
+      paginado: false,
+      permisoCodigo: 'ESTRUCTURA_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_ACCESOS',
+    menuPathWeb: '/config/accesos',
+    permisosRequeridos: ['ACCESO_LEER', 'ACCESO_CREAR', 'ACCESO_EDITAR', 'ACCESO_ELIMINAR', 'ACCESO_ORDENAR'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'ASIGNACION_ACCESOS',
+      tituloOverride: 'Accesos',
+      iconoOverride: 'key-round',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 14,
+      visible: true,
+      activo: true,
+    },
+    acciones: [],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'ASIGNACION_ACCESOS',
+      paginado: false,
+      permisoCodigo: 'ACCESO_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+  {
+    codigo: 'CONFIG_GENERAL',
+    menuPathWeb: '/config/configuracion-general',
+    permisosRequeridos: ['CONFIG_GENERAL_LEER', 'CONFIG_GENERAL_EDITAR', 'BITACORA_CONFIG_LEER'],
+    pantalla: {
+      tipo: 'ESPECIAL',
+      layout: 'PERSONALIZADO',
+      componenteCodigo: 'CONFIG_GENERAL_FORM',
+      tituloOverride: 'Configuración General',
+      iconoOverride: 'settings',
+      mostrarBreadcrumb: true,
+      mostrarEncabezado: true,
+      mostrarFiltros: false,
+      orden: 15,
+      visible: true,
+      activo: true,
+    },
+    acciones: [],
+    botones: [],
+    cuerpo: {
+      codigo: 'PRINCIPAL',
+      tipo: 'COMPONENTE',
+      componenteCodigo: 'CONFIG_GENERAL_FORM',
+      paginado: false,
+      permisoCodigo: 'CONFIG_GENERAL_LEER',
+      orden: 1,
+      esPredeterminado: true,
+      visible: true,
+      activo: true,
+    },
+    columnas: [],
+  },
+];
+
+/**
+ * Normaliza registros legados del piloto CONFIG_CATALOGOS antes de crear los
+ * faltantes: renombra el filtro 'MODULOS' a 'MODULO' (conserva su UUID)
+ * para que la reconciliación lo actualice en lugar de dejar un filtro duplicado
+ * o con 'campoQuery' inválido.
+ */
+async function normalizarUiPantallasLegadas(ds: DataSource): Promise<number> {
+  let cambios = 0;
+  const pantalla = await ds
+    .getRepository(UiPantalla)
+    .findOne({ where: { codigo: 'CONFIG_CATALOGOS' } });
+  if (!pantalla) return cambios;
+
+  const filtroRepo = ds.getRepository(UiFiltro);
+  const legado = await filtroRepo.findOne({
+    where: { pantallaId: pantalla.id, codigo: 'MODULOS' },
+  });
+  if (!legado) return cambios;
+
+  const existente = await filtroRepo.findOne({
+    where: { pantallaId: pantalla.id, codigo: 'MODULO' },
+  });
+  if (!existente) {
+    await filtroRepo.update({ id: legado.id }, { codigo: 'MODULO' });
+    console.log('  ♻️  Filtro UI "MODULOS" renombrado a "MODULO".');
+    cambios += 1;
   }
 
-  if (cambios > 0) {
-    await ds.query(`
-      UPDATE [ui].[UiVersionConfig]
-        SET [version] = [version] + 1, [updated_at] = getdate()
-        WHERE [id] = 1;
-    `);
+  return cambios;
+}
+
+/**
+ * Reconcilia una pantalla ya sembrada con su definición actual (solo para
+ * definiciones marcadas 'reconciliar: true'). Actualiza por clave natural los
+ * campos que difieran y oculta columnas del piloto que ya no se declaran. No
+ * borra registros ni toca pantallas ajenas.
+ */
+async function reconciliarUiPantalla(
+  ds: DataSource,
+  definicion: UiPantallaSeedDefinicion,
+): Promise<number> {
+  const menu = await ds
+    .getRepository(Menu)
+    .findOne({ where: { pathWeb: definicion.menuPathWeb } });
+  if (!menu) return 0;
+
+  const permisos = new Map(
+    (await ds.getRepository(Permiso).find()).map((p) => [p.codigo, p.id]),
+  );
+  if (definicion.permisosRequeridos.some((codigo) => !permisos.has(codigo))) {
+    return 0;
+  }
+
+  const permiso = (codigo: string | null): string | null =>
+    codigo ? (permisos.get(codigo) ?? null) : null;
+
+  const pantallaRepo = ds.getRepository(UiPantalla);
+  const pantalla = await pantallaRepo.findOne({
+    where: { codigo: definicion.codigo },
+  });
+  if (!pantalla) return 0;
+
+  const accionRepo = ds.getRepository(UiAccion);
+  const botonRepo = ds.getRepository(UiBoton);
+  const filtroRepo = ds.getRepository(UiFiltro);
+  const cuerpoRepo = ds.getRepository(UiCuerpo);
+  const columnaRepo = ds.getRepository(UiTablaColumna);
+
+  let cambios = 0;
+
+  const actualizar = async (
+    repo: any,
+    registro: any,
+    datos: Record<string, any>,
+    etiqueta: string,
+  ): Promise<any> => {
+    const cambiosCampo: Record<string, any> = {};
+    for (const [campo, valor] of Object.entries(datos)) {
+      if (
+        ['id', 'created_at', 'updated_at', 'deleted_at'].includes(campo) ||
+        valor === undefined
+      ) {
+        continue;
+      }
+      if (registro[campo] !== valor) cambiosCampo[campo] = valor;
+    }
+    if (Object.keys(cambiosCampo).length === 0) return registro;
+
+    await repo.update({ id: registro.id }, cambiosCampo);
     console.log(
-      `  🔄 Versión UI incrementada por ${cambios} registro(s) del piloto.`,
+      `  ♻️  ${etiqueta} actualizado (${Object.keys(cambiosCampo).join(', ')}).`,
+    );
+    cambios += 1;
+    return { ...registro, ...cambiosCampo };
+  };
+
+  await actualizar(
+    pantallaRepo,
+    pantalla,
+    {
+      ...definicion.pantalla,
+      codigo: definicion.codigo,
+      menuId: menu.id,
+    },
+    `Pantalla UI "${definicion.codigo}"`,
+  );
+
+  const acciones = new Map<string, any>();
+  for (const accion of definicion.acciones) {
+    const { codigo, ...datos } = accion;
+    const registro = await accionRepo.findOne({ where: { codigo } });
+    if (!registro) continue;
+    const actualizado = await actualizar(
+      accionRepo,
+      registro,
+      { ...datos, codigo, activo: datos.activo ?? true },
+      `Acción UI "${codigo}"`,
+    );
+    acciones.set(codigo, actualizado);
+  }
+
+  for (const boton of definicion.botones) {
+    const { accionCodigo, permisoCodigo, ...datos } = boton;
+    const registro = await botonRepo.findOne({
+      where: { pantallaId: pantalla.id, codigo: boton.codigo },
+    });
+    if (!registro) continue;
+    await actualizar(
+      botonRepo,
+      registro,
+      {
+        ...datos,
+        accionId: acciones.get(accionCodigo)?.id ?? registro.accionId,
+        permisoId: permiso(permisoCodigo),
+        soloEscritorio: datos.soloEscritorio ?? false,
+        visible: datos.visible ?? true,
+        activo: datos.activo ?? true,
+      },
+      `Botón UI "${boton.codigo}"`,
     );
   }
+
+  const filtros = new Map<string, any>();
+  for (const filtro of definicion.filtros ?? []) {
+    const { codigo, dependeDeCodigo, ...datos } = filtro;
+    const registro = await filtroRepo.findOne({
+      where: { pantallaId: pantalla.id, codigo },
+    });
+    if (!registro) continue;
+    const actualizado = await actualizar(
+      filtroRepo,
+      registro,
+      {
+        ...datos,
+        dependerDeFiltroId: dependeDeCodigo
+          ? (filtros.get(dependeDeCodigo)?.id ?? registro.dependerDeFiltroId)
+          : (datos.dependerDeFiltroId ?? null),
+        visible: datos.visible ?? true,
+        activo: datos.activo ?? true,
+      },
+      `Filtro UI "${codigo}"`,
+    );
+    filtros.set(codigo, actualizado);
+  }
+
+  const { permisoCodigo: permisoCuerpo, ...datosCuerpo } = definicion.cuerpo;
+  const cuerpo = await cuerpoRepo.findOne({
+    where: { pantallaId: pantalla.id, codigo: definicion.cuerpo.codigo },
+  });
+  if (!cuerpo) return cambios;
+
+  await actualizar(
+    cuerpoRepo,
+    cuerpo,
+    {
+      ...datosCuerpo,
+      pantallaId: pantalla.id,
+      permisoId: permiso(permisoCuerpo),
+      visible: datosCuerpo.visible ?? true,
+      activo: datosCuerpo.activo ?? true,
+    },
+    `Cuerpo UI "${definicion.cuerpo.codigo}"`,
+  );
+
+  const codigosColumnas = new Set(definicion.columnas.map((c) => c.codigo));
+  const columnas = await columnaRepo.find({
+    where: { cuerpoId: cuerpo.id },
+  });
+  for (const columna of columnas) {
+    if (codigosColumnas.has(columna.codigo)) continue;
+    if (columna.activo || columna.visible) {
+      await actualizar(
+        columnaRepo,
+        columna,
+        { activo: false, visible: false },
+        `Columna UI "${columna.codigo}" (retirada del piloto)`,
+      );
+    }
+  }
+
+  for (const columna of definicion.columnas) {
+    const { codigo, ...datos } = columna;
+    const registro = await columnaRepo.findOne({
+      where: { cuerpoId: cuerpo.id, codigo },
+    });
+    if (!registro) continue;
+    await actualizar(
+      columnaRepo,
+      registro,
+      {
+        ...datos,
+        visible: datos.visible ?? true,
+        activo: datos.activo ?? true,
+      },
+      `Columna UI "${codigo}"`,
+    );
+  }
+
+  return cambios;
+}
+
+async function seedUiPantallas(ds: DataSource): Promise<number> {
+  let cambios = 0;
+
+  cambios += await normalizarUiPantallasLegadas(ds);
+
+  for (const definicion of UI_PANTALLAS_SEED) {
+    cambios += await seedUiPantalla(ds, definicion);
+    if (definicion.reconciliar) {
+      cambios += await reconciliarUiPantalla(ds, definicion);
+    }
+  }
+
+  return cambios;
+}
+
+async function bumpUiVersion(ds: DataSource, cambios: number): Promise<void> {
+  if (cambios <= 0) return;
+
+  await ds.query(`
+    UPDATE [ui].[UiVersionConfig]
+      SET [version] = [version] + 1, [updated_at] = getdate()
+      WHERE [id] = 1;
+  `);
+  console.log(
+    `  🔄 Versión UI incrementada por ${cambios} registro(s) nuevo(s).`,
+  );
 }
 
 // ─── Main ────────────────────────────────────────────────────────────────────
@@ -1715,8 +3130,9 @@ async function main(): Promise<void> {
     console.log('\n── UI (versión e íconos permitidos) ──');
     await seedUiBase(ds);
 
-    console.log('\n── UI (pantalla piloto CONFIG_CATALOGOS) ──');
-    await seedUiPantallaCatalogos(ds);
+    console.log('\n── UI (pantallas configuradas) ──');
+    const cambiosUi = await seedUiPantallas(ds);
+    await bumpUiVersion(ds, cambiosUi);
 
     console.log('\n── Config (parámetros) ──');
     await seedConfig(ds);

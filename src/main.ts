@@ -51,6 +51,9 @@ async function bootstrap() {
     ],
     credentials: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    // Sin esto el navegador no puede leer el ETag de /ui y el cliente nunca
+    // envía If-None-Match (la caché 304 queda inutilizable).
+    exposedHeaders: ['ETag'],
   });
 
   app.useGlobalFilters(new HttpCustomExceptionFilter());
