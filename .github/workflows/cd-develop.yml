@@ -22,10 +22,18 @@ jobs:
     name: "Validaciones de Seguridad"
     uses: ./.github/workflows/security-scan.yml
 
-  # 2. Si el escaneo es exitoso, proceder con el despliegue del API
+  # 2. Compilar el API para validar que no hay errores antes de desplegar
+  compilar-backend:
+    name: "Compilar API Backend"
+    uses: ./.github/workflows/build-api.yml
+    with:
+      runner-tag: "hvc"
+      environment-name: "development"
+
+  # 3. Si el escaneo y la compilación son exitosos, proceder con el despliegue del API
   desplegar-backend:
     name: "Despliegue de Backend (Develop)"
-    needs: ejecutar-seguridad
+    needs: [ejecutar-seguridad, compilar-backend]
     uses: ./.github/workflows/deploy-api.yml
     with:
       # Solo el runner "localhost" tiene la etiqueta "hvc" (desarrollotrans también
