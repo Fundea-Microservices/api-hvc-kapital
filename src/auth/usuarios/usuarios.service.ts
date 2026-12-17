@@ -74,12 +74,21 @@ export class UsuariosService extends BaseService {
   }
 
   private limpiarIdsOpcionales(dto: CreateUsuarioDto): void {
-    if (!dto.puestoId || dto.puestoId.trim() === '') {
-      delete dto.puestoId;
-    }
+    const idsOpcionales: Array<keyof CreateUsuarioDto> = [
+      'puestoId',
+      'sucursalId',
+      'sexoId',
+      'areaId',
+      'paisId',
+      'departamentoId',
+      'municipioId',
+    ];
 
-    if (!dto.sucursalId || dto.sucursalId.trim() === '') {
-      delete dto.sucursalId;
+    for (const campo of idsOpcionales) {
+      const valor = dto[campo] as string | undefined;
+      if (!valor || valor.trim() === '') {
+        delete dto[campo];
+      }
     }
   }
 
@@ -455,13 +464,24 @@ export class UsuariosService extends BaseService {
       user.correo = updateUsuarioDto.correo;
       user.userName = updateUsuarioDto.userName;
       user.rolId = updateUsuarioDto.rolId;
-      user.puestoId = updateUsuarioDto.puestoId;
-      user.sucursalId = updateUsuarioDto.sucursalId || undefined;
+      user.puestoId = updateUsuarioDto.puestoId?.trim() || null;
+      user.sucursalId = updateUsuarioDto.sucursalId?.trim() || null;
       user.lastPasswordUpdate = new Date();
       user.fotoUrl = updateUsuarioDto.fotoUrl || '';
       user.huella = updateUsuarioDto.huella;
       user.telefono = updateUsuarioDto.telefono;
       user.metodoAutenticacion = updateUsuarioDto.metodoAutenticacion;
+      user.sexoId = updateUsuarioDto.sexoId?.trim() || null;
+      user.identificacionTributaria =
+        updateUsuarioDto.identificacionTributaria || null;
+      user.fechaNacimiento = updateUsuarioDto.fechaNacimiento || null;
+      user.direccion = updateUsuarioDto.direccion || null;
+      user.codigoEmpleado = updateUsuarioDto.codigoEmpleado || null;
+      user.areaId = updateUsuarioDto.areaId?.trim() || null;
+      user.fechaIngreso = updateUsuarioDto.fechaIngreso || null;
+      user.paisId = updateUsuarioDto.paisId?.trim() || null;
+      user.departamentoId = updateUsuarioDto.departamentoId?.trim() || null;
+      user.municipioId = updateUsuarioDto.municipioId?.trim() || null;
       user.activo = updateUsuarioDto.activo || false;
       // Persistir el permiso de autorización. Antes este campo se ignoraba y el
       // guardado respondía "Usuario actualizado" sin aplicar el cambio.

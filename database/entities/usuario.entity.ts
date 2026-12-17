@@ -10,7 +10,7 @@ import {
   JoinColumn
 } from 'typeorm';
 import { Rol } from './rol.entity';
-import { Puesto } from './puesto.entity';
+import { PuestoOrganizacional } from './configuracion/puesto-organizacional.entity';
 import { Sucursal } from './sucursal.entity';
 import { PermisoUsuario } from './permisos/permiso-usuario.entity';
 
@@ -45,6 +45,36 @@ export class Usuario {
 
   @Column({ type: 'varchar', length: 10, nullable: true })
   tipoDocumento?: string;
+
+  @Column({ type: 'uuid', nullable: true })
+  sexoId?: string | null;
+
+  @Column({ type: 'nvarchar', length: 30, nullable: true })
+  identificacionTributaria?: string | null;
+
+  @Column({ type: 'date', nullable: true })
+  fechaNacimiento?: string | null;
+
+  @Column({ type: 'nvarchar', length: 255, nullable: true })
+  direccion?: string | null;
+
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  codigoEmpleado?: string | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  areaId?: string | null;
+
+  @Column({ type: 'date', nullable: true })
+  fechaIngreso?: string | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  paisId?: string | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  departamentoId?: string | null;
+
+  @Column({ type: 'uuid', nullable: true })
+  municipioId?: string | null;
 
   @Column({ type: 'varchar', length: 50, unique: true })
   userName!: string;
@@ -106,14 +136,17 @@ export class Usuario {
   rol?: Rol;
 
   @Column({ type: 'uuid', nullable: true })
-  puestoId?: string;
+  puestoId?: string | null;
 
-  @ManyToOne(() => Puesto, puesto => puesto.usuarios, { onDelete: 'RESTRICT' })
-  @JoinColumn({ name: 'puestoId' }) // Relación usando la columna orderId
-  puesto?: Puesto;
+  @ManyToOne(() => PuestoOrganizacional, { onDelete: 'NO ACTION', nullable: true })
+  @JoinColumn({
+    name: 'puestoId',
+    foreignKeyConstraintName: 'FK_Usuario_PuestoOrganizacional',
+  })
+  puesto?: PuestoOrganizacional | null;
 
   @Column({ type: 'uuid', nullable: true })
-  sucursalId?: string;
+  sucursalId?: string | null;
 
   @ManyToOne(() => Sucursal, { onDelete: 'RESTRICT', nullable: true })
   @JoinColumn({ name: 'sucursalId' })

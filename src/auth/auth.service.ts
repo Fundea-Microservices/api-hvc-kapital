@@ -75,26 +75,30 @@ export class AuthService extends BaseService {
         .addSelect('usuario.clave') 
         .getOne();
 
+      const credencialesInvalidas =
+        'Usuario o contraseña incorrectos. Verifique ambos campos.';
+
       if (!user) {
-        return this.customThrowError('', 'AUT-01-01', 'Usuario no encontrado');
+        return this.customThrowError('', 'AUT-01-01', credencialesInvalidas);
+      }
+
+      // Se valida la contraseña antes del rol para no revelar si el usuario
+      // existe cuando la contraseña es incorrecta.
+      const isPasswordValid = bcrypt.compareSync(
+        loginUserDto.password,
+        user.clave,
+      );
+
+      if (!isPasswordValid) {
+        return this.customThrowError('', 'AUT-01-01', credencialesInvalidas);
       }
 
       if (!user.rol || !user.rol?.activo) {
         return this.customThrowError(
           '',
           'AUT-01-02',
-          'Rol de usuario inactivo o no existente',
+          'El rol del usuario se encuentra inactivo o no existe. Contacte al administrador.',
         );
-      }
-
-      //Comparamos la contraseña      
-      const isPasswordValid = bcrypt.compareSync(
-        loginUserDto.password,
-        user.clave,
-      );           
-
-      if (!isPasswordValid) {
-        return this.customThrowError('', 'AUT-01-03', 'Contraseña incorrecta');
       }
 
       //Quitamos la contraseña del objeto de usuario

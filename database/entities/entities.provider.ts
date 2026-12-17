@@ -2,7 +2,7 @@ import { DataSource } from 'typeorm';
 import {
   Usuario, Rol, Keys, Menu, Acceso, Config,
   Modulo, Funcionalidad,
-  Puesto, Sucursal, Permiso, PermisoRol,
+  Sucursal, Permiso, PermisoRol,
   PermisoUsuario, BitacoraAutorizacion, Carousel, TipoUsuario,
   Dispositivo, SesionApp,
   Catalogo, CatalogoOpciones,
@@ -21,7 +21,6 @@ const entities = [
   { token: 'CONFIG_REPOSITORY', entity: Config },
   { token: 'MODULO_REPOSITORY', entity: Modulo },
   { token: 'FUNCIONALIDAD_REPOSITORY', entity: Funcionalidad },
-  { token: 'PUESTO_REPOSITORY', entity: Puesto },
   { token: 'SUCURSAL_REPOSITORY', entity: Sucursal },
   { token: 'PERMISO_REPOSITORY', entity: Permiso },
   { token: 'PERMISO_ROL_REPOSITORY', entity: PermisoRol },
