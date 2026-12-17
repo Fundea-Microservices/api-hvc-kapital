@@ -11,7 +11,7 @@ import {
 } from 'typeorm';
 import { Rol } from './rol.entity';
 import { PuestoOrganizacional } from './configuracion/puesto-organizacional.entity';
-import { Sucursal } from './sucursal.entity';
+import { Sede } from './sede.entity';
 import { PermisoUsuario } from './permisos/permiso-usuario.entity';
 
 @Entity({ schema: 'auth', name: 'usuario' })
@@ -146,11 +146,11 @@ export class Usuario {
   puesto?: PuestoOrganizacional | null;
 
   @Column({ type: 'uuid', nullable: true })
-  sucursalId?: string | null;
+  sedeId?: string | null;
 
-  @ManyToOne(() => Sucursal, { onDelete: 'RESTRICT', nullable: true })
-  @JoinColumn({ name: 'sucursalId' })
-  sucursal?: Sucursal;
+  @ManyToOne(() => Sede, { onDelete: 'RESTRICT', nullable: true })
+  @JoinColumn({ name: 'sedeId' })
+  sede?: Sede;
 
   @OneToMany(() => PermisoUsuario, permisoUsuario => permisoUsuario.usuario)
   permisosUsuario!: PermisoUsuario[];
