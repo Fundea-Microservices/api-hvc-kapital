@@ -30,6 +30,10 @@ export class UiBoton {
   @Column({ type: 'uuid' })
   pantallaId!: string;
 
+  /** Cuerpo/pestaña al que pertenece el botón. NULL = global de la pantalla. */
+  @Column({ type: 'uuid', nullable: true })
+  cuerpoId?: string | null;
+
   @Column({ type: 'varchar', length: 80 })
   codigo!: string;
 
