@@ -19,7 +19,7 @@ import { hashAuthCode } from 'src/common/crypto/hash-auth-code';
 
 // ─── Entities ────────────────────────────────────────────────────────────────
 import {
-  Rol, Menu, Acceso, Sucursal, Puesto, Usuario,
+  Rol, Menu, Acceso, Sucursal, Usuario,
   Permiso, PermisoRol, PermisoUsuario, Config, Keys, TipoUsuario,
   Modulo, Funcionalidad,   Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion,
@@ -50,10 +50,6 @@ const IDS = {
   sucursalGeneral: 'B1D2C3E4-5F6A-4B7C-8D9E-0A1B2C3D4E5F',
   sucursalCentral: 'F6C3D363-54A2-4396-8BB3-86CB377236E9',
 
-  // Puestos
-  puestoAdmin: 'C2E3D4F5-6A7B-4C8D-9E0F-1A2B3C4D5E6F',
-  puestoAdminGeneral: '1BC05894-A92B-41C5-97A2-9DFABCF7D852',
-
   // Usuarios
   userAdmin: 'C8B570F3-91BC-4C39-BF6F-7A5EE4AF02C8',
   userAdmin1: '4A7E5179-48BF-4A45-8A5F-27E276AF1756',
@@ -65,7 +61,6 @@ const IDS = {
   menuMenus: 'F42F0E87-0C7C-4C12-8B4A-0197FE19BC9F',
   menuAccesos: '5F3C574F-6ED8-4512-BB78-E18409F1E160',
   menuConfiguraciones: 'E17C1D08-FF07-4C96-B4F4-9295D4C9893C',
-  menuPuestos: '3F9D5B1B-0C57-4F60-982D-1C1A6B998C37',
   menuSucursales: 'F47AC10B-58CC-4372-A567-0E02B2C3D479',
   menuPermisos: '31DF4276-B38D-4AC8-9270-2466E509B3D9',
   menuPermisosRol: 'B584C48D-C624-403A-9743-DB10D38B86F7',
@@ -95,10 +90,6 @@ const IDS = {
   permisoAccesoEditar: 'C7B90EFB-0B0A-40A9-A0DB-6D31DF6DCAE5',
   permisoAccesoEliminar: 'A945BF86-1FB5-4804-968C-0996FB7FB1EC',
   permisoAccesoOrdenar: 'FCDC9E5D-11A5-46CB-8C6F-97C7636A7002',
-  // Permiso Puestos
-  permisoPuestoCrear: 'E0D1F2A3-4B5C-6D7E-8F90-A1B2C3D4E5F6',
-  permisoPuestoEditar: 'F1E2A3B4-5C6D-7E8F-90A1-B2C3D4E5F6A7',
-  permisoPuestoEliminar: 'A2F3B4C5-6D7E-8F90-A1B2-C3D4E5F6A7B8',
   // Permiso Sucursales
   permisoSucursalCrear: '55B50D7B-EA36-4AC0-BE86-8ECB5750D543',
   permisoSucursalEditar: '5CEF5A2C-1405-4ADA-A94E-53A5A9F662D0',
@@ -153,6 +144,7 @@ const IDS = {
   catalogoDepartamento: 'F47E32F2-27CA-4D38-92F4-ABEC48F42E9B',
   catalogoMunicipio: 'D6DE5B10-8F3C-45BA-883D-67EFE6F8AA5F',
   catalogoTipoDocumento: '304F7F08-CAFE-49DE-905E-46AEC0F4E53B',
+  catalogoSexo: '5E7A1000-0000-4000-8000-000000000001',
   // Estructura organizacional
   catalogoAreaUnidad: 'C6641250-5FAB-405D-A7C5-82FC3B5706E1',
   catalogoNivelJerarquico: '492F8042-1586-4EB7-8FAC-56304D1623F0',
@@ -221,7 +213,6 @@ const IDS = {
   // ─── Permisos nuevos Fase 1 ───
   permisoConfigLeer: 'FADE6BD5-362D-4856-A86B-ECF00B191AAF',
   permisoRolLeer: '5E6F7908-27C7-4FC4-97FA-008F2A9F6514',
-  permisoPuestoLeer: '423FD6C0-40D6-4ED3-BCD8-C5A3C179B53E',
   permisoMenuLeer: 'BD363A45-C4DB-4117-BC43-3D14D9B917CD',
   permisoAccesoLeer: 'AE233FF6-D473-4023-A46D-D8F5F7515DD7',
   permisoUsrLeer: 'DCF1D2C4-2A76-4FCF-B5B3-5F281716129C',
@@ -248,7 +239,6 @@ const MENUS = [
   { id: IDS.menuMenus, label: 'Menus', descripcion: 'Manejo de los menús', pathApp: '/config/menus', pathWeb: '/config/menus', icono: 'menu', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 3 },
   { id: IDS.menuAccesos, label: 'Accesos', descripcion: 'Manejo de los accesos por rol', pathApp: '/config/accesos', pathWeb: '/config/accesos', icono: 'user-lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 4 },
   { id: IDS.menuConfiguraciones, label: 'Configuraciones', descripcion: 'Variables generales', pathApp: '/config/general', pathWeb: '/config/general', icono: 'settings', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 5 },
-  { id: IDS.menuPuestos, label: 'Puestos', descripcion: 'Puestos de los usuarios', pathApp: '/config/puestos', pathWeb: '/config/puestos', icono: 'users', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 6 },
   { id: IDS.menuSucursales, label: 'Sedes', descripcion: 'Sedes', pathApp: '/config/sedes', pathWeb: '/config/sedes', icono: 'store', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 7 },
   { id: IDS.menuPermisos, label: 'Permisos', descripcion: 'Permisos', pathApp: '/config/permisos', pathWeb: '/config/permisos', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 8 },
   { id: IDS.menuPermisosRol, label: 'Permisos - Rol', descripcion: 'Permisos por rol', pathApp: '/config/permisos-rol', pathWeb: '/config/permisos-rol', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 9 },
@@ -269,7 +259,6 @@ const ACCESOS_ADMIN = [
   { id: 'FAA681A2-0028-44FF-99AD-363F651CF3C9', ordenMenu: 3, menuId: IDS.menuMenus, mainMenuId: IDS.menuConfig },
   { id: '93BF8560-4E82-4796-9273-42C014F525A8', ordenMenu: 4, menuId: IDS.menuAccesos, mainMenuId: IDS.menuConfig },
   { id: 'B88EF61A-2C6A-4A66-BBE9-28AFC0D91E3A', ordenMenu: 5, menuId: IDS.menuConfiguraciones, mainMenuId: IDS.menuConfig },
-  { id: 'DCD5D1CA-DDC1-4E98-899F-8C934BBD56BB', ordenMenu: 6, menuId: IDS.menuPuestos, mainMenuId: IDS.menuConfig },
   { id: '6A3EF19B-1233-4A27-838C-7ACDF59482A2', ordenMenu: 7, menuId: IDS.menuSucursales, mainMenuId: IDS.menuConfig },
   { id: '6DC1B85D-67D0-40CA-895C-43727DD9EF4B', ordenMenu: 8, menuId: IDS.menuPermisos, mainMenuId: IDS.menuConfig },
   { id: 'D20302E9-6D33-47C7-8162-63E68AD5E64F', ordenMenu: 9, menuId: IDS.menuPermisosRol, mainMenuId: IDS.menuConfig },
@@ -306,10 +295,6 @@ const PERMISOS = [
   { id: IDS.permisoAccesoEditar, codigo: 'ACCESO_EDITAR', modulo: 'Accesos', accion: 'EDITAR', descripcion: 'Permite editar accesos de menú por rol', requires_auth: true },
   { id: IDS.permisoAccesoEliminar, codigo: 'ACCESO_ELIMINAR', modulo: 'Accesos', accion: 'ELIMINAR', descripcion: 'Permite eliminar accesos de menú por rol', requires_auth: true },
   { id: IDS.permisoAccesoOrdenar, codigo: 'ACCESO_ORDENAR', modulo: 'Accesos', accion: 'ORDENAR', descripcion: 'Permite reordenar accesos de menú por drag-and-drop dentro de la misma rama', requires_auth: true },
-  // ─── Permisos de Puestos ───
-  { id: IDS.permisoPuestoCrear, codigo: 'PUESTO_CREAR', modulo: 'Puestos', accion: 'CREAR', descripcion: 'Permite crear nuevos puestos de trabajo', requires_auth: true },
-  { id: IDS.permisoPuestoEditar, codigo: 'PUESTO_EDITAR', modulo: 'Puestos', accion: 'EDITAR', descripcion: 'Permite editar puestos de trabajo existentes', requires_auth: true },
-  { id: IDS.permisoPuestoEliminar, codigo: 'PUESTO_ELIMINAR', modulo: 'Puestos', accion: 'ELIMINAR', descripcion: 'Permite eliminar puestos de trabajo', requires_auth: true },
   // ─── Permisos de Sucursales ───
   { id: IDS.permisoSucursalCrear, codigo: 'SUCURSAL_CREAR', modulo: 'Sucursales', accion: 'CREAR', descripcion: 'Permite crear nuevas sucursales', requires_auth: true },
   { id: IDS.permisoSucursalEditar, codigo: 'SUCURSAL_EDITAR', modulo: 'Sucursales', accion: 'EDITAR', descripcion: 'Permite editar sucursales existentes', requires_auth: true },
@@ -366,7 +351,6 @@ const PERMISOS = [
   // ─── Permisos de lectura para pantallas existentes ───
   { id: IDS.permisoConfigLeer, codigo: 'CONFIG_LEER', modulo: 'Configuracion', accion: 'LEER', descripcion: 'Permite consultar parámetros de configuración', requires_auth: false },
   { id: IDS.permisoRolLeer, codigo: 'ROL_LEER', modulo: 'Roles', accion: 'LEER', descripcion: 'Permite consultar roles del sistema', requires_auth: false },
-  { id: IDS.permisoPuestoLeer, codigo: 'PUESTO_LEER', modulo: 'Puestos', accion: 'LEER', descripcion: 'Permite consultar puestos de trabajo', requires_auth: false },
   { id: IDS.permisoMenuLeer, codigo: 'MENU_LEER', modulo: 'Menus', accion: 'LEER', descripcion: 'Permite consultar las entradas de menú', requires_auth: false },
   { id: IDS.permisoAccesoLeer, codigo: 'ACCESO_LEER', modulo: 'Accesos', accion: 'LEER', descripcion: 'Permite consultar accesos de menú por rol', requires_auth: false },
   { id: IDS.permisoUsrLeer, codigo: 'USR_LEER', modulo: 'usuarios', accion: 'LEER', descripcion: 'Permite consultar usuarios del sistema', requires_auth: false },
@@ -449,6 +433,14 @@ const CATALOGOS: CatalogoSeed[] = [
     activo: true,
   },
   {
+    id: IDS.catalogoSexo,
+    codigo: 'SEXO',
+    nombre: 'Sexos',
+    descripcion: 'Opciones de sexo para los datos personales de usuarios',
+    funcionalidadCodigo: 'FUNC_CONFIG_GENERAL',
+    activo: true,
+  },
+  {
     id: IDS.catalogoAreaUnidad,
     codigo: 'AREA_UNIDAD',
     nombre: 'Áreas y Unidades',
@@ -482,7 +474,67 @@ type CatalogoOpcionSeed = {
   nombre: string;
   orden: number;
   porDefecto?: boolean;
+  /** Código de la opción padre (catálogo jerárquico). */
+  opcionPadreCodigo?: string;
 };
+
+/** UUID v4 deterministas para opciones de ubicación. */
+const deptoOpcionId = (n: number) =>
+  `D3B7A100-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const municipioOpcionId = (n: number) =>
+  `B0C1D200-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
+// Departamentos iniciales de Guatemala (hijos de la opción PAIS GT).
+const DEPARTAMENTOS_GT: CatalogoOpcionSeed[] = [
+  { id: '3440F29B-8B33-40FD-B95B-2C2BF13CBCCC', catalogoCodigo: 'DEPARTAMENTO', codigo: 'CGT', nombre: 'Ciudad de Guatemala', orden: 1, opcionPadreCodigo: 'GT' },
+  { id: '090C44C9-4E23-4092-849E-FEFAFCD94815', catalogoCodigo: 'DEPARTAMENTO', codigo: 'QT', nombre: 'Quetzaltenango', orden: 2, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(3), catalogoCodigo: 'DEPARTAMENTO', codigo: 'SAC', nombre: 'Sacatepéquez', orden: 3, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(4), catalogoCodigo: 'DEPARTAMENTO', codigo: 'CHI', nombre: 'Chimaltenango', orden: 4, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(5), catalogoCodigo: 'DEPARTAMENTO', codigo: 'ESC', nombre: 'Escuintla', orden: 5, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(6), catalogoCodigo: 'DEPARTAMENTO', codigo: 'SAI', nombre: 'Santa Rosa', orden: 6, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(7), catalogoCodigo: 'DEPARTAMENTO', codigo: 'CHO', nombre: 'Chiquimula', orden: 7, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(8), catalogoCodigo: 'DEPARTAMENTO', codigo: 'QUE', nombre: 'Quiché', orden: 8, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(9), catalogoCodigo: 'DEPARTAMENTO', codigo: 'RET', nombre: 'Retalhuleu', orden: 9, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(10), catalogoCodigo: 'DEPARTAMENTO', codigo: 'SOL', nombre: 'Sololá', orden: 10, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(11), catalogoCodigo: 'DEPARTAMENTO', codigo: 'TON', nombre: 'Totonicapán', orden: 11, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(12), catalogoCodigo: 'DEPARTAMENTO', codigo: 'SUCH', nombre: 'Suchitepéquez', orden: 12, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(13), catalogoCodigo: 'DEPARTAMENTO', codigo: 'HUE', nombre: 'Huehuetenango', orden: 13, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(14), catalogoCodigo: 'DEPARTAMENTO', codigo: 'IZA', nombre: 'Izabal', orden: 14, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(15), catalogoCodigo: 'DEPARTAMENTO', codigo: 'JAL', nombre: 'Jalapa', orden: 15, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(16), catalogoCodigo: 'DEPARTAMENTO', codigo: 'JUT', nombre: 'Jutiapa', orden: 16, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(17), catalogoCodigo: 'DEPARTAMENTO', codigo: 'PET', nombre: 'Petén', orden: 17, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(18), catalogoCodigo: 'DEPARTAMENTO', codigo: 'PRO', nombre: 'El Progreso', orden: 18, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(19), catalogoCodigo: 'DEPARTAMENTO', codigo: 'ZAC', nombre: 'Zacapa', orden: 19, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(20), catalogoCodigo: 'DEPARTAMENTO', codigo: 'BAJA', nombre: 'Baja Verapaz', orden: 20, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(21), catalogoCodigo: 'DEPARTAMENTO', codigo: 'ALTA', nombre: 'Alta Verapaz', orden: 21, opcionPadreCodigo: 'GT' },
+  { id: deptoOpcionId(22), catalogoCodigo: 'DEPARTAMENTO', codigo: 'SMA', nombre: 'San Marcos', orden: 22, opcionPadreCodigo: 'GT' },
+];
+
+// Cabeceras municipales iniciales (hijas de su departamento).
+const MUNICIPIOS_GT: CatalogoOpcionSeed[] = [
+  { id: municipioOpcionId(1), catalogoCodigo: 'MUNICIPIO', codigo: 'GUA', nombre: 'Guatemala', orden: 1, porDefecto: true, opcionPadreCodigo: 'CGT' },
+  { id: municipioOpcionId(2), catalogoCodigo: 'MUNICIPIO', codigo: 'QEZ', nombre: 'Quetzaltenango', orden: 2, opcionPadreCodigo: 'QT' },
+  { id: municipioOpcionId(3), catalogoCodigo: 'MUNICIPIO', codigo: 'ANT', nombre: 'Antigua Guatemala', orden: 3, opcionPadreCodigo: 'SAC' },
+  { id: municipioOpcionId(4), catalogoCodigo: 'MUNICIPIO', codigo: 'CHM', nombre: 'Chimaltenango', orden: 4, opcionPadreCodigo: 'CHI' },
+  { id: municipioOpcionId(5), catalogoCodigo: 'MUNICIPIO', codigo: 'ESC', nombre: 'Escuintla', orden: 5, opcionPadreCodigo: 'ESC' },
+  { id: municipioOpcionId(6), catalogoCodigo: 'MUNICIPIO', codigo: 'CUI', nombre: 'Cuilapa', orden: 6, opcionPadreCodigo: 'SAI' },
+  { id: municipioOpcionId(7), catalogoCodigo: 'MUNICIPIO', codigo: 'CHQ', nombre: 'Chiquimula', orden: 7, opcionPadreCodigo: 'CHO' },
+  { id: municipioOpcionId(8), catalogoCodigo: 'MUNICIPIO', codigo: 'SCQ', nombre: 'Santa Cruz del Quiché', orden: 8, opcionPadreCodigo: 'QUE' },
+  { id: municipioOpcionId(9), catalogoCodigo: 'MUNICIPIO', codigo: 'RTU', nombre: 'Retalhuleu', orden: 9, opcionPadreCodigo: 'RET' },
+  { id: municipioOpcionId(10), catalogoCodigo: 'MUNICIPIO', codigo: 'SOL', nombre: 'Sololá', orden: 10, opcionPadreCodigo: 'SOL' },
+  { id: municipioOpcionId(11), catalogoCodigo: 'MUNICIPIO', codigo: 'TOT', nombre: 'Totonicapán', orden: 11, opcionPadreCodigo: 'TON' },
+  { id: municipioOpcionId(12), catalogoCodigo: 'MUNICIPIO', codigo: 'MZT', nombre: 'Mazatenango', orden: 12, opcionPadreCodigo: 'SUCH' },
+  { id: municipioOpcionId(13), catalogoCodigo: 'MUNICIPIO', codigo: 'HUE', nombre: 'Huehuetenango', orden: 13, opcionPadreCodigo: 'HUE' },
+  { id: municipioOpcionId(14), catalogoCodigo: 'MUNICIPIO', codigo: 'PTO', nombre: 'Puerto Barrios', orden: 14, opcionPadreCodigo: 'IZA' },
+  { id: municipioOpcionId(15), catalogoCodigo: 'MUNICIPIO', codigo: 'JAL', nombre: 'Jalapa', orden: 15, opcionPadreCodigo: 'JAL' },
+  { id: municipioOpcionId(16), catalogoCodigo: 'MUNICIPIO', codigo: 'JUT', nombre: 'Jutiapa', orden: 16, opcionPadreCodigo: 'JUT' },
+  { id: municipioOpcionId(17), catalogoCodigo: 'MUNICIPIO', codigo: 'FLO', nombre: 'Flores', orden: 17, opcionPadreCodigo: 'PET' },
+  { id: municipioOpcionId(18), catalogoCodigo: 'MUNICIPIO', codigo: 'GTO', nombre: 'Guastatoya', orden: 18, opcionPadreCodigo: 'PRO' },
+  { id: municipioOpcionId(19), catalogoCodigo: 'MUNICIPIO', codigo: 'ZAC', nombre: 'Zacapa', orden: 19, opcionPadreCodigo: 'ZAC' },
+  { id: municipioOpcionId(20), catalogoCodigo: 'MUNICIPIO', codigo: 'SAL', nombre: 'Salamá', orden: 20, opcionPadreCodigo: 'BAJA' },
+  { id: municipioOpcionId(21), catalogoCodigo: 'MUNICIPIO', codigo: 'COB', nombre: 'Cobán', orden: 21, opcionPadreCodigo: 'ALTA' },
+  { id: municipioOpcionId(22), catalogoCodigo: 'MUNICIPIO', codigo: 'SMA', nombre: 'San Marcos', orden: 22, opcionPadreCodigo: 'SMA' },
+];
 
 const CATALOGO_OPCIONES: CatalogoOpcionSeed[] = [
   // Casa Central
@@ -506,6 +558,12 @@ const CATALOGO_OPCIONES: CatalogoOpcionSeed[] = [
   { id: IDS.opcionTipoDocumentoDPI, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'DPI', nombre: 'Documento Personal de Identificación', orden: 1, porDefecto: true },
   { id: IDS.opcionTipoDocumentoPasaporte, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'PASAPORTE', nombre: 'Pasaporte', orden: 2 },
   { id: IDS.opcionTipoDocumentoNit, catalogoCodigo: 'TIPO_DOCUMENTO', codigo: 'NIT', nombre: 'Número de Identificación Tributaria', orden: 3 },
+  // Sexo
+  { id: '5E70A100-0000-4000-8000-000000000001', catalogoCodigo: 'SEXO', codigo: 'M', nombre: 'Masculino', orden: 1, porDefecto: true },
+  { id: '5E70A100-0000-4000-8000-000000000002', catalogoCodigo: 'SEXO', codigo: 'F', nombre: 'Femenino', orden: 2 },
+  // Departamentos y municipios iniciales
+  ...DEPARTAMENTOS_GT,
+  ...MUNICIPIOS_GT,
   // Estructura organizacional — Área / Unidad
   { id: '22D75196-679D-45CE-A181-CD057084A824', catalogoCodigo: 'AREA_UNIDAD', codigo: 'GOB', nombre: 'Gerencia General', orden: 1, porDefecto: true },
   { id: '517463B5-4AF1-4496-BD7B-4BE4A944C69F', catalogoCodigo: 'AREA_UNIDAD', codigo: 'COM', nombre: 'Comercial', orden: 2 },
@@ -729,24 +787,6 @@ async function seedSucursales(ds: DataSource): Promise<void> {
   }
 }
 
-async function seedPuestos(ds: DataSource): Promise<void> {
-  const repo = ds.getRepository(Puesto);
-
-  const puestos = [
-    { id: IDS.puestoAdmin, nombre: 'Administrador', activo: true },
-    { id: IDS.puestoAdminGeneral, nombre: 'Administrador General', activo: true },
-  ];
-
-  for (const puesto of puestos) {
-    if (!(await exists(repo, { id: puesto.id }))) {
-      await repo.save(repo.create(puesto));
-      console.log(`  ✅ Puesto "${puesto.nombre}" creado.`);
-    } else {
-      console.log(`  ⏭️  Puesto "${puesto.nombre}" ya existe — omitido.`);
-    }
-  }
-}
-
 async function seedTiposUsuario(ds: DataSource): Promise<void> {
   const repo = ds.getRepository(TipoUsuario);
 
@@ -828,7 +868,6 @@ async function seedAdminUsers(ds: DataSource): Promise<void> {
       autoriza: true,
       auth_code: hashedAuthCode,
       rolId: IDS.rolAdmin,
-      puestoId: IDS.puestoAdmin,
       sucursalId: IDS.sucursalGeneral,
     },
     {
@@ -845,7 +884,6 @@ async function seedAdminUsers(ds: DataSource): Promise<void> {
       autoriza: true,
       auth_code: hashedAuthCode1,
       rolId: IDS.rolAdmin,
-      puestoId: IDS.puestoAdmin,
       sucursalId: IDS.sucursalGeneral,
     },
   ];
@@ -1172,13 +1210,35 @@ async function seedCatalogoOpciones(ds: DataSource): Promise<void> {
       continue;
     }
 
+    let opcionPadreId: string | null = null;
+    if (opcion.opcionPadreCodigo) {
+      const padreCatalogoId = catalogo.catalogoPadreId;
+      const padre = padreCatalogoId
+        ? await repo.findOne({
+            where: {
+              catalogoId: padreCatalogoId,
+              codigo: opcion.opcionPadreCodigo,
+            },
+          })
+        : null;
+      if (!padre) {
+        console.warn(
+          `  ⚠️  Opción padre "${opcion.opcionPadreCodigo}" no existe — opción "${opcion.codigo}" del catálogo "${catalogoCodigo}" omitida.`,
+        );
+        continue;
+      }
+      opcionPadreId = padre.id;
+    }
+
     if (!(await exists(repo, { catalogoId: catalogo.id, codigo: opcion.codigo }))) {
       await repo.save(
         repo.create({
-          ...opcion,
+          id: opcion.id,
+          codigo: opcion.codigo,
+          nombre: opcion.nombre,
+          orden: opcion.orden,
           catalogoId: catalogo.id,
-          // El seed actual solo siembra catálogos raíz.
-          opcionPadreId: null,
+          opcionPadreId,
           porDefecto: opcion.porDefecto ?? false,
         }),
       );
@@ -2075,48 +2135,6 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
     ],
   },
   // ─── Fase 3: CRUD tabulares ───────────────────────────────────────────────
-  {
-    codigo: 'CONFIG_PUESTOS',
-    menuPathWeb: '/config/puestos',
-    permisosRequeridos: [
-      'PUESTO_LEER',
-      'PUESTO_CREAR',
-      'PUESTO_EDITAR',
-      'PUESTO_ELIMINAR',
-    ],
-    pantalla: uiPantallaBase('Puestos', 'users', 1),
-    acciones: [
-      uiAccionAbrirModal(
-        'ABRIR_PUESTO',
-        'Abre el formulario de creación de puesto',
-        'MODAL_PUESTO',
-        '/v1/auth/puestos',
-        'POST',
-      ),
-      uiAccionAbrirModal(
-        'EDITAR_PUESTO',
-        'Abre el formulario de edición de puesto',
-        'MODAL_PUESTO',
-        '/v1/auth/puestos/:id',
-        'PUT',
-      ),
-      uiAccionEliminar(
-        'ELIMINAR_PUESTO',
-        'Elimina un puesto de trabajo',
-        '/v1/auth/puestos/:id',
-      ),
-    ],
-    botones: [
-      uiBoton('NUEVO', 'Nuevo puesto', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_PUESTO', 'PUESTO_CREAR', 'Crear un puesto'),
-      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_PUESTO', 'PUESTO_EDITAR', 'Editar puesto'),
-      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_PUESTO', 'PUESTO_ELIMINAR', 'Eliminar puesto'),
-    ],
-    filtros: [uiFiltroBuscar('/v1/auth/puestos', 'Buscar puesto...')],
-    cuerpo: uiCuerpoTabla('/v1/auth/puestos', 'PUESTO_LEER', 'nombre'),
-    columnas: [
-      { codigo: 'NOMBRE', etiqueta: 'Nombre', origen: 'CAMPO', campoCodigo: 'nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
-    ],
-  },
   {
     codigo: 'CONFIG_SEDES',
     menuPathWeb: '/config/sedes',
@@ -3087,9 +3105,6 @@ async function main(): Promise<void> {
 
     console.log('\n── Sucursales ──');
     await seedSucursales(ds);
-
-    console.log('\n── Puestos ──');
-    await seedPuestos(ds);
 
     console.log('\n── Tipos de usuario ──');
     await seedTiposUsuario(ds);

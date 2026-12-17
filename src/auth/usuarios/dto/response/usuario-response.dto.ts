@@ -33,6 +33,36 @@ export class UsuarioResponseDataDto {
   @ApiPropertyOptional({ example: 'DPI' })
   tipoDocumento?: string;
 
+  @ApiPropertyOptional({ example: 'uuid-opcion-sexo' })
+  sexoId?: string;
+
+  @ApiPropertyOptional({ example: '1234567-8' })
+  identificacionTributaria?: string;
+
+  @ApiPropertyOptional({ example: '1990-05-20' })
+  fechaNacimiento?: string;
+
+  @ApiPropertyOptional({ example: '5a Avenida 10-20, Zona 1' })
+  direccion?: string;
+
+  @ApiPropertyOptional({ example: 'EMP-001' })
+  codigoEmpleado?: string;
+
+  @ApiPropertyOptional({ example: 'uuid-opcion-area' })
+  areaId?: string;
+
+  @ApiPropertyOptional({ example: '2026-12-16' })
+  fechaIngreso?: string;
+
+  @ApiPropertyOptional({ example: 'uuid-opcion-pais' })
+  paisId?: string;
+
+  @ApiPropertyOptional({ example: 'uuid-opcion-departamento' })
+  departamentoId?: string;
+
+  @ApiPropertyOptional({ example: 'uuid-opcion-municipio' })
+  municipioId?: string;
+
   @ApiProperty({ example: 'jperez' })
   userName!: string;
 

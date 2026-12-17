@@ -10,8 +10,6 @@ import { RolesController } from './roles/roles.controller';
 import { RolesService } from './roles/roles.service';
 import { UsuariosController } from './usuarios/usuarios.controller';
 import { UsuariosService } from './usuarios/usuarios.service';
-import { PuestosController } from './puestos/puestos.controller';
-import { PuestosService } from './puestos/puestos.service';
 import { ApiKeysController } from './api-keys/api-keys.controller';
 import { ApiKeysService } from './api-keys/api-keys.service';
 import { MenuController } from './menu/menu.controller';
@@ -50,7 +48,6 @@ import { TiposUsuarioService } from './tipos-usuario/tipos-usuario.service';
     AuthController,
     RolesController,
     UsuariosController,
-    PuestosController,
     ApiKeysController,
     MenuController,
     AccesosController,
@@ -67,7 +64,6 @@ import { TiposUsuarioService } from './tipos-usuario/tipos-usuario.service';
     AuthService,
     RolesService,
     UsuariosService,
-    PuestosService,
     ApiKeysService,
     MenuService,
     AccesosService,

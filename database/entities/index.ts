@@ -17,7 +17,6 @@ import { Keys } from './keys.entity';
 import { Config } from './config.entity';
 import { Modulo } from './modulo.entity';
 import { Funcionalidad } from './funcionalidad.entity';
-import { Puesto } from './puesto.entity';
 import { Sucursal } from './sucursal.entity';
 import { Permiso } from './permisos/permiso.entity';
 import { PermisoRol } from './permisos/permiso-rol.entity';
@@ -51,7 +50,6 @@ export const allEntities = [
   Config,
   Modulo,
   Funcionalidad,
-  Puesto,
   Sucursal,
   Permiso,
   PermisoRol,
@@ -87,7 +85,6 @@ export {
   Config,
   Modulo,
   Funcionalidad,
-  Puesto,
   Sucursal,
   Permiso,
   PermisoRol,

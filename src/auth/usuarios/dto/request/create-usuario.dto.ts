@@ -3,6 +3,7 @@ import { Transform } from 'class-transformer';
 import {
   IsBoolean,
   IsDate,
+  IsDateString,
   IsEmail,
   IsEnum,
   IsIn,
@@ -92,13 +93,94 @@ export class CreateUsuarioDto {
   @IsOptional()
   documento?: string;
 
-  @ApiPropertyOptional({
-    description: 'Clase de documento presentado.',
+    @ApiPropertyOptional({
+    description:
+      'Clase de documento presentado.',
     example: 'DPI',
   })
   @IsString({ message: 'El campo tipoDocumento debe ser una cadena de texto' })
   @IsOptional()
   tipoDocumento?: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID de la opción del catálogo SEXO.',
+    format: 'uuid',
+  })
+  @IsGuid({ message: 'El campo sexoId debe ser un UUID válido' })
+  @IsOptional()
+  sexoId?: string;
+
+  @ApiPropertyOptional({
+    description: 'Número de identificación tributaria (NIT).',
+    example: '1234567-8',
+  })
+  @IsString({ message: 'El campo identificacionTributaria debe ser una cadena de texto' })
+  @IsOptional()
+  identificacionTributaria?: string;
+
+  @ApiPropertyOptional({
+    description: 'Fecha de nacimiento (YYYY-MM-DD).',
+    example: '1990-05-20',
+  })
+  @IsDateString({}, { message: 'El campo fechaNacimiento debe ser una fecha válida (YYYY-MM-DD)' })
+  @IsOptional()
+  fechaNacimiento?: string;
+
+  @ApiPropertyOptional({
+    description: 'Dirección de residencia.',
+    example: '5a Avenida 10-20, Zona 1',
+  })
+  @IsString({ message: 'El campo direccion debe ser una cadena de texto' })
+  @IsOptional()
+  direccion?: string;
+
+  @ApiPropertyOptional({
+    description: 'Código de empleado.',
+    example: 'EMP-001',
+  })
+  @IsString({ message: 'El campo codigoEmpleado debe ser una cadena de texto' })
+  @IsOptional()
+  codigoEmpleado?: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID de la opción del catálogo AREA_UNIDAD.',
+    format: 'uuid',
+  })
+  @IsGuid({ message: 'El campo areaId debe ser un UUID válido' })
+  @IsOptional()
+  areaId?: string;
+
+  @ApiPropertyOptional({
+    description: 'Fecha de ingreso (YYYY-MM-DD).',
+    example: '2026-12-16',
+  })
+  @IsDateString({}, { message: 'El campo fechaIngreso debe ser una fecha válida (YYYY-MM-DD)' })
+  @IsOptional()
+  fechaIngreso?: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID de la opción del catálogo PAIS.',
+    format: 'uuid',
+  })
+  @IsGuid({ message: 'El campo paisId debe ser un UUID válido' })
+  @IsOptional()
+  paisId?: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID de la opción del catálogo DEPARTAMENTO.',
+    format: 'uuid',
+  })
+  @IsGuid({ message: 'El campo departamentoId debe ser un UUID válido' })
+  @IsOptional()
+  departamentoId?: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID de la opción del catálogo MUNICIPIO.',
+    format: 'uuid',
+  })
+  @IsGuid({ message: 'El campo municipioId debe ser un UUID válido' })
+  @IsOptional()
+  municipioId?: string;
 
   @ApiProperty({
     description:

@@ -5,10 +5,11 @@ import {
   Injectable,
   Logger,
 } from '@nestjs/common';
-import { Like, Repository } from 'typeorm';
+import { EntityManager, Like, Repository } from 'typeorm';
 import { Menu } from 'database/entities/menu.entity';
 import { Acceso } from 'database/entities/acceso.entity';
 import { UiPantalla } from 'database/entities/ui/ui-pantalla.entity';
+import { UiVersionConfig } from 'database/entities/ui/ui-version-config.entity';
 import { BaseService } from 'src/common';
 import { PaginationActiveDto } from 'src/common/dto/pagination-active.dto';
 import { CreateMenuDto, UpdateMenuDto } from './dto';
@@ -57,6 +58,7 @@ export class MenuService extends BaseService {
       });
 
       const savedMenu = await this.menuRepository.save(menu);
+      await this.incrementarVersionUi(this.menuRepository.manager);
 
       return this.customSuccessResponse(
         savedMenu,
@@ -238,6 +240,7 @@ export class MenuService extends BaseService {
       Object.assign(menu, updateMenuDto, datos);
 
       const updatedMenu = await this.menuRepository.save(menu);
+      await this.incrementarVersionUi(this.menuRepository.manager);
 
       return this.customSuccessResponse(
         updatedMenu,
@@ -321,6 +324,7 @@ export class MenuService extends BaseService {
 
       await this.menuRepository.update(id, { activo: false });
       await this.menuRepository.softDelete(id);
+      await this.incrementarVersionUi(manager);
 
       return this.customSuccessResponse(
         menu,
@@ -334,5 +338,20 @@ export class MenuService extends BaseService {
       if (error instanceof HttpException) throw error;
       this.customThrowError(error, 'AUT-54', 'Error eliminando menú');
     }
+  }
+
+  /**
+   * Los menús forman parte del payload de runtime (breadcrumb/menú asociado),
+   * por lo que cualquier alta/edición/baja debe invalidar el ETag global de UI.
+   */
+  private async incrementarVersionUi(manager: EntityManager): Promise<void> {
+    const repo = manager.getRepository(UiVersionConfig);
+    const actual = await repo.findOne({ where: { id: 1 } });
+    if (actual) {
+      actual.version = (actual.version ?? 1) + 1;
+      await repo.save(actual);
+      return;
+    }
+    await repo.save(repo.create({ id: 1, version: 2 }));
   }
 }
