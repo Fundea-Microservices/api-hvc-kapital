@@ -41,9 +41,9 @@ function enZonaLocal(fecha: Date): string {
 export class AppService {
   getHello() {
     return {
-      name: 'API REST Base',
+      name: 'API REST HVC KAPITAL',
       version: '2025-01',
-      lastUpdate: '2025-10-06',
+      lastUpdate: '2026-12-17',
       status: 'online',
       environment: envs.nodeEnv,
       today: enZonaLocal(new Date()),
