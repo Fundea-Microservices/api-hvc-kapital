@@ -1,6 +1,6 @@
 // Nombre del proceso y puerto vienen del pipeline (deploy-api.yml exporta
 // PM2_SERVICE y PORT) para poder tener varias instancias en el mismo servidor,
-// p. ej. develop (api-hvc-kapital:3200) y testing (api-hvc-kapital-test:3201).
+// p. ej. develop (3200) y testing (3300, servidor 172.25.9.10).
 // Sin esas variables se usan los valores de siempre.
 const name = process.env.PM2_SERVICE || "api-hvc-kapital";
 const port = Number(process.env.PORT) || 3200;

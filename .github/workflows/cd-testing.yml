@@ -28,13 +28,17 @@ jobs:
     needs: ejecutar-seguridad
     uses: ./.github/workflows/deploy-api.yml
     with:
-      # Mismo servidor que develop: solo el runner "localhost" tiene la etiqueta "hvc".
-      runner-tag: "hvc"
-      # Carpeta, proceso PM2 y puerto propios para no chocar con develop
-      # (/var/www/api-hvc-kapital, api-hvc-kapital, 3200).
-      # La carpeta debe tener su propio .env (BD de testing).
-      deploy-dir: "/var/www/api-hvc-kapital-test"
+      # Servidor propio de testing (clon de develop): solo su runner tiene la
+      # etiqueta "hvctesting" (runner "hvctesting"). No usar "hvc", que es la del
+      # runner de develop.
+      runner-tag: "hvctesting"
+      # Al ser un servidor dedicado (172.25.9.10) se reutilizan la carpeta y el
+      # proceso PM2 que ya trae el clon. El API de testing escucha en el 3300
+      # (api-test-hvc -> 172.25.9.10:3300); PM2 le pasa PORT y tiene prioridad
+      # sobre el del .env.
+      # El .env de esa carpeta debe apuntar a la BD de testing, NO a la de develop.
+      deploy-dir: "/var/www/api-hvc-kapital"
       environment-name: "testing"
-      pm2-service: "api-hvc-kapital-test"
+      pm2-service: "api-hvc-kapital"
       pm2-env: "testing"
       port: "3300"

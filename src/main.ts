@@ -48,6 +48,9 @@ async function bootstrap() {
       'http://172.25.9.11',
       'http://172.25.9.11:8008',
       'https://dev-hvc.fundea.org.gt',
+      // Testing (servidor 172.25.9.10, frontend en el 8080)
+      'http://172.25.9.10:8080',
+      'https://test-hvc.fundea.org.gt',
     ],
     credentials: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
