@@ -1,6 +1,7 @@
 import { HttpException, HttpStatus, Inject, Injectable, Logger } from '@nestjs/common';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 import { PermisoRol } from 'database/entities/permisos/permiso-rol.entity';
+import { UiVersionConfig } from 'database/entities/ui/ui-version-config.entity';
 import { Permiso } from 'database/entities/permisos/permiso.entity';
 import { BaseService } from 'src/common';
 import { PaginationDto } from 'src/common/dto/pagination.dto';
@@ -42,6 +43,7 @@ export class PermisoRolService extends BaseService {
 
       const permisoRol = this.permisoRolRepository.create(createDto);
       const saved = await this.permisoRolRepository.save(permisoRol);
+      await this.incrementarVersionUi(this.permisoRolRepository.manager);
       return this.customSuccessResponse(
         saved,
         null,
@@ -223,6 +225,7 @@ export class PermisoRolService extends BaseService {
       await this.executor.verificarPuntoDeAutorizacion();
 
       await this.permisoRolRepository.delete({ rolId, permisoId });
+      await this.incrementarVersionUi(this.permisoRolRepository.manager);
       return this.customSuccessResponse(
         null,
         null,
@@ -256,5 +259,17 @@ export class PermisoRolService extends BaseService {
       );
       return false;
     }
+  }
+
+  /** Cada cambio de permisos de un rol invalida el ETag global de UI. */
+  private async incrementarVersionUi(manager: EntityManager): Promise<void> {
+    const repo = manager.getRepository(UiVersionConfig);
+    const actual = await repo.findOne({ where: { id: 1 } });
+    if (actual) {
+      actual.version = (actual.version ?? 1) + 1;
+      await repo.save(actual);
+      return;
+    }
+    await repo.save(repo.create({ id: 1, version: 2 }));
   }
 }

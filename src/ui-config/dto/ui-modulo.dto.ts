@@ -316,6 +316,16 @@ export class ModuloBotonDto {
   @IsUUID(undefined, { message: 'Campo boton.id debe ser un UUID válido.' })
   id?: string;
 
+  @ApiPropertyOptional({
+    description: 'UUID del cuerpo/pestaña del botón. Null = global.',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsUUID(undefined, {
+    message: 'Campo boton.cuerpoId debe ser un UUID válido.',
+  })
+  cuerpoId?: string | null;
+
   @ApiProperty({ example: 'CAT_NUEVO', maxLength: 80 })
   @Transform(toCodigo)
   @IsString()
@@ -440,7 +450,17 @@ export class ModuloFiltroDto {
   @IsUUID(undefined, { message: 'Campo filtro.id debe ser un UUID válido.' })
   id?: string;
 
-  @ApiProperty({ example: 'BUSQUEDA', maxLength: 80 })
+  @ApiPropertyOptional({
+    description: 'UUID del cuerpo/pestaña del filtro. Null = global.',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsUUID(undefined, {
+    message: 'Campo filtro.cuerpoId debe ser un UUID válido.',
+  })
+  cuerpoId?: string | null;
+
+  @ApiProperty({ example: 'BUSCAR', maxLength: 80 })
   @Transform(toCodigo)
   @IsString()
   @IsNotEmpty({ message: 'Campo filtro.codigo es obligatorio.' })

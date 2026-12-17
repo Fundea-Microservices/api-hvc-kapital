@@ -556,6 +556,13 @@ export class UiAdminService extends BaseService {
       'La acción indicada no existe.',
     );
 
+    await this.validarCuerpoDePantalla(
+      datos.cuerpoId,
+      datos.pantallaId,
+      manager,
+      'UI-15-B',
+    );
+
     await this.validarPermiso(datos.permisoId, manager);
     await this.validarIcono(datos.icono, manager);
 
@@ -578,6 +585,13 @@ export class UiAdminService extends BaseService {
       datos.pantallaId,
       'UI-14',
       'La pantalla indicada no existe.',
+    );
+
+    await this.validarCuerpoDePantalla(
+      datos.cuerpoId,
+      datos.pantallaId,
+      manager,
+      'UI-17-B',
     );
 
     if (datos.fuenteTipo === 'CATALOGO' && !datos.fuenteRef) {
@@ -622,6 +636,28 @@ export class UiAdminService extends BaseService {
       });
       actual = ancestro?.dependerDeFiltroId ?? null;
       profundidad += 1;
+    }
+  }
+
+  /** Si `cuerpoId` viene informado, el cuerpo debe existir y ser de la pantalla. */
+  private async validarCuerpoDePantalla(
+    cuerpoId: string | null | undefined,
+    pantallaId: string | undefined,
+    manager: EntityManager,
+    codigoError: string,
+  ): Promise<void> {
+    if (!cuerpoId) return;
+
+    const cuerpo = await manager
+      .getRepository(UiCuerpo)
+      .findOne({ where: { id: String(cuerpoId) } });
+
+    if (!cuerpo) {
+      this.error(codigoError, 'El cuerpo indicado no existe.');
+    }
+
+    if (pantallaId && cuerpo.pantallaId !== pantallaId) {
+      this.error(codigoError, 'El cuerpo indicado pertenece a otra pantalla.');
     }
   }
 

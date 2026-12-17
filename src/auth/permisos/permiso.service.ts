@@ -5,8 +5,9 @@ import {
   Injectable,
   Logger,
 } from '@nestjs/common';
-import { Like, Repository } from 'typeorm';
+import { EntityManager, Like, Repository } from 'typeorm';
 import { Permiso } from 'database/entities/permisos/permiso.entity';
+import { UiVersionConfig } from 'database/entities/ui/ui-version-config.entity';
 import { PermisoRol } from 'database/entities/permisos/permiso-rol.entity';
 import { PermisoUsuario } from 'database/entities/permisos/permiso-usuario.entity';
 import { Usuario } from 'database/entities/usuario.entity';
@@ -123,6 +124,7 @@ export class PermisoService extends BaseService {
 
       const permiso = this.permisoRepository.create(createDto);
       const saved = await this.permisoRepository.save(permiso);
+      await this.incrementarVersionUi(this.permisoRepository.manager);
       return this.customSuccessResponse(
         saved,
         null,
@@ -237,6 +239,7 @@ export class PermisoService extends BaseService {
 
       await this.permisoRepository.update(id, updateDto);
       const updated = await this.permisoRepository.findOneBy({ id });
+      await this.incrementarVersionUi(this.permisoRepository.manager);
       return this.customSuccessResponse(
         updated,
         null,
@@ -265,6 +268,7 @@ export class PermisoService extends BaseService {
       await this.executor.verificarPuntoDeAutorizacion();
 
       await this.permisoRepository.delete(id);
+      await this.incrementarVersionUi(this.permisoRepository.manager);
       return this.customSuccessResponse(
         null,
         null,
@@ -375,5 +379,20 @@ export class PermisoService extends BaseService {
         'Error al verificar autorización del permiso',
       );
     }
+  }
+
+  /**
+   * Los permisos cambian los botones y acciones visibles de la UI dinámica:
+   * cada mutación invalida el ETag global de UI.
+   */
+  private async incrementarVersionUi(manager: EntityManager): Promise<void> {
+    const repo = manager.getRepository(UiVersionConfig);
+    const actual = await repo.findOne({ where: { id: 1 } });
+    if (actual) {
+      actual.version = (actual.version ?? 1) + 1;
+      await repo.save(actual);
+      return;
+    }
+    await repo.save(repo.create({ id: 1, version: 2 }));
   }
 }
