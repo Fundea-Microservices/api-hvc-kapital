@@ -35,8 +35,8 @@ export class UsuarioBasicoDto {
   @ApiPropertyOptional({ description: 'Objeto rol anidado si se cargó la relación.' })
   rol?: any;
 
-  @ApiPropertyOptional({ description: 'Objeto sucursal anidado si se cargó la relación.' })
-  sucursal?: any;
+  @ApiPropertyOptional({ description: 'Objeto sede anidado si se cargó la relación.' })
+  sede?: any;
 }
 
 // ─── Login ───────────────────────────────────────────────────────────────────

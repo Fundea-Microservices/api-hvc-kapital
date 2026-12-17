@@ -22,8 +22,8 @@ import { ConfigModulosController } from './config/modulos/config-modulos.control
 import { ConfigModulosService } from './config/modulos/config-modulos.service';
 import { FuncionalidadesController } from './config/funcionalidades/funcionalidades.controller';
 import { FuncionalidadesService } from './config/funcionalidades/funcionalidades.service';
-import { SucursalController } from './sucursal/sucursal.controller';
-import { SucursalService } from './sucursal/sucursal.service';
+import { SedeController } from './sede/sede.controller';
+import { SedeService } from './sede/sede.service';
 import { PermisosController } from './permisos/permisos.controller';
 import { PermisoService } from './permisos/permiso.service';
 import { PermisoRolService } from './permisos/permiso-rol.service';
@@ -54,7 +54,7 @@ import { TiposUsuarioService } from './tipos-usuario/tipos-usuario.service';
     ConfigController,
     ConfigModulosController,
     FuncionalidadesController,
-    SucursalController,
+    SedeController,
     PermisosController,
     BitacoraController,
     TiposUsuarioController,
@@ -70,7 +70,7 @@ import { TiposUsuarioService } from './tipos-usuario/tipos-usuario.service';
     ConfigService,
     ConfigModulosService,
     FuncionalidadesService,
-    SucursalService,
+    SedeService,
     PermisoService,
     PermisoRolService,
     PermisoUsuarioService,

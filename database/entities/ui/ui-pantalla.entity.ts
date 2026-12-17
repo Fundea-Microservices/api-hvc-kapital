@@ -44,6 +44,7 @@ export class UiPantalla {
     | 'DOS_PANELES'
     | 'SOLO_LECTURA'
     | 'FORMULARIO'
+    | 'PESTANAS'
     | 'PERSONALIZADO';
 
   @Column({ type: 'varchar', length: 120, nullable: true })

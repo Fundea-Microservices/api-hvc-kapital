@@ -315,13 +315,13 @@ export class CreateUsuarioDto {
   activo?: boolean;
 
   @ApiPropertyOptional({
-    description: 'UUID de la sucursal a la que pertenece el usuario.',
+    description: 'UUID de la sede a la que pertenece el usuario.',
     example: '550e8400-e29b-41d4-a716-446655440004',
     format: 'uuid',
   })
-  @IsGuid({ message: 'El campo sucursalId debe ser un UUID válido' })
+  @IsGuid({ message: 'El campo sedeId debe ser un UUID válido' })
   @IsOptional()
-  sucursalId?: string;
+  sedeId?: string;
 }
 
 export function capitalizeFirstLetter(value: string): string {

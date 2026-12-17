@@ -240,7 +240,7 @@ private mapearArgumentosDinamicos(
 
     const autorizador = await this.usuarioRepository.findOne({
       where: { auth_code: authCodeHash },
-      relations: ['rol', 'puesto', 'sucursal'],   
+      relations: ['rol', 'puesto', 'sede'],   
     });
 
     if (!autorizador) {
