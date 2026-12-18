@@ -93,8 +93,8 @@ export class UsuarioResponseDataDto {
   @ApiPropertyOptional({ example: 'uuid-del-puesto' })
   puestoId?: string;
 
-  @ApiPropertyOptional({ example: 'uuid-de-la-sucursal' })
-  sucursalId?: string;
+  @ApiPropertyOptional({ example: 'uuid-de-la-sede' })
+  sedeId?: string;
 
   @ApiPropertyOptional({ description: 'Objeto rol anidado.' })
   rol?: any;
@@ -102,8 +102,8 @@ export class UsuarioResponseDataDto {
   @ApiPropertyOptional({ description: 'Objeto puesto anidado.' })
   puesto?: any;
 
-  @ApiPropertyOptional({ description: 'Objeto sucursal anidado.' })
-  sucursal?: any;
+  @ApiPropertyOptional({ description: 'Objeto sede anidado.' })
+  sede?: any;
 
   @ApiProperty({ example: '2026-09-16T10:30:00' })
   created_at!: string;

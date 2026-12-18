@@ -48,7 +48,7 @@ export class AuthGuard implements CanActivate {
       // Obtener el usuario completo de la base de datos
       const user = await this.usuarioRepository.findOne({
         where: { id: payload.userId, activo: true },
-        relations: ['rol', 'puesto', 'sucursal'],
+        relations: ['rol', 'puesto', 'sede'],
       });
 
       if (!user) {

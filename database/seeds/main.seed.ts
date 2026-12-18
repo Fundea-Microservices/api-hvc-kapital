@@ -19,7 +19,7 @@ import { hashAuthCode } from 'src/common/crypto/hash-auth-code';
 
 // ─── Entities ────────────────────────────────────────────────────────────────
 import {
-  Rol, Menu, Acceso, Sucursal, Usuario,
+  Rol, Menu, Acceso, Sede, Usuario,
   Permiso, PermisoRol, PermisoUsuario, Config, Keys, TipoUsuario,
   Modulo, Funcionalidad,   Catalogo, CatalogoOpciones,
   ConfigGeneral, BitacoraConfigGeneral, BitacoraAutorizacion,
@@ -46,9 +46,9 @@ const IDS = {
   rolOperador: '3F46A1F3-1B4D-4B28-BC23-6F1C7AB9E67D',
   rolInvitado: '9A7317F7-2B7C-45B2-99E1-47C61A6D8A5F',
 
-  // Sucursales
-  sucursalGeneral: 'B1D2C3E4-5F6A-4B7C-8D9E-0A1B2C3D4E5F',
-  sucursalCentral: 'F6C3D363-54A2-4396-8BB3-86CB377236E9',
+  // Sedes
+  sedeGeneral: 'B1D2C3E4-5F6A-4B7C-8D9E-0A1B2C3D4E5F',
+  sedeCentral: 'F6C3D363-54A2-4396-8BB3-86CB377236E9',
 
   // Usuarios
   userAdmin: 'C8B570F3-91BC-4C39-BF6F-7A5EE4AF02C8',
@@ -61,7 +61,7 @@ const IDS = {
   menuMenus: 'F42F0E87-0C7C-4C12-8B4A-0197FE19BC9F',
   menuAccesos: '5F3C574F-6ED8-4512-BB78-E18409F1E160',
   menuConfiguraciones: 'E17C1D08-FF07-4C96-B4F4-9295D4C9893C',
-  menuSucursales: 'F47AC10B-58CC-4372-A567-0E02B2C3D479',
+  menuSedes: 'F47AC10B-58CC-4372-A567-0E02B2C3D479',
   menuPermisos: '31DF4276-B38D-4AC8-9270-2466E509B3D9',
   menuPermisosRol: 'B584C48D-C624-403A-9743-DB10D38B86F7',
   menuBitacora: 'C810A11B-4E38-4A12-9A92-99810A2B3C4D',
@@ -90,10 +90,10 @@ const IDS = {
   permisoAccesoEditar: 'C7B90EFB-0B0A-40A9-A0DB-6D31DF6DCAE5',
   permisoAccesoEliminar: 'A945BF86-1FB5-4804-968C-0996FB7FB1EC',
   permisoAccesoOrdenar: 'FCDC9E5D-11A5-46CB-8C6F-97C7636A7002',
-  // Permiso Sucursales
-  permisoSucursalCrear: '55B50D7B-EA36-4AC0-BE86-8ECB5750D543',
-  permisoSucursalEditar: '5CEF5A2C-1405-4ADA-A94E-53A5A9F662D0',
-  permisoSucursalEliminar: '8E5F70EA-DABA-45D4-9FD3-92F316021A12',
+  // Permiso Sedes
+  permisoSedeCrear: '55B50D7B-EA36-4AC0-BE86-8ECB5750D543',
+  permisoSedeEditar: '5CEF5A2C-1405-4ADA-A94E-53A5A9F662D0',
+  permisoSedeEliminar: '8E5F70EA-DABA-45D4-9FD3-92F316021A12',
   // Permiso Configuración
   permisoConfigCrear: '978FA3C6-31DC-483A-8436-42FBC6D3D10A',
   permisoConfigEditar: 'C6E2AFCC-8928-4FC7-A9F4-D0A8E132EE75',
@@ -218,7 +218,7 @@ const IDS = {
   permisoUsrLeer: 'DCF1D2C4-2A76-4FCF-B5B3-5F281716129C',
   permisoPermLeer: '35C15A57-0DB7-4888-9FC0-4C024CF152E4',
   permisoPermRolLeer: '6DD06F5E-12E2-45F8-AE85-66B0D625FE32',
-  permisoSucursalLeer: 'DA9AEAFC-5F4B-48D0-A4A1-1AB1D3CCA8CB',
+  permisoSedeLeer: 'DA9AEAFC-5F4B-48D0-A4A1-1AB1D3CCA8CB',
   permisoCarouselLeer: '48A88D0D-24CB-4E55-B4CE-6895BBC06095',
   permisoModuloLeer: 'B2621B08-D5C4-40D9-9C6C-8571C9374D61',
   permisoModuloCrear: '2C6E4E4B-4EAC-4AFD-AC41-37E2F48BD274',
@@ -239,7 +239,7 @@ const MENUS = [
   { id: IDS.menuMenus, label: 'Menus', descripcion: 'Manejo de los menús', pathApp: '/config/menus', pathWeb: '/config/menus', icono: 'menu', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 3 },
   { id: IDS.menuAccesos, label: 'Accesos', descripcion: 'Manejo de los accesos por rol', pathApp: '/config/accesos', pathWeb: '/config/accesos', icono: 'user-lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 4 },
   { id: IDS.menuConfiguraciones, label: 'Configuraciones', descripcion: 'Variables generales', pathApp: '/config/general', pathWeb: '/config/general', icono: 'settings', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 5 },
-  { id: IDS.menuSucursales, label: 'Sedes', descripcion: 'Sedes', pathApp: '/config/sedes', pathWeb: '/config/sedes', icono: 'store', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 7 },
+  { id: IDS.menuSedes, label: 'Sedes', descripcion: 'Sedes', pathApp: '/config/sedes', pathWeb: '/config/sedes', icono: 'store', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 7 },
   { id: IDS.menuPermisos, label: 'Permisos', descripcion: 'Permisos', pathApp: '/config/permisos', pathWeb: '/config/permisos', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 8 },
   { id: IDS.menuPermisosRol, label: 'Permisos - Rol', descripcion: 'Permisos por rol', pathApp: '/config/permisos-rol', pathWeb: '/config/permisos-rol', icono: 'lock', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 9 },
   { id: IDS.menuBitacora, label: 'Bitácora', descripcion: 'Bitácora de autorizaciones y auditoría de peticiones', pathApp: '/config/bitacora', pathWeb: '/config/bitacora', icono: 'clipboard-list', color: 'white', principal: false, parentMenuId: IDS.menuConfig as string | null, orden: 10 },
@@ -259,7 +259,7 @@ const ACCESOS_ADMIN = [
   { id: 'FAA681A2-0028-44FF-99AD-363F651CF3C9', ordenMenu: 3, menuId: IDS.menuMenus, mainMenuId: IDS.menuConfig },
   { id: '93BF8560-4E82-4796-9273-42C014F525A8', ordenMenu: 4, menuId: IDS.menuAccesos, mainMenuId: IDS.menuConfig },
   { id: 'B88EF61A-2C6A-4A66-BBE9-28AFC0D91E3A', ordenMenu: 5, menuId: IDS.menuConfiguraciones, mainMenuId: IDS.menuConfig },
-  { id: '6A3EF19B-1233-4A27-838C-7ACDF59482A2', ordenMenu: 7, menuId: IDS.menuSucursales, mainMenuId: IDS.menuConfig },
+  { id: '6A3EF19B-1233-4A27-838C-7ACDF59482A2', ordenMenu: 7, menuId: IDS.menuSedes, mainMenuId: IDS.menuConfig },
   { id: '6DC1B85D-67D0-40CA-895C-43727DD9EF4B', ordenMenu: 8, menuId: IDS.menuPermisos, mainMenuId: IDS.menuConfig },
   { id: 'D20302E9-6D33-47C7-8162-63E68AD5E64F', ordenMenu: 9, menuId: IDS.menuPermisosRol, mainMenuId: IDS.menuConfig },
   { id: '0E094E59-6952-4FC6-8A1B-CEFD3533948A', ordenMenu: 10, menuId: IDS.menuBitacora, mainMenuId: IDS.menuConfig },
@@ -295,10 +295,10 @@ const PERMISOS = [
   { id: IDS.permisoAccesoEditar, codigo: 'ACCESO_EDITAR', modulo: 'Accesos', accion: 'EDITAR', descripcion: 'Permite editar accesos de menú por rol', requires_auth: true },
   { id: IDS.permisoAccesoEliminar, codigo: 'ACCESO_ELIMINAR', modulo: 'Accesos', accion: 'ELIMINAR', descripcion: 'Permite eliminar accesos de menú por rol', requires_auth: true },
   { id: IDS.permisoAccesoOrdenar, codigo: 'ACCESO_ORDENAR', modulo: 'Accesos', accion: 'ORDENAR', descripcion: 'Permite reordenar accesos de menú por drag-and-drop dentro de la misma rama', requires_auth: true },
-  // ─── Permisos de Sucursales ───
-  { id: IDS.permisoSucursalCrear, codigo: 'SUCURSAL_CREAR', modulo: 'Sucursales', accion: 'CREAR', descripcion: 'Permite crear nuevas sucursales', requires_auth: true },
-  { id: IDS.permisoSucursalEditar, codigo: 'SUCURSAL_EDITAR', modulo: 'Sucursales', accion: 'EDITAR', descripcion: 'Permite editar sucursales existentes', requires_auth: true },
-  { id: IDS.permisoSucursalEliminar, codigo: 'SUCURSAL_ELIMINAR', modulo: 'Sucursales', accion: 'ELIMINAR', descripcion: 'Permite eliminar sucursales', requires_auth: true },
+  // ─── Permisos de Sedes ───
+  { id: IDS.permisoSedeCrear, codigo: 'SEDE_CREAR', modulo: 'Sedes', accion: 'CREAR', descripcion: 'Permite crear nuevas sedes', requires_auth: true },
+  { id: IDS.permisoSedeEditar, codigo: 'SEDE_EDITAR', modulo: 'Sedes', accion: 'EDITAR', descripcion: 'Permite editar sedes existentes', requires_auth: true },
+  { id: IDS.permisoSedeEliminar, codigo: 'SEDE_ELIMINAR', modulo: 'Sedes', accion: 'ELIMINAR', descripcion: 'Permite eliminar sedes', requires_auth: true },
   // ─── Permisos de Configuración ───
   { id: IDS.permisoConfigCrear, codigo: 'CONFIG_CREAR', modulo: 'Configuracion', accion: 'CREAR', descripcion: 'Permite crear parámetros de configuración', requires_auth: true },
   { id: IDS.permisoConfigEditar, codigo: 'CONFIG_EDITAR', modulo: 'Configuracion', accion: 'EDITAR', descripcion: 'Permite editar parámetros de configuración', requires_auth: true },
@@ -356,7 +356,7 @@ const PERMISOS = [
   { id: IDS.permisoUsrLeer, codigo: 'USR_LEER', modulo: 'usuarios', accion: 'LEER', descripcion: 'Permite consultar usuarios del sistema', requires_auth: false },
   { id: IDS.permisoPermLeer, codigo: 'PERM_LEER', modulo: 'Permisos', accion: 'LEER', descripcion: 'Permite consultar el catálogo de permisos', requires_auth: false },
   { id: IDS.permisoPermRolLeer, codigo: 'PERM_ROL_LEER', modulo: 'PermisosRol', accion: 'LEER', descripcion: 'Permite consultar la matriz de permisos por rol', requires_auth: false },
-  { id: IDS.permisoSucursalLeer, codigo: 'SUCURSAL_LEER', modulo: 'Sucursales', accion: 'LEER', descripcion: 'Permite consultar sucursales', requires_auth: false },
+  { id: IDS.permisoSedeLeer, codigo: 'SEDE_LEER', modulo: 'Sedes', accion: 'LEER', descripcion: 'Permite consultar sedes', requires_auth: false },
   { id: IDS.permisoCarouselLeer, codigo: 'CAROUSEL_LEER', modulo: 'Carousel', accion: 'LEER', descripcion: 'Permite consultar elementos del carrusel', requires_auth: false },
   // ─── Permisos de Módulos y Funcionalidades ───
   { id: IDS.permisoModuloLeer, codigo: 'MODULO_LEER', modulo: 'Modulos', accion: 'LEER', descripcion: 'Permite consultar módulos del sistema', requires_auth: false },
@@ -769,20 +769,20 @@ async function seedRoles(ds: DataSource): Promise<void> {
   }
 }
 
-async function seedSucursales(ds: DataSource): Promise<void> {
-  const repo = ds.getRepository(Sucursal);
+async function seedSedes(ds: DataSource): Promise<void> {
+  const repo = ds.getRepository(Sede);
 
-  const sucursales = [
-    { id: IDS.sucursalGeneral, nombre: 'GENERAL', municipio: 'Guatemala', departamento: 'Guatemala', central: true },
-    { id: IDS.sucursalCentral, nombre: 'Sucursal Central', municipio: 'GUATEMALA', departamento: 'GUATEMALA', telefono: '2345-6789', direccion: '5a Avenida 10-20, Zona 1', central: false },
+  const sedes = [
+    { id: IDS.sedeGeneral, nombre: 'GENERAL', municipioLegado: 'Guatemala', departamentoLegado: 'Guatemala', central: true },
+    { id: IDS.sedeCentral, nombre: 'Sede Central', municipioLegado: 'GUATEMALA', departamentoLegado: 'GUATEMALA', telefono: '2345-6789', direccion: '5a Avenida 10-20, Zona 1', central: false },
   ];
 
-  for (const suc of sucursales) {
-    if (!(await exists(repo, { id: suc.id }))) {
-      await repo.save(repo.create(suc));
-      console.log(`  ✅ Sucursal "${suc.nombre}" creada.`);
+  for (const sede of sedes) {
+    if (!(await exists(repo, { id: sede.id }))) {
+      await repo.save(repo.create(sede));
+      console.log(`  ✅ Sede "${sede.nombre}" creada.`);
     } else {
-      console.log(`  ⏭️  Sucursal "${suc.nombre}" ya existe — omitida.`);
+      console.log(`  ⏭️  Sede "${sede.nombre}" ya existe — omitida.`);
     }
   }
 }
@@ -868,7 +868,7 @@ async function seedAdminUsers(ds: DataSource): Promise<void> {
       autoriza: true,
       auth_code: hashedAuthCode,
       rolId: IDS.rolAdmin,
-      sucursalId: IDS.sucursalGeneral,
+      sedeId: IDS.sedeGeneral,
     },
     {
       id: IDS.userAdmin1,
@@ -884,7 +884,7 @@ async function seedAdminUsers(ds: DataSource): Promise<void> {
       autoriza: true,
       auth_code: hashedAuthCode1,
       rolId: IDS.rolAdmin,
-      sucursalId: IDS.sucursalGeneral,
+      sedeId: IDS.sedeGeneral,
     },
   ];
 
@@ -1511,13 +1511,20 @@ interface UiPantallaSeedDefinicion {
       codigo: string;
       accionCodigo: string;
       permisoCodigo: string | null;
+      cuerpoCodigo?: string;
     }
   >;
   filtros?: Array<
-    UiSeedRecord & { codigo: string; dependeDeCodigo?: string }
+    UiSeedRecord & { codigo: string; dependeDeCodigo?: string; cuerpoCodigo?: string }
   >;
-  cuerpo: UiSeedRecord & { codigo: string; permisoCodigo: string | null };
-  columnas: Array<UiSeedRecord & { codigo: string }>;
+  /** Cuerpo único (definiciones anteriores). Usar `cuerpos` para varios. */
+  cuerpo?: UiSeedRecord & { codigo: string; permisoCodigo: string | null };
+  columnas?: Array<UiSeedRecord & { codigo: string }>;
+  /** Varios cuerpos con sus columnas (pantallas multipestaña). */
+  cuerpos?: Array<{
+    cuerpo: UiSeedRecord & { codigo: string; permisoCodigo: string | null };
+    columnas: Array<UiSeedRecord & { codigo: string }>;
+  }>;
   /**
    * Si es true, el seed reconcilia los registros existentes de la pantalla con
    * esta definición (actualización acotada). Reservado para pantallas piloto
@@ -1624,14 +1631,60 @@ async function seedUiPantalla(
     if (resultado.creado) cambios += 1;
   }
 
+  const cuerposDefinicion: Array<{
+    cuerpo: UiSeedRecord & { codigo: string; permisoCodigo: string | null };
+    columnas: Array<UiSeedRecord & { codigo: string }>;
+  }> =
+    definicion.cuerpos ??
+    (definicion.cuerpo
+      ? [{ cuerpo: definicion.cuerpo, columnas: definicion.columnas ?? [] }]
+      : []);
+
+  const cuerpoId = new Map<string, string>();
+
+  for (const definicionCuerpo of cuerposDefinicion) {
+    const { permisoCodigo: permisoCuerpo, ...datosCuerpo } =
+      definicionCuerpo.cuerpo;
+    const resultadoCuerpo = await crearSiNoExiste(
+      cuerpoRepo,
+      { pantallaId: pantalla.id, codigo: definicionCuerpo.cuerpo.codigo },
+      {
+        ...datosCuerpo,
+        pantallaId: pantalla.id,
+        permisoId: permiso(permisoCuerpo),
+        visible: datosCuerpo.visible ?? true,
+        activo: datosCuerpo.activo ?? true,
+      },
+      `Cuerpo UI "${definicionCuerpo.cuerpo.codigo}"`,
+    );
+    cuerpoId.set(definicionCuerpo.cuerpo.codigo, resultadoCuerpo.registro.id);
+    if (resultadoCuerpo.creado) cambios += 1;
+
+    for (const columna of definicionCuerpo.columnas) {
+      const resultado = await crearSiNoExiste(
+        columnaRepo,
+        { cuerpoId: resultadoCuerpo.registro.id, codigo: columna.codigo },
+        {
+          ...columna,
+          cuerpoId: resultadoCuerpo.registro.id,
+          visible: columna.visible ?? true,
+          activo: columna.activo ?? true,
+        },
+        `Columna UI "${columna.codigo}"`,
+      );
+      if (resultado.creado) cambios += 1;
+    }
+  }
+
   for (const boton of definicion.botones) {
-    const { accionCodigo, permisoCodigo, ...datos } = boton;
+    const { accionCodigo, permisoCodigo, cuerpoCodigo, ...datos } = boton;
     const resultado = await crearSiNoExiste(
       botonRepo,
       { pantallaId: pantalla.id, codigo: boton.codigo },
       {
         ...datos,
         pantallaId: pantalla.id,
+        cuerpoId: cuerpoCodigo ? (cuerpoId.get(cuerpoCodigo) ?? null) : null,
         accionId: accionId.get(accionCodigo) ?? null,
         permisoId: permiso(permisoCodigo),
         soloEscritorio: datos.soloEscritorio ?? false,
@@ -1646,13 +1699,14 @@ async function seedUiPantalla(
   const filtroId = new Map<string, string>();
 
   for (const filtro of definicion.filtros ?? []) {
-    const { dependeDeCodigo, ...datosFiltro } = filtro;
+    const { dependeDeCodigo, cuerpoCodigo, ...datosFiltro } = filtro;
     const resultado = await crearSiNoExiste(
       filtroRepo,
       { pantallaId: pantalla.id, codigo: filtro.codigo },
       {
         ...datosFiltro,
         pantallaId: pantalla.id,
+        cuerpoId: cuerpoCodigo ? (cuerpoId.get(cuerpoCodigo) ?? null) : null,
         dependerDeFiltroId: dependeDeCodigo
           ? (filtroId.get(dependeDeCodigo) ?? null)
           : (datosFiltro.dependerDeFiltroId ?? null),
@@ -1662,36 +1716,6 @@ async function seedUiPantalla(
       `Filtro UI "${filtro.codigo}"`,
     );
     filtroId.set(filtro.codigo, resultado.registro.id);
-    if (resultado.creado) cambios += 1;
-  }
-
-  const { permisoCodigo: permisoCuerpo, ...datosCuerpo } = definicion.cuerpo;
-  const resultadoCuerpo = await crearSiNoExiste(
-    cuerpoRepo,
-    { pantallaId: pantalla.id, codigo: definicion.cuerpo.codigo },
-    {
-      ...datosCuerpo,
-      pantallaId: pantalla.id,
-      permisoId: permiso(permisoCuerpo),
-      visible: datosCuerpo.visible ?? true,
-      activo: datosCuerpo.activo ?? true,
-    },
-    `Cuerpo UI "${definicion.cuerpo.codigo}"`,
-  );
-  if (resultadoCuerpo.creado) cambios += 1;
-
-  for (const columna of definicion.columnas) {
-    const resultado = await crearSiNoExiste(
-      columnaRepo,
-      { cuerpoId: resultadoCuerpo.registro.id, codigo: columna.codigo },
-      {
-        ...columna,
-        cuerpoId: resultadoCuerpo.registro.id,
-        visible: columna.visible ?? true,
-        activo: columna.activo ?? true,
-      },
-      `Columna UI "${columna.codigo}"`,
-    );
     if (resultado.creado) cambios += 1;
   }
 
@@ -1729,6 +1753,7 @@ const uiAccionAbrirModal = (
   manejadorCodigo: string,
   endpoint: string,
   metodoHttp: string,
+  parametrosJson: string | null = null,
 ): UiSeedRecord & { codigo: string } => ({
   codigo,
   descripcion,
@@ -1737,6 +1762,7 @@ const uiAccionAbrirModal = (
   manejadorCodigo,
   endpoint,
   metodoHttp,
+  parametrosJson,
   requiereConfirmacion: false,
 });
 
@@ -1840,6 +1866,13 @@ const uiCuerpoTabla = (
   visible: true,
   activo: true,
 });
+
+const uiColumnasMenus = (): Array<UiSeedRecord & { codigo: string }> => [
+  { codigo: 'ICONO', etiqueta: 'Ícono', origen: 'CAMPO', campoCodigo: 'icono', tipoDato: 'ICONO', alineacion: 'CENTRO', anchoPx: 70, orden: 1 },
+  { codigo: 'ETIQUETA', etiqueta: 'Etiqueta', origen: 'CAMPO', campoCodigo: 'label', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
+  { codigo: 'RUTA_WEB', etiqueta: 'Ruta Web', origen: 'CAMPO', campoCodigo: 'pathWeb', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
+  { codigo: 'ACTIVO', etiqueta: 'Activo', origen: 'CAMPO', campoCodigo: 'activo', tipoDato: 'BOOLEAN_SWITCH', alineacion: 'CENTRO', anchoPx: 110, orden: 4 },
+];
 
 const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
   {
@@ -2138,47 +2171,50 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
   {
     codigo: 'CONFIG_SEDES',
     menuPathWeb: '/config/sedes',
+    reconciliar: true,
     permisosRequeridos: [
-      'SUCURSAL_LEER',
-      'SUCURSAL_CREAR',
-      'SUCURSAL_EDITAR',
-      'SUCURSAL_ELIMINAR',
+      'SEDE_LEER',
+      'SEDE_CREAR',
+      'SEDE_EDITAR',
+      'SEDE_ELIMINAR',
     ],
     pantalla: uiPantallaBase('Sedes', 'store', 2),
     acciones: [
       uiAccionAbrirModal(
-        'ABRIR_SUCURSAL',
+        'ABRIR_SEDE',
         'Abre el formulario de creación de sede',
-        'MODAL_SUCURSAL',
-        '/v1/auth/sucursal',
+        'MODAL_SEDE',
+        '/v1/auth/sedes',
         'POST',
       ),
       uiAccionAbrirModal(
-        'EDITAR_SUCURSAL',
+        'EDITAR_SEDE',
         'Abre el formulario de edición de sede',
-        'MODAL_SUCURSAL',
-        '/v1/auth/sucursal/:id',
+        'MODAL_SEDE',
+        '/v1/auth/sedes/:id',
         'PUT',
       ),
       uiAccionEliminar(
-        'ELIMINAR_SUCURSAL',
+        'ELIMINAR_SEDE',
         'Elimina una sede',
-        '/v1/auth/sucursal/:id',
+        '/v1/auth/sedes/:id',
       ),
     ],
     botones: [
-      uiBoton('NUEVO', 'Nueva sede', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_SUCURSAL', 'SUCURSAL_CREAR', 'Crear una sede'),
-      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_SUCURSAL', 'SUCURSAL_EDITAR', 'Editar sede'),
-      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_SUCURSAL', 'SUCURSAL_ELIMINAR', 'Eliminar sede'),
+      uiBoton('NUEVO', 'Nueva sede', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_SEDE', 'SEDE_CREAR', 'Crear una sede'),
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_SEDE', 'SEDE_EDITAR', 'Editar sede'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_SEDE', 'SEDE_ELIMINAR', 'Eliminar sede'),
     ],
-    filtros: [uiFiltroBuscar('/v1/auth/sucursal', 'Buscar sede...')],
-    cuerpo: uiCuerpoTabla('/v1/auth/sucursal', 'SUCURSAL_LEER', 'nombre'),
+    filtros: [uiFiltroBuscar('/v1/auth/sedes', 'Buscar sede...')],
+    cuerpo: uiCuerpoTabla('/v1/auth/sedes', 'SEDE_LEER', 'nombre'),
     columnas: [
       { codigo: 'NOMBRE', etiqueta: 'Nombre', origen: 'CAMPO', campoCodigo: 'nombre', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 1 },
-      { codigo: 'MUNICIPIO', etiqueta: 'Municipio', origen: 'CAMPO', campoCodigo: 'municipio', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
-      { codigo: 'DEPARTAMENTO', etiqueta: 'Departamento', origen: 'CAMPO', campoCodigo: 'departamento', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
+      { codigo: 'MUNICIPIO', etiqueta: 'Municipio', origen: 'CAMPO', campoCodigo: 'municipioLegado', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 2 },
+      { codigo: 'DEPARTAMENTO', etiqueta: 'Departamento', origen: 'CAMPO', campoCodigo: 'departamentoLegado', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 3 },
       { codigo: 'TELEFONO', etiqueta: 'Teléfono', origen: 'CAMPO', campoCodigo: 'telefono', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 4 },
       { codigo: 'DIRECCION', etiqueta: 'Dirección', origen: 'CAMPO', campoCodigo: 'direccion', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 5 },
+      { codigo: 'CORREO', etiqueta: 'Correo', origen: 'CAMPO', campoCodigo: 'correoElectronico', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 6 },
+      { codigo: 'OPERADOR', etiqueta: 'Operador autorizado', origen: 'CAMPO', campoCodigo: 'operadorAutorizado', tipoDato: 'TEXTO', alineacion: 'IZQ', orden: 7 },
     ],
   },
   {
@@ -2216,7 +2252,7 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
         'Cambia el estado activo del rol',
         '/v1/auth/roles/:id',
         'PUT',
-        '{"campo":"activo","conservar":["nombre","invitado","porDefecto"]}',
+        '{"campo":"activo","conservar":["nombre1","nombre2","nombre3","apellido1","apellido2","apellido3","userName","correo","rolId","puestoId","sedeId","autoriza"]}',
       ),
     ],
     botones: [
@@ -2268,14 +2304,14 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
         'Cambia el estado activo del permiso',
         '/v1/auth/permisos/:id',
         'PUT',
-        '{"campo":"activo","conservar":["codigo","modulo","accion","descripcion","requires_auth"]}',
+        '{"campo":"activo","conservar":["nombre1","nombre2","nombre3","apellido1","apellido2","apellido3","userName","correo","rolId","puestoId","sedeId","autoriza"]}',
       ),
       uiAccionAlternar(
         'ALTERNAR_AUTORIZACION_PERMISO',
         'Cambia si el permiso requiere autorización previa',
         '/v1/auth/permisos/:id',
         'PUT',
-        '{"campo":"requires_auth","conservar":["codigo","modulo","accion","descripcion","activo"]}',
+        '{"campo":"requires_auth","conservar":["nombre1","nombre2","nombre3","apellido1","apellido2","apellido3","userName","correo","rolId","puestoId","sedeId","autoriza"]}',
       ),
     ],
     botones: [
@@ -2425,7 +2461,7 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
         'Cambia el estado activo del usuario',
         '/v1/auth/usuarios/:id',
         'PUT',
-        '{"campo":"activo","conservar":["nombre1","nombre2","nombre3","apellido1","apellido2","apellido3","userName","correo","rolId","puestoId","sucursalId","autoriza"]}',
+        '{"campo":"activo","conservar":["nombre1","nombre2","nombre3","apellido1","apellido2","apellido3","userName","correo","rolId","puestoId","sedeId","autoriza"]}',
       ),
     ],
     botones: [
@@ -2447,6 +2483,7 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
   {
     codigo: 'CONFIG_MENUS',
     menuPathWeb: '/config/menus',
+    reconciliar: true,
     permisosRequeridos: [
       'MENU_LEER',
       'MENU_CREAR',
@@ -2454,14 +2491,14 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
       'MENU_ELIMINAR',
     ],
     pantalla: {
-      tipo: 'ESPECIAL',
-      layout: 'PERSONALIZADO',
-      componenteCodigo: 'MENUS_TABS',
+      tipo: 'GENERICA',
+      layout: 'PESTANAS',
+      componenteCodigo: null,
       tituloOverride: 'Menús',
       iconoOverride: 'menu',
       mostrarBreadcrumb: true,
       mostrarEncabezado: true,
-      mostrarFiltros: false,
+      mostrarFiltros: true,
       orden: 7,
       visible: true,
       activo: true,
@@ -2469,10 +2506,19 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
     acciones: [
       uiAccionAbrirModal(
         'ABRIR_MENU',
-        'Abre el formulario de creación de menú',
+        'Abre el formulario de creación de menú principal',
         'MODAL_MENU',
         '/v1/auth/menus',
         'POST',
+        '{"principal":true}',
+      ),
+      uiAccionAbrirModal(
+        'ABRIR_SUBMENU',
+        'Abre el formulario de creación de submenú',
+        'MODAL_MENU',
+        '/v1/auth/menus',
+        'POST',
+        '{"principal":false}',
       ),
       uiAccionAbrirModal(
         'EDITAR_MENU',
@@ -2491,22 +2537,95 @@ const UI_PANTALLAS_SEED: UiPantallaSeedDefinicion[] = [
         'Cambia el estado activo del menú',
         '/v1/auth/menus/:id',
         'PUT',
-        '{"campo":"activo","conservar":["label","descripcion","color","icono","pathApp","pathWeb","principal","parentMenuId","orden"]}',
+        '{"campo":"activo","conservar":["label","descripcion","pathApp","pathWeb","icono","color","principal","parentMenuId"]}',
       ),
     ],
-    botones: [],
-    cuerpo: {
-      codigo: 'PRINCIPAL',
-      tipo: 'COMPONENTE',
-      componenteCodigo: 'MENUS_TABS',
-      paginado: false,
-      permisoCodigo: 'MENU_LEER',
-      orden: 1,
-      esPredeterminado: true,
-      visible: true,
-      activo: true,
-    },
-    columnas: [],
+    botones: [
+      {
+        ...uiBoton('NUEVO_MENU', 'Nuevo menú', 'plus', 'PRIMARY', 'CABECERA', 1, 'ABRIR_MENU', 'MENU_CREAR', 'Crear un menú principal'),
+        cuerpoCodigo: 'MENUS_PRINCIPALES',
+      },
+      {
+        ...uiBoton('NUEVO_SUBMENU', 'Nuevo submenú', 'plus', 'SECONDARY', 'CABECERA', 2, 'ABRIR_SUBMENU', 'MENU_CREAR', 'Crear un submenú'),
+        cuerpoCodigo: 'SUBMENUS',
+      },
+      uiBoton('EDITAR', 'Editar', 'square-pen', 'PRIMARY', 'FILA', 1, 'EDITAR_MENU', 'MENU_EDITAR', 'Editar menú'),
+      uiBoton('ELIMINAR', 'Eliminar', 'trash-2', 'DANGER', 'FILA', 2, 'ELIMINAR_MENU', 'MENU_ELIMINAR', 'Eliminar menú'),
+    ],
+    filtros: [
+      {
+        codigo: 'BUSCAR_MENUS',
+        cuerpoCodigo: 'MENUS_PRINCIPALES',
+        etiqueta: 'Buscar',
+        tipoControl: 'TEXTO',
+        campoQuery: 'busqueda',
+        operador: 'LIKE',
+        orden: 1,
+        placeholder: 'Buscar menús...',
+        fuenteTipo: 'ENDPOINT',
+        fuenteRef: '/v1/auth/menus',
+        limpiarSiNoCoincide: true,
+        visible: true,
+        activo: true,
+      },
+      {
+        codigo: 'BUSCAR_SUBMENUS',
+        cuerpoCodigo: 'SUBMENUS',
+        etiqueta: 'Buscar',
+        tipoControl: 'TEXTO',
+        campoQuery: 'busqueda',
+        operador: 'LIKE',
+        orden: 1,
+        placeholder: 'Buscar submenús...',
+        fuenteTipo: 'ENDPOINT',
+        fuenteRef: '/v1/auth/menus',
+        limpiarSiNoCoincide: true,
+        visible: true,
+        activo: true,
+      },
+    ],
+    cuerpos: [
+      {
+        cuerpo: {
+          codigo: 'MENUS_PRINCIPALES',
+          titulo: 'Menús principales',
+          tipo: 'TABLA',
+          endpointDatos: '/v1/auth/menus',
+          metodoDatos: 'GET',
+          paginado: true,
+          campoIdFila: 'id',
+          campoTotal: 'metadata.total',
+          ordenPorDefecto: 'orden:asc',
+          paramsFijosJson: '{"principal":true}',
+          permisoCodigo: 'MENU_LEER',
+          orden: 1,
+          esPredeterminado: true,
+          visible: true,
+          activo: true,
+        },
+        columnas: uiColumnasMenus(),
+      },
+      {
+        cuerpo: {
+          codigo: 'SUBMENUS',
+          titulo: 'Submenús',
+          tipo: 'TABLA',
+          endpointDatos: '/v1/auth/menus',
+          metodoDatos: 'GET',
+          paginado: true,
+          campoIdFila: 'id',
+          campoTotal: 'metadata.total',
+          ordenPorDefecto: 'orden:asc',
+          paramsFijosJson: '{"principal":false}',
+          permisoCodigo: 'MENU_LEER',
+          orden: 2,
+          esPredeterminado: false,
+          visible: true,
+          activo: true,
+        },
+        columnas: uiColumnasMenus(),
+      },
+    ],
   },
   {
     codigo: 'CONFIG_BITACORA',
@@ -2964,8 +3083,62 @@ async function reconciliarUiPantalla(
     acciones.set(codigo, actualizado);
   }
 
+  const cuerposDefinicion: Array<{
+    cuerpo: UiSeedRecord & { codigo: string; permisoCodigo: string | null };
+    columnas: Array<UiSeedRecord & { codigo: string }>;
+  }> =
+    definicion.cuerpos ??
+    (definicion.cuerpo
+      ? [{ cuerpo: definicion.cuerpo, columnas: definicion.columnas ?? [] }]
+      : []);
+
+  const cuerpoId = new Map<string, string>();
+
+  for (const definicionCuerpo of cuerposDefinicion) {
+    const { permisoCodigo: permisoCuerpo, ...datosCuerpo } =
+      definicionCuerpo.cuerpo;
+    const cuerpo = await cuerpoRepo.findOne({
+      where: { pantallaId: pantalla.id, codigo: definicionCuerpo.cuerpo.codigo },
+    });
+    if (!cuerpo) continue;
+
+    await actualizar(
+      cuerpoRepo,
+      cuerpo,
+      {
+        ...datosCuerpo,
+        pantallaId: pantalla.id,
+        permisoId: permiso(permisoCuerpo),
+        visible: datosCuerpo.visible ?? true,
+        activo: datosCuerpo.activo ?? true,
+      },
+      `Cuerpo UI "${definicionCuerpo.cuerpo.codigo}"`,
+    );
+    cuerpoId.set(definicionCuerpo.cuerpo.codigo, cuerpo.id);
+  }
+
+  // Cuerpos que ya no se declaran (p. ej. el cuerpo COMPONENTE anterior) se ocultan.
+  const codigosCuerpos = new Set(
+    cuerposDefinicion.map((item) => item.cuerpo.codigo),
+  );
+  const cuerposExistentes = await cuerpoRepo.find({
+    where: { pantallaId: pantalla.id },
+  });
+  for (const cuerpo of cuerposExistentes) {
+    if (codigosCuerpos.has(cuerpo.codigo)) continue;
+    if (cuerpo.activo || cuerpo.visible) {
+      await actualizar(
+        cuerpoRepo,
+        cuerpo,
+        { activo: false, visible: false },
+        `Cuerpo UI "${cuerpo.codigo}" (retirado del piloto)`,
+      );
+    }
+  }
+
+  const codigosBotones = new Set(definicion.botones.map((b) => b.codigo));
   for (const boton of definicion.botones) {
-    const { accionCodigo, permisoCodigo, ...datos } = boton;
+    const { accionCodigo, permisoCodigo, cuerpoCodigo, ...datos } = boton;
     const registro = await botonRepo.findOne({
       where: { pantallaId: pantalla.id, codigo: boton.codigo },
     });
@@ -2975,6 +3148,7 @@ async function reconciliarUiPantalla(
       registro,
       {
         ...datos,
+        cuerpoId: cuerpoCodigo ? (cuerpoId.get(cuerpoCodigo) ?? null) : null,
         accionId: acciones.get(accionCodigo)?.id ?? registro.accionId,
         permisoId: permiso(permisoCodigo),
         soloEscritorio: datos.soloEscritorio ?? false,
@@ -2985,9 +3159,25 @@ async function reconciliarUiPantalla(
     );
   }
 
+  const botonesExistentes = await botonRepo.find({
+    where: { pantallaId: pantalla.id },
+  });
+  for (const boton of botonesExistentes) {
+    if (codigosBotones.has(boton.codigo)) continue;
+    if (boton.activo || boton.visible) {
+      await actualizar(
+        botonRepo,
+        boton,
+        { activo: false, visible: false },
+        `Botón UI "${boton.codigo}" (retirado del piloto)`,
+      );
+    }
+  }
+
   const filtros = new Map<string, any>();
+  const codigosFiltros = new Set((definicion.filtros ?? []).map((f) => f.codigo));
   for (const filtro of definicion.filtros ?? []) {
-    const { codigo, dependeDeCodigo, ...datos } = filtro;
+    const { codigo, dependeDeCodigo, cuerpoCodigo, ...datos } = filtro;
     const registro = await filtroRepo.findOne({
       where: { pantallaId: pantalla.id, codigo },
     });
@@ -2997,6 +3187,7 @@ async function reconciliarUiPantalla(
       registro,
       {
         ...datos,
+        cuerpoId: cuerpoCodigo ? (cuerpoId.get(cuerpoCodigo) ?? null) : null,
         dependerDeFiltroId: dependeDeCodigo
           ? (filtros.get(dependeDeCodigo)?.id ?? registro.dependerDeFiltroId)
           : (datos.dependerDeFiltroId ?? null),
@@ -3008,57 +3199,58 @@ async function reconciliarUiPantalla(
     filtros.set(codigo, actualizado);
   }
 
-  const { permisoCodigo: permisoCuerpo, ...datosCuerpo } = definicion.cuerpo;
-  const cuerpo = await cuerpoRepo.findOne({
-    where: { pantallaId: pantalla.id, codigo: definicion.cuerpo.codigo },
+  const filtrosExistentes = await filtroRepo.find({
+    where: { pantallaId: pantalla.id },
   });
-  if (!cuerpo) return cambios;
-
-  await actualizar(
-    cuerpoRepo,
-    cuerpo,
-    {
-      ...datosCuerpo,
-      pantallaId: pantalla.id,
-      permisoId: permiso(permisoCuerpo),
-      visible: datosCuerpo.visible ?? true,
-      activo: datosCuerpo.activo ?? true,
-    },
-    `Cuerpo UI "${definicion.cuerpo.codigo}"`,
-  );
-
-  const codigosColumnas = new Set(definicion.columnas.map((c) => c.codigo));
-  const columnas = await columnaRepo.find({
-    where: { cuerpoId: cuerpo.id },
-  });
-  for (const columna of columnas) {
-    if (codigosColumnas.has(columna.codigo)) continue;
-    if (columna.activo || columna.visible) {
+  for (const filtro of filtrosExistentes) {
+    if (codigosFiltros.has(filtro.codigo)) continue;
+    if (filtro.activo || filtro.visible) {
       await actualizar(
-        columnaRepo,
-        columna,
+        filtroRepo,
+        filtro,
         { activo: false, visible: false },
-        `Columna UI "${columna.codigo}" (retirada del piloto)`,
+        `Filtro UI "${filtro.codigo}" (retirado del piloto)`,
       );
     }
   }
 
-  for (const columna of definicion.columnas) {
-    const { codigo, ...datos } = columna;
-    const registro = await columnaRepo.findOne({
-      where: { cuerpoId: cuerpo.id, codigo },
-    });
-    if (!registro) continue;
-    await actualizar(
-      columnaRepo,
-      registro,
-      {
-        ...datos,
-        visible: datos.visible ?? true,
-        activo: datos.activo ?? true,
-      },
-      `Columna UI "${codigo}"`,
+  for (const definicionCuerpo of cuerposDefinicion) {
+    const cuerpo = cuerpoId.get(definicionCuerpo.cuerpo.codigo);
+    if (!cuerpo) continue;
+
+    const codigosColumnas = new Set(
+      definicionCuerpo.columnas.map((c) => c.codigo),
     );
+    const columnas = await columnaRepo.find({ where: { cuerpoId: cuerpo } });
+    for (const columna of columnas) {
+      if (codigosColumnas.has(columna.codigo)) continue;
+      if (columna.activo || columna.visible) {
+        await actualizar(
+          columnaRepo,
+          columna,
+          { activo: false, visible: false },
+          `Columna UI "${columna.codigo}" (retirada del piloto)`,
+        );
+      }
+    }
+
+    for (const columna of definicionCuerpo.columnas) {
+      const { codigo, ...datos } = columna;
+      const registro = await columnaRepo.findOne({
+        where: { cuerpoId: cuerpo, codigo },
+      });
+      if (!registro) continue;
+      await actualizar(
+        columnaRepo,
+        registro,
+        {
+          ...datos,
+          visible: datos.visible ?? true,
+          activo: datos.activo ?? true,
+        },
+        `Columna UI "${codigo}"`,
+      );
+    }
   }
 
   return cambios;
@@ -3103,8 +3295,8 @@ async function main(): Promise<void> {
     console.log('── Roles ──');
     await seedRoles(ds);
 
-    console.log('\n── Sucursales ──');
-    await seedSucursales(ds);
+    console.log('\n── Sedes ──');
+    await seedSedes(ds);
 
     console.log('\n── Tipos de usuario ──');
     await seedTiposUsuario(ds);

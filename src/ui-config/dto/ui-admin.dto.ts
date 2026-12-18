@@ -35,6 +35,7 @@ export const LAYOUTS_PANTALLA = [
   'DOS_PANELES',
   'SOLO_LECTURA',
   'FORMULARIO',
+  'PESTANAS',
   'PERSONALIZADO',
 ] as const;
 
@@ -253,6 +254,14 @@ export class CreateBotonDto {
   @IsUUID(undefined, { message: 'Campo pantallaId debe ser un UUID válido.' })
   pantallaId!: string;
 
+  @ApiPropertyOptional({
+    description: 'UUID del cuerpo/pestaña al que pertenece el botón. Null = global.',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsUUID(undefined, { message: 'Campo cuerpoId debe ser un UUID válido.' })
+  cuerpoId?: string | null;
+
   @ApiProperty({ example: 'NUEVO', maxLength: 80 })
   @Transform(toCodigo)
   @IsString()
@@ -387,6 +396,14 @@ export class CreateFiltroDto {
   @ApiProperty({ description: 'UUID de la pantalla.' })
   @IsUUID(undefined, { message: 'Campo pantallaId debe ser un UUID válido.' })
   pantallaId!: string;
+
+  @ApiPropertyOptional({
+    description: 'UUID del cuerpo/pestaña al que pertenece el filtro. Null = global.',
+    nullable: true,
+  })
+  @IsOptional()
+  @IsUUID(undefined, { message: 'Campo cuerpoId debe ser un UUID válido.' })
+  cuerpoId?: string | null;
 
   @ApiProperty({ example: 'BUSCAR', maxLength: 80 })
   @Transform(toCodigo)
@@ -630,6 +647,7 @@ export const TIPOS_DATO_COLUMNA = [
   'BOOLEAN_SWITCH',
   'BADGE',
   'CODIGO',
+  'ICONO',
 ] as const;
 
 export class CreateColumnaDto {

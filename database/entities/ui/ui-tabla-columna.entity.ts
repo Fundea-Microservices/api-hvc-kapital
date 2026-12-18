@@ -51,7 +51,8 @@ export class UiTablaColumna {
     | 'FECHA'
     | 'BOOLEAN_SWITCH'
     | 'BADGE'
-    | 'CODIGO';
+    | 'CODIGO'
+    | 'ICONO';
 
   @Column({ type: 'varchar', length: 10, default: 'IZQ' })
   alineacion!: 'IZQ' | 'CENTRO' | 'DER';

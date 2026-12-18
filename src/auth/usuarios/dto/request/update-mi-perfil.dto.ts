@@ -8,7 +8,7 @@ import { capitalizeFirstLetter } from './create-usuario.dto';
  *
  * Seguridad (anti mass-assignment): a propósito solo contiene los campos
  * básicos visibles en el frontend. Campos sensibles como rolId, activo,
- * autoriza, userName, clave, auth_code, puestoId, sucursalId, etc. NO existen
+ * autoriza, userName, clave, auth_code, puestoId, sedeId, etc. NO existen
  * aquí, por lo que el ValidationPipe global (whitelist + forbidNonWhitelisted)
  * los rechaza con 400 aunque se envíen en el body.
  *

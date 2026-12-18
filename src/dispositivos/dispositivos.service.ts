@@ -41,7 +41,7 @@ export class DispositivosService extends BaseService {
   async enrolarEquipo(dto: EnrollDeviceDto) {
     const usuario = await this.usuarioRepository
       .createQueryBuilder('usuario')
-      .leftJoinAndSelect('usuario.sucursal', 'sucursal')
+      .leftJoinAndSelect('usuario.sede', 'sede')
       .addSelect('usuario.codigoEnrolamiento')
       .where('usuario.CodigoEnrolamiento = :codigo', {
         codigo: dto.codigoEnrolamiento,
@@ -54,9 +54,9 @@ export class DispositivosService extends BaseService {
       );
     }
 
-    // La app muestra esto como origen del equipo; la sucursal es lo mas
+    // La app muestra esto como origen del equipo; la sede es lo mas
     // cercano a "donde opera" el usuario dueno del codigo.
-    const companyName = usuario.sucursal?.nombre || 'HVC Kapital';
+    const companyName = usuario.sede?.nombre || 'HVC Kapital';
 
     const existente = await this.dispositivoRepository.findOne({
       where: { hardwareId: dto.hardwareId },

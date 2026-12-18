@@ -76,7 +76,7 @@ export class UsuariosService extends BaseService {
   private limpiarIdsOpcionales(dto: CreateUsuarioDto): void {
     const idsOpcionales: Array<keyof CreateUsuarioDto> = [
       'puestoId',
-      'sucursalId',
+      'sedeId',
       'sexoId',
       'areaId',
       'paisId',
@@ -279,7 +279,7 @@ export class UsuariosService extends BaseService {
       if (puestoNombre) {
         query.andWhere('puesto.nombre = :puestoNombre', { puestoNombre });
       }
-      query.leftJoinAndSelect('user.sucursal', 'sucursal');
+      query.leftJoinAndSelect('user.sede', 'sede');
 
       Object.entries(customWhere).forEach(([key, value], index) => {
         const paramKey = `param_${key}`;
@@ -465,7 +465,7 @@ export class UsuariosService extends BaseService {
       user.userName = updateUsuarioDto.userName;
       user.rolId = updateUsuarioDto.rolId;
       user.puestoId = updateUsuarioDto.puestoId?.trim() || null;
-      user.sucursalId = updateUsuarioDto.sucursalId?.trim() || null;
+      user.sedeId = updateUsuarioDto.sedeId?.trim() || null;
       user.lastPasswordUpdate = new Date();
       user.fotoUrl = updateUsuarioDto.fotoUrl || '';
       user.huella = updateUsuarioDto.huella;
@@ -571,7 +571,7 @@ export class UsuariosService extends BaseService {
 
       const usuario = await this.usuarioRepository.findOne({
         where: { auth_code: hashAuthCode(authCode) },
-        relations: ['rol', 'puesto', 'sucursal'],
+        relations: ['rol', 'puesto', 'sede'],
       });
 
       if (!usuario) {
@@ -619,7 +619,7 @@ export class UsuariosService extends BaseService {
 
       const autorizador = await this.usuarioRepository.findOne({
         where: { auth_code: hashAuthCode(auth_code) },
-        relations: ['rol', 'puesto', 'sucursal'],
+        relations: ['rol', 'puesto', 'sede'],
       });
 
       if (!autorizador) {

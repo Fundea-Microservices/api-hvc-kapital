@@ -6,6 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import {
+  EntityManager,
   IsNull,
   LessThanOrEqual,
   MoreThan,
@@ -14,6 +15,7 @@ import {
   Repository,
 } from 'typeorm';
 import { Acceso } from 'database/entities/acceso.entity';
+import { UiVersionConfig } from 'database/entities/ui/ui-version-config.entity';
 import { Rol } from 'database/entities/rol.entity';
 import { Menu } from 'database/entities/menu.entity';
 import { Usuario } from 'database/entities/usuario.entity';
@@ -153,6 +155,7 @@ export class AccesosService extends BaseService {
         mainMenuId: mainMenuId !== undefined ? mainMenuId : undefined,
       });
       const accesoSaved = await this.accesoRepository.save(acceso);
+      await this.incrementarVersionUi(this.accesoRepository.manager);
 
       return this.customSuccessResponse(
         accesoSaved,
@@ -362,6 +365,7 @@ export class AccesosService extends BaseService {
           return repo.save(accesoLocked);
         },
       );
+      await this.incrementarVersionUi(this.accesoRepository.manager);
 
       return this.customSuccessResponse(
         actualizado,
@@ -639,6 +643,7 @@ export class AccesosService extends BaseService {
       Object.assign(acceso, updateAccesoDto);
 
       const updatedAcceso = await this.accesoRepository.save(acceso);
+      await this.incrementarVersionUi(this.accesoRepository.manager);
 
       return this.customSuccessResponse(
         updatedAcceso,
@@ -759,6 +764,7 @@ export class AccesosService extends BaseService {
       }
 
       await this.accesoRepository.remove(acceso);
+      await this.incrementarVersionUi(this.accesoRepository.manager);
 
       return this.customSuccessResponse(
         acceso,
@@ -1061,5 +1067,20 @@ export class AccesosService extends BaseService {
   /** Patrón LIKE para listaContiene, con los comodines escapados. */
   private patronLista(valor: string): string {
     return `%,${valor.replace(/[!%_[]/g, (c) => `!${c}`)},%`;
+  }
+
+  /**
+   * Los accesos forman parte del menú del usuario, por lo que cualquier
+   * alta/edición/baja/reordenamiento invalida el ETag global de UI.
+   */
+  private async incrementarVersionUi(manager: EntityManager): Promise<void> {
+    const repo = manager.getRepository(UiVersionConfig);
+    const actual = await repo.findOne({ where: { id: 1 } });
+    if (actual) {
+      actual.version = (actual.version ?? 1) + 1;
+      await repo.save(actual);
+      return;
+    }
+    await repo.save(repo.create({ id: 1, version: 2 }));
   }
 }

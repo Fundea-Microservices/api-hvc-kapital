@@ -69,7 +69,7 @@ export class AuthService extends BaseService {
     try {
         const user = await this.usuarioRepository.createQueryBuilder('usuario')
         .leftJoinAndSelect('usuario.rol', 'rol')
-        .leftJoinAndSelect('usuario.sucursal', 'sucursal')
+        .leftJoinAndSelect('usuario.sede', 'sede')
         .where('usuario.userName = :userName', { userName: loginUserDto.userName })
         .andWhere('usuario.activo = :activo', { activo: true })
         .addSelect('usuario.clave') 
@@ -147,7 +147,7 @@ export class AuthService extends BaseService {
 
       const newUser = await this.usuarioRepository.findOne({
         where: { userName: user.userName },
-        relations: ['rol', 'sucursal'],
+        relations: ['rol', 'sede'],
       });
       if (!newUser) {
         return this.customThrowError('', 'AUT-02-01', 'Usuario no encontrado');
